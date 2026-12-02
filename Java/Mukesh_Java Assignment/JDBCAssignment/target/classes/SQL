@@ -1,0 +1,33 @@
+CREATE DATABASE jdbc_assignment;
+USE jdbc_assignment;
+
+CREATE TABLE department(department_id INT PRIMARY KEY AUTO_INCREMENT,
+                        employee_name  VARCHAR(100) NOT NULL UNIQUE);
+
+CREATE TABLE employee(employee_id INT PRIMARY KEY AUTO_INCREMENT,
+                          employee_name  VARCHAR(100) NOT NULL,
+                          email VARCHAR(100) UNIQUE,
+                          salary DECIMAL(10,2),
+                          department_id INT,
+                          FOREIGN KEY (department_id) REFERENCES department(department_id));
+
+INSERT INTO department(department_name) VALUES('IT'), ('HR'), ('Finance');
+
+INSERT INTO employee(employee_name, email, salary, department_id) VALUES
+('ARUN', 'arun@gmail.com', 5000, 1),
+('Kumar', 'kumar@gmail.com', 60000, 1),
+('Priya', priya@gmail.com, 45000, 2);
+
+
+
+
+DELIMITER //
+CREATE PROCEDURE get_employee_by_id(IN emp_id INT)
+BEGIN
+SELECT * FROM employee WHERE employee_id = emp_id;
+END //
+CREATE PROCEDURE get_employee_count(IN dept_id INT, OUT emp_count INT)
+BEGIN
+SELECT COUNT(*) INTO emp_count FROM employee WHERE department_id = dept_id;
+END //
+DELIMITER ;
