@@ -1,0 +1,116 @@
+ 
+@startuml
+ 
+title Banking Application - UML Class Diagram
+ 
+package "com.bank.model" {
+ 
+class Customer {
+  - int customerId
+  - String name
+  - String email
+  - String city
+  - String phone
+  - String customerType
+  + getters()
+  + setters()
+  + toString()
+  + equals()
+  + hashCode()
+}
+ 
+abstract class BankAccount {
+  - long accountNumber
+  - int customerId
+  - String accountType
+  - double balance
+  - String status
+  + deposit(double)
+  + withdraw(double)
+  + getBalance()
+}
+ 
+class SavingsAccount
+class CurrentAccount
+class LoanAccount
+ 
+class Transaction {
+  - int transactionId
+  - long accountNumber
+  - String transactionType
+  - double amount
+  - LocalDateTime transactionDate
+  - String description
+}
+ 
+BankAccount <|-- SavingsAccount
+BankAccount <|-- CurrentAccount
+BankAccount <|-- LoanAccount
+ 
+Customer "1" -- "0..*" BankAccount
+BankAccount "1" -- "0..*" Transaction
+}
+ 
+package "com.bank.record" {
+  class CustomerRecord <<record>>
+  class TransactionRecord <<record>>
+  class AccountSummary <<record>>
+}
+ 
+package "com.bank.functional" {
+  interface BankingOperation {
+    + execute(double, double) : double
+  }
+}
+ 
+package "com.bank.exception" {
+  class InsufficientBalanceException
+  class AccountNotFoundException
+  class InvalidTransactionException
+  class InvalidAccountException
+  class CustomerNotFoundException
+}
+ 
+package "com.bank.service" {
+  class BankingService {
+    + deposit()
+    + withdraw()
+    + transfer()
+    + checkBalance()
+    + calculateInterest()
+    + transactionHistory()
+  }
+ 
+  class BankingReport {
+    + generateBankingDashboard()
+    + generateAdvancedAnalytics()
+    + generateAccountStatement()
+    + demonstrateStreamOperations()
+  }
+}
+ 
+package "com.bank" {
+  class Main {
+    + main(String[])
+    + showMenu()
+    + addCustomer()
+    + addBankAccount()
+    + deposit()
+    + withdraw()
+    + transfer()
+  }
+}
+ 
+Main --> BankingService
+Main --> BankingReport
+BankingService --> BankAccount
+BankingService --> Transaction
+BankingService ..> BankingOperation
+BankingService ..> InsufficientBalanceException
+BankingService ..> AccountNotFoundException
+BankingReport ..> CustomerRecord
+BankingReport ..> TransactionRecord
+BankingReport ..> AccountSummary
+ 
+@enduml
+ 
