@@ -2,27 +2,33 @@ package com.tollbooth;
 
 public class Main {
 
-    public static void main(String[] args) {
+   public static void main(String[] args) {
 
-        TollBooth booth = new TollBoothImpl();
+       // Create TollBooth object
+       TollBooth booth = new TollBooth();
 
-        try {
+       // Create truck objects
+       Truck truck1 = new Truck(
+               "T101", "Ford", 5, 12500);
 
-            Truck truck1 = new Truck("Ford", 5, 12500);
+       Truck truck2 = new Truck(
+               "T102", "Volvo", 4, 10000);
+       
+       Truck truck3 = new Truck(
+               "T103", "Tata", 6, 15000);
+       
+       // Process trucks
+       booth.processTruck(truck1);
+       booth.processTruck(truck2);
+       booth.processTruck(truck3);
 
-            booth.calculateToll(truck1);
+       // Display totals
+       booth.displayTotals();
 
-            booth.displayData();
+       // Collect receipts
+       booth.collectReceipts();
 
-            booth.collectReceipts();
-
-            booth.displayData();
-
-        } catch (InvalidTruckException e) {
-
-            System.out.println(
-                    "Invalid truck data: " + e.getMessage()
-            );
-        }
-    }
+       // Display totals after collection
+       booth.displayTotals();
+   }
 }

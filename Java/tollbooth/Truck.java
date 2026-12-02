@@ -1,49 +1,37 @@
 package com.tollbooth;
 
+
 public class Truck {
 
-    private final String make;
-    private final int axles;
-    private final double weight;
+   private String truckId;
+   private String truckMake;
+   private int numberOfAxles;
+   private double totalWeight;
 
-    public Truck(String make, int axles, double weight)
-            throws InvalidTruckException {
+   // Constructor
+   public Truck(String truckId, String truckMake,
+                int numberOfAxles, double totalWeight) {
 
-        // Check truck make
-        if (make == null || make.isBlank()) {
-            throw new InvalidTruckException(
-                    "Truck make cannot be empty."
-            );
-        }
+       this.truckId = truckId;
+       this.truckMake = truckMake;
+       this.numberOfAxles = numberOfAxles;
+       this.totalWeight = totalWeight;
+   }
 
-        // Check number of axles
-        if (axles <= 0) {
-            throw new InvalidTruckException(
-                    "Number of axles must be greater than zero."
-            );
-        }
+   // Getters
+   public String getTruckId() {
+       return truckId;
+   }
 
-        // Check truck weight
-        if (weight <= 0) {
-            throw new InvalidTruckException(
-                    "Truck weight must be greater than zero."
-            );
-        }
+   public String getTruckMake() {
+       return truckMake;
+   }
 
-        this.make = make;
-        this.axles = axles;
-        this.weight = weight;
-    }
+   public int getNumberOfAxles() {
+       return numberOfAxles;
+   }
 
-    public String getMake() {
-        return make;
-    }
-
-    public int getAxles() {
-        return axles;
-    }
-
-    public double getWeight() {
-        return weight;
-    }
+   public double getTotalWeight() {
+       return totalWeight;
+   }
 }
