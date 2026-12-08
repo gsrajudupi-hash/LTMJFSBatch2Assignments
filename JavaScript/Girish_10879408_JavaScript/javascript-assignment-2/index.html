@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Studio | Practical Assignment 02</title>
+  <link rel="stylesheet" href="css/studio.css">
+  <script defer src="js/studio.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><p class="eyebrow">FRONT-END LAB &nbsp; / &nbsp; ASSIGNMENT 02</p>
+    <h1>JavaScript <em>Studio</em></h1><p>Ten hands-on exercises in forms, events and the DOM.</p>
+  </div></header>
+  <main class="wrap layout">
+    <nav aria-label="Exercises"><h2>Exercise index</h2>
+      <a href="#registration">01 &nbsp; Student registration</a>
+      <a href="#attendance">02 &nbsp; Employee attendance</a>
+      <a href="#bill">03 &nbsp; Product pricing</a>
+      <a href="#voting">04 &nbsp; Online voting</a>
+      <a href="#login">05 &nbsp; Demo login</a>
+      <a href="#feedback">06 &nbsp; Customer feedback</a>
+      <a href="#cart">07 &nbsp; Shopping cart</a>
+      <a href="#gallery">08 &nbsp; Image gallery</a>
+      <a href="#exam">09 &nbsp; Online exam</a>
+      <a href="#salary">10 &nbsp; Salary calculator</a>
+    </nav>
+    <div class="workbench">
+      <section id="registration"><p class="tag">01 / FORM VALIDATION</p><h2>Student registration</h2>
+        <p>Try a sample student profile. Nothing is sent or saved.</p>
+        <form id="student" novalidate>
+          <label>Full name<input name="studentName" required aria-describedby="name-error"><small id="name-error"></small></label>
+          <label>Email address<input name="email" type="email" required aria-describedby="email-error"><small id="email-error"></small></label>
+          <label>Mobile number<input name="mobile" type="tel" inputmode="numeric" required aria-describedby="mobile-error"><small id="mobile-error"></small></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" required aria-describedby="password-error"><small id="password-error"></small></label>
+          <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required aria-describedby="confirm-error"><small id="confirm-error"></small></label>
+          <button>Register student</button>
+        </form><p role="status"></p>
+      </section>
+      <section id="attendance" hidden><p class="tag">02 / BUTTON EVENTS</p><h2>Employee attendance</h2>
+        <p>Record the start and end of an employee's shift.</p>
+        <form id="shift"><label>Employee ID<input name="employeeId" required pattern=".*\S.*"></label>
+          <label>Employee name<input name="employeeName" required pattern=".*\S.*"></label>
+          <div class="actions"><button value="in">Check in</button><button class="secondary" value="out">Check out</button></div>
+        </form><p role="status"></p>
+      </section>
+      <section id="bill" hidden><p class="tag">03 / BILLING</p><h2>Product price calculator</h2>
+        <p>GST is 18% of the subtotal. Subtotals above &#8377;5,000 also earn a 10% discount on the subtotal.</p>
+        <form id="pricing"><label>Product name<input name="product" required pattern=".*\S.*"></label>
+          <label>Quantity<input name="qty" type="number" min="1" step="1" required></label>
+          <label>Unit price (&#8377;)<input name="price" type="number" min="0" step=".01" required></label>
+          <button>Calculate bill</button></form><div role="status"></div>
+      </section>
+      <section id="voting" hidden><p class="tag">04 / RADIO BUTTONS</p><h2>Online voting</h2>
+        <p>Choose your student representative. One demo vote per browser profile.</p>
+        <form id="ballot"><fieldset><legend>Candidates</legend>
+          <label><input type="radio" name="candidate" value="Anika Rao" required>Anika Rao</label>
+          <label><input type="radio" name="candidate" value="Dev Shah">Dev Shah</label>
+          <label><input type="radio" name="candidate" value="Mira Das">Mira Das</label>
+        </fieldset><button>Vote</button></form><p role="status"></p>
+      </section>
+      <section id="login" hidden><p class="tag">05 / KEYBOARD EVENTS</p><h2>Demo login</h2>
+        <p>Use the practice account <b>student</b> with password <b>Studio123</b>. Press Enter to sign in.</p>
+        <form id="signin"><label>Username<input name="username" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+          <label class="inline"><input name="show" type="checkbox">Show password</label>
+          <button>Log in</button></form><p role="status"></p>
+      </section>
+      <section id="feedback" hidden><p class="tag">06 / LIVE TABLE</p><h2>Customer feedback</h2>
+        <p>Add a response to the table without leaving the page.</p>
+        <form id="survey"><label>Customer name<input name="customer" required pattern=".*\S.*"></label>
+          <label>Email address<input name="email" type="email" required></label>
+          <label>Rating<select name="rating" required><option value="">Select a rating</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Department<select name="department" required><option value="">Select a department</option><option>Sales</option><option>Delivery</option><option>Support</option></select></label>
+          <label>Suggestions<textarea name="suggestions" rows="3"></textarea></label>
+          <label class="inline"><input type="checkbox" name="subscribe">Subscribe to updates</label><button>Add feedback</button>
+        </form><div class="scroll"><table><caption>Submitted feedback</caption><thead><tr><th>Name</th><th>Email</th><th>Rating</th><th>Department</th><th>Suggestions</th><th>Subscribed</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section id="cart" hidden><p class="tag">07 / LIVE TOTALS</p><h2>Shopping cart</h2>
+        <p>Build a stationery kit and adjust quantities below.</p>
+        <form id="shop"><label>Product<select name="item"><option value="Notebook">Notebook &mdash; &#8377;120</option><option value="Pen set">Pen set &mdash; &#8377;75</option><option value="Planner">Planner &mdash; &#8377;250</option></select></label>
+          <button>Add product</button></form><ul id="basket"></ul><p role="status"></p>
+      </section>
+      <section id="gallery" hidden><p class="tag">08 / MOUSE EVENTS</p><h2>Landscape gallery</h2>
+        <p>Hover or focus to see a title. Select an illustration to enlarge it.</p>
+        <div id="thumbnails"></div><figure><img id="preview" alt=""><figcaption></figcaption></figure>
+      </section>
+      <section id="exam" hidden><p class="tag">09 / KNOWLEDGE CHECK</p><h2>Online exam</h2>
+        <p>Answer all five questions. Score at least 60% to pass.</p>
+        <form id="quiz"><div id="questions"></div><button>Submit answers</button></form><p role="status"></p>
+      </section>
+      <section id="salary" hidden><p class="tag">10 / PAYROLL</p><h2>Employee salary calculator</h2>
+        <p>Generate a salary slip using basic pay, allowances and deductions.</p>
+        <form id="payroll"><label>Employee name<input name="employeeName" required pattern=".*\S.*"></label>
+          <label>Basic salary (&#8377;)<input name="basic" type="number" min=".01" step=".01" required></label>
+          <button>Generate salary slip</button></form><div role="status"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
