@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Oceanic Airlines ocean-wave mark</title>
+  <circle cx="32" cy="32" r="30" fill="#287e92"/>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#d7eee4" stroke-width="1.5"/>
+  <path d="M12 27c6-7 12-7 20 0s14 7 20 0M10 35c7-7 14-7 22 0s15 7 22 0M13 43c6-6 12-6 19 0s13 6 19 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+</svg>
