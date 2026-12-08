@@ -1,0 +1,22 @@
+[
+  {
+    "customerId": "CUST001",
+    "firstName": "Aarav",
+    "lastName": "Sharma",
+    "email": "aarav@example.com",
+    "mobile": "9876543210",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pinCode": "400001"
+  },
+  {
+    "customerId": "CUST002",
+    "firstName": "Meera",
+    "lastName": "Kapoor",
+    "email": "meera@example.com",
+    "mobile": "9123456780",
+    "city": "Delhi",
+    "state": "Delhi",
+    "pinCode": "110001"
+  }
+]
