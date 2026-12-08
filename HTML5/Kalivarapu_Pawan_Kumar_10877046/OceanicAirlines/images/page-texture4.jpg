@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://js.stripe.com/v3/"></script>
+    <meta charset='utf-8' />
+<link rel="manifest" href="/dist/manifest.json?v=7216b560" />
+
+    <title>Plain Blue Sheer - Architextures</title>
+
+    <meta property="og:title" content="Plain Blue Sheer - Architextures"/>
+    <meta name="description" content="Download page, a seamless fabric texture with plain blue sheer units arranged in a none pattern"/>
+    <meta property="og:image" content="https://cdn.architextures.org/brands/712/uploads/2591771/textures/2591771_rb5v3r_texture_map.jpg"/>
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#eaece8">
+<link rel="icon" type="image/png" sizes="128x128" href="/favicon/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+    <script defer src="/dist/lib/umi.js?v=57b3a93c" data-website-id="68416073-3e4a-4f2b-ae5a-787ea205902a" data-performance="true"></script>
+<link href="/dist/css/style.min.css?v=678f3c3b" rel='stylesheet'/>
+<script>
+    artx = !window.artx ? {} : artx;
+    artx.titleSuffix = " - Architextures";
+    /**
+     * @param path - Remote file path of the image.
+     * @param {Object} [options={}] - Resizing options.
+     * @param {number} [options.quality] - Desired quality, between 1 and 100.
+     * @param {number} [options.size] - Size of the largest side.
+     * @param {number} [options.width] - Width - cannot be used with size.
+     * @param {number} [options.height] - Height - cannot be used with size.
+     * @returns {string}
+     */
+    artx.imagePath = (path, options = {}) => {
+        if (!path) {
+            return '';
+        }
+
+        const rootPath = 'https://cdn.architextures.org/';
+        const imagePath = path.split('/').filter(part => part !== '').join('/');
+        let cdnPath = `${rootPath}${imagePath}`;
+        let params = new URLSearchParams();
+        if (options.hasOwnProperty('size')) {
+            params.set('s', options.size.toString());
+        }
+        if (!options.hasOwnProperty('size')) {
+            if (options.hasOwnProperty('width')) {
+                params.set('w', options.width.toString());
+            }
+            if (options.hasOwnProperty('height')) {
+                params.set('h', options.height.toString());
+            }
+        }
+        if (options.hasOwnProperty('quality')) {
+            params.set('q', options.quality.toString());
+        }
+        if (options.hasOwnProperty('format')) {
+            params.set('f', options.format);
+        }
+        if (params.size > 0) {
+            cdnPath += `?${params.toString()}`;
+        }
+
+        return cdnPath;
+    }
+    artx.assetPath = (path) => {
+        if (!path) {
+            return '';
+        }
+
+        const rootPath = 'https://assets.architextures.org/';
+        const imagePath = path.split('/').filter(part => part !== '').join('/');
+
+        return `${rootPath}${imagePath}`;
+    }
+    artx.initialPath = window.location.pathname;
+    artx.plugin = false;
+    artx.isDemo = false;
+    artx.isInModel = false;
+    artx.isInSaves = false;
+    artx.user = false;
+    artx.units = "mm";
+    artx.keysPressed = {};
+    artx.pro = false;
+    artx.location = "web";
+    artx.browserName = "Edge";
+    artx.browserVersion = 158;
+    artx.countries = [
+  {
+    "name": "Afghanistan",
+    "Iso2": "AF",
+    "Iso3": "AFG",
+    "dialCode": "+93"
+  },
+  {
+    "name": "Aland Islands",
+    "Iso2": "AX",
+    "Iso3": "ALA",
+    "dialCode": "+358"
+  },
+  {
+    "name": "Albania",
+    "Iso2": "AL",
+    "Iso3": "ALB",
+    "dialCode": "+355"
+  },
+  {
+    "name": "Algeria",
+    "Iso2": "DZ",
+    "Iso3": "DZA",
+    "dialCode": "+213"
+  },
+  {
+    "name": "Andorra",
+    "Iso2": "AD",
+    "Iso3": "AND",
+    "dialCode": "+376"
+  },
+  {
+    "name": "Angola",
+    "Iso2": "AO",
+    "Iso3": "AGO",
+    "dialCode": "+244"
+  },
+  {
+    "name": "Anguilla",
+    "Iso2": "AI",
+    "Iso3": "AIA",
+    "dialCode": "+1-264"
+  },
+  {
+    "name": "Antigua and Barbuda",
+    "Iso2": "AG",
+    "Iso3": "ATG",
+    "dialCode": "+1-268"
+  },
+  {
+    "name": "Argentina",
+    "Iso2": "AR",
+    "Iso3": "ARG",
+    "dialCode": "+54"
+  },
+  {
+    "name": "Armenia",
+    "Iso2": "AM",
+    "Iso3": "ARM",
+    "dialCode": "+374"
+  },
+  {
+    "name": "Aruba",
+    "Iso2": "AW",
+    "Iso3": "ABW",
+    "dialCode": "+297"
+  },
+  {
+    "name": "Australia",
+    "Iso2": "AU",
+    "Iso3": "AUS",
+    "dialCode": "+61"
+  },
+  {
+    "name": "Austria",
+    "Iso2": "AT",
+    "Iso3": "AUT",
+    "dialCode": "+43"
+  },
+  {
+    "name": "Azerbaijan",
+    "Iso2": "AZ",
+    "Iso3": "AZE",
+    "dialCode": "+994"
+  },
+  {
+    "name": "Bahamas",
+    "Iso2": "BS",
+    "Iso3": "BHS",
+    "dialCode": "+1-242"
+  },
+  {
+    "name": "Bahrain",
+    "Iso2": "BH",
+    "Iso3": "BHR",
+    "dialCode": "+973"
+  },
+  {
+    "name": "Bangladesh",
+    "Iso2": "BD",
+    "Iso3": "BGD",
+    "dialCode": "+880"
+  },
+  {
+    "name": "Barbados",
+    "Iso2": "BB",
+    "Iso3": "BRB",
+    "dialCode": "+1-246"
+  },
+  {
+    "name": "Belarus",
+    "Iso2": "BY",
+    "Iso3": "BLR",
+    "dialCode": "+375"
+  },
+  {
+    "name": "Belgium",
+    "Iso2": "BE",
+    "Iso3": "BEL",
+    "dialCode": "+32"
+  },
+  {
+    "name": "Belize",
+    "Iso2": "BZ",
+    "Iso3": "BLZ",
+    "dialCode": "+501"
+  },
+  {
+    "name": "Benin",
+    "Iso2": "BJ",
+    "Iso3": "BEN",
+    "dialCode": "+229"
+  },
+  {
+    "name": "Bermuda",
+    "Iso2": "BM",
+    "Iso3": "BMU",
+    "dialCode": "+1-441"
+  },
+  {
+    "name": "Bhutan",
+    "Iso2": "BT",
+    "Iso3": "BTN",
+    "dialCode": "+975"
+  },
+  {
+    "name": "Bolivia",
+    "Iso2": "BO",
+    "Iso3": "BOL",
+    "dialCode": "+591"
+  },
+  {
+    "name": "Bolivarian Republic of Venezuela",
+    "Iso2": "VE",
+    "Iso3": "VEN",
+    "dialCode": "+58"
+  },
+  {
+    "name": "Bosnia and Herzegovina",
+    "Iso2": "BA",
+    "Iso3": "BIH",
+    "dialCode": "+387"
+  },
+  {
+    "name": "Botswana",
+    "Iso2": "BW",
+    "Iso3": "BWA",
+    "dialCode": "+267"
+  },
+  {
+    "name": "Bouvet Island",
+    "Iso2": "BV",
+    "Iso3": "BVT",
+    "dialCode": "+47"
+  },
+  {
+    "name": "Brazil",
+    "Iso2": "BR",
+    "Iso3": "BRA",
+    "dialCode": "+55"
+  },
+  {
+    "name": "British Indian Ocean Territory",
+    "Iso2": "IO",
+    "Iso3": "IOT",
+    "dialCode": "+246"
+  },
+  {
+    "name": "Brunei",
+    "Iso2": "BN",
+    "Iso3": "BRN",
+    "dialCode": "+673"
+  },
+  {
+    "name": "Bulgaria",
+    "Iso2": "BG",
+    "Iso3": "BGR",
+    "dialCode": "+359"
+  },
+  {
+    "name": "Burkina Faso",
+    "Iso2": "BF",
+    "Iso3": "BFA",
+    "dialCode": "+226"
+  },
+  {
+    "name": "Burundi",
+    "Iso2": "BI",
+    "Iso3": "BDI",
+    "dialCode": "+257"
+  },
+  {
+    "name": "Cambodia",
+    "Iso2": "KH",
+    "Iso3": "KHM",
+    "dialCode": "+855"
+  },
+  {
+    "name": "Cameroon",
+    "Iso2": "CM",
+    "Iso3": "CMR",
+    "dialCode": "+237"
+  },
+  {
+    "name": "Canada",
+    "Iso2": "CA",
+    "Iso3": "CAN",
+    "dialCode": "+1"
+  },
+  {
+    "name": "Cape Verde",
+    "Iso2": "CV",
+    "Iso3": "CPV",
+    "dialCode": "+238"
+  },
+  {
+    "name": "Cayman Islands",
+    "Iso2": "KY",
+    "Iso3": "CYM",
+    "dialCode": "+1-345"
+  },
+  {
+    "name": "Central African Republic",
+    "Iso2": "CF",
+    "Iso3": "CAF",
+    "dialCode": "+236"
+  },
+  {
+    "name": "Chad",
+    "Iso2": "TD",
+    "Iso3": "TCD",
+    "dialCode": "+235"
+  },
+  {
+    "name": "Chile",
+    "Iso2": "CL",
+    "Iso3": "CHL",
+    "dialCode": "+56"
+  },
+  {
+    "name": "China",
+    "Iso2": "CN",
+    "Iso3": "CHN",
+    "dialCode": "+86"
+  },
+  {
+    "name": "Christmas Island",
+    "Iso2": "CX",
+    "Iso3": "CXR",
+    "dialCode": "+61"
+  },
+  {
+    "name": "Cocos (Keeling) Islands",
+    "Iso2": "CC",
+    "Iso3": "CCK",
+    "dialCode": "+61"
+  },
+  {
+    "name": "Colombia",
+    "Iso2": "CO",
+    "Iso3": "COL",
+    "dialCode": "+57"
+  },
+  {
+    "name": "Comoros",
+    "Iso2": "KM",
+    "Iso3": "COM",
+    "dialCode": "+269"
+  },
+  {
+    "name": "Congo",
+    "Iso2": "CG",
+    "Iso3": "COG",
+    "dialCode": "+242"
+  },
+  {
+    "name": "Cook Islands",
+    "Iso2": "CK",
+    "Iso3": "COK",
+    "dialCode": "+682"
+  },
+  {
+    "name": "Costa Rica",
+    "Iso2": "CR",
+    "Iso3": "CRI",
+    "dialCode": "+506"
+  },
+  {
+    "name": "Cote d'Ivoire",
+    "Iso2": "CI",
+    "Iso3": "CIV",
+    "dialCode": "+225"
+  },
+  {
+    "name": "Croatia",
+    "Iso2": "HR",
+    "Iso3": "HRV",
+    "dialCode": "+385"
+  },
+  {
+    "name": "Cuba",
+    "Iso2": "CU",
+    "Iso3": "CUB",
+    "dialCode": "+53"
+  },
+  {
+    "name": "Curacao",
+    "Iso2": "CW",
+    "Iso3": "CUW",
+    "dialCode": "+599"
+  },
+  {
+    "name": "Cyprus",
+    "Iso2": "CY",
+    "Iso3": "CYP",
+    "dialCode": "+357"
+  },
+  {
+    "name": "Czech Republic",
+    "Iso2": "CZ",
+    "Iso3": "CZE",
+    "dialCode": "+420"
+  },
+  {
+    "name": "Democratic Republic of the Congo",
+    "Iso2": "CD",
+    "Iso3": "COD",
+    "dialCode": "+243"
+  },
+  {
+    "name": "Denmark",
+    "Iso2": "DK",
+    "Iso3": "DNK",
+    "dialCode": "+45"
+  },
+  {
+    "name": "Djibouti",
+    "Iso2": "DJ",
+    "Iso3": "DJI",
+    "dialCode": "+253"
+  },
+  {
+    "name": "Dominica",
+    "Iso2": "DM",
+    "Iso3": "DMA",
+    "dialCode": "+1-767"
+  },
+  {
+    "name": "Dominican Republic",
+    "Iso2": "DO",
+    "Iso3": "DOM",
+    "dialCode": "+1"
+  },
+  {
+    "name": "Ecuador",
+    "Iso2": "EC",
+    "Iso3": "ECU",
+    "dialCode": "+593"
+  },
+  {
+    "name": "Egypt",
+    "Iso2": "EG",
+    "Iso3": "EGY",
+    "dialCode": "+20"
+  },
+  {
+    "name": "El Salvador",
+    "Iso2": "SV",
+    "Iso3": "SLV",
+    "dialCode": "+503"
+  },
+  {
+    "name": "Equatorial Guinea",
+    "Iso2": "GQ",
+    "Iso3": "GNQ",
+    "dialCode": "+240"
+  },
+  {
+    "name": "Eritrea",
+    "Iso2": "ER",
+    "Iso3": "ERI",
+    "dialCode": "+291"
+  },
+  {
+    "name": "Estonia",
+    "Iso2": "EE",
+    "Iso3": "EST",
+    "dialCode": "+372"
+  },
+  {
+    "name": "Ethiopia",
+    "Iso2": "ET",
+    "Iso3": "ETH",
+    "dialCode": "+251"
+  },
+  {
+    "name": "Falkland Islands",
+    "Iso2": "FK",
+    "Iso3": "FLK",
+    "dialCode": "+500"
+  },
+  {
+    "name": "Faroe Islands",
+    "Iso2": "FO",
+    "Iso3": "FRO",
+    "dialCode": "+298"
+  },
+  {
+    "name": "Fiji",
+    "Iso2": "FJ",
+    "Iso3": "FJI",
+    "dialCode": "+679"
+  },
+  {
+    "name": "Finland",
+    "Iso2": "FI",
+    "Iso3": "FIN",
+    "dialCode": "+358"
+  },
+  {
+    "name": "France",
+    "Iso2": "FR",
+    "Iso3": "FRA",
+    "dialCode": "+33"
+  },
+  {
+    "name": "French Guiana",
+    "Iso2": "GF",
+    "Iso3": "GUF",
+    "dialCode": "+594"
+  },
+  {
+    "name": "French Polynesia",
+    "Iso2": "PF",
+    "Iso3": "PYF",
+    "dialCode": "+689"
+  },
+  {
+    "name": "Gabon",
+    "Iso2": "GA",
+    "Iso3": "GAB",
+    "dialCode": "+241"
+  },
+  {
+    "name": "Gambia",
+    "Iso2": "GM",
+    "Iso3": "GMB",
+    "dialCode": "+220"
+  },
+  {
+    "name": "Georgia",
+    "Iso2": "GE",
+    "Iso3": "GEO",
+    "dialCode": "+995"
+  },
+  {
+    "name": "Germany",
+    "Iso2": "DE",
+    "Iso3": "DEU",
+    "dialCode": "+49"
+  },
+  {
+    "name": "Ghana",
+    "Iso2": "GH",
+    "Iso3": "GHA",
+    "dialCode": "+233"
+  },
+  {
+    "name": "Gibraltar",
+    "Iso2": "GI",
+    "Iso3": "GIB",
+    "dialCode": "+350"
+  },
+  {
+    "name": "Greece",
+    "Iso2": "GR",
+    "Iso3": "GRC",
+    "dialCode": "+30"
+  },
+  {
+    "name": "Greenland",
+    "Iso2": "GL",
+    "Iso3": "GRL",
+    "dialCode": "+299"
+  },
+  {
+    "name": "Grenada",
+    "Iso2": "GD",
+    "Iso3": "GRD",
+    "dialCode": "+1-473"
+  },
+  {
+    "name": "Guadeloupe",
+    "Iso2": "GP",
+    "Iso3": "GLP",
+    "dialCode": "+590"
+  },
+  {
+    "name": "Guam",
+    "Iso2": "GU",
+    "Iso3": "GUM",
+    "dialCode": "+1-671"
+  },
+  {
+    "name": "Guatemala",
+    "Iso2": "GT",
+    "Iso3": "GTM",
+    "dialCode": "+502"
+  },
+  {
+    "name": "Guernsey",
+    "Iso2": "GG",
+    "Iso3": "GGY",
+    "dialCode": "+44"
+  },
+  {
+    "name": "Guinea",
+    "Iso2": "GN",
+    "Iso3": "GIN",
+    "dialCode": "+224"
+  },
+  {
+    "name": "Guinea-Bissau",
+    "Iso2": "GW",
+    "Iso3": "GNB",
+    "dialCode": "+245"
+  },
+  {
+    "name": "Guyana",
+    "Iso2": "GY",
+    "Iso3": "GUY",
+    "dialCode": "+592"
+  },
+  {
+    "name": "Haiti",
+    "Iso2": "HT",
+    "Iso3": "HTI",
+    "dialCode": "+509"
+  },
+  {
+    "name": "Heard Island and McDonald Islands",
+    "Iso2": "HM",
+    "Iso3": "HMD",
+    "dialCode": "+672"
+  },
+  {
+    "name": "Vatican City State (Holy See)",
+    "Iso2": "VA",
+    "Iso3": "VAT",
+    "dialCode": "+39"
+  },
+  {
+    "name": "Honduras",
+    "Iso2": "HN",
+    "Iso3": "HND",
+    "dialCode": "+504"
+  },
+  {
+    "name": "Hong Kong",
+    "Iso2": "HK",
+    "Iso3": "HKG",
+    "dialCode": "+852"
+  },
+  {
+    "name": "Hungary",
+    "Iso2": "HU",
+    "Iso3": "HUN",
+    "dialCode": "+36"
+  },
+  {
+    "name": "Iceland",
+    "Iso2": "IS",
+    "Iso3": "ISL",
+    "dialCode": "+354"
+  },
+  {
+    "name": "India",
+    "Iso2": "IN",
+    "Iso3": "IND",
+    "dialCode": "+91"
+  },
+  {
+    "name": "Indonesia",
+    "Iso2": "ID",
+    "Iso3": "IDN",
+    "dialCode": "+62"
+  },
+  {
+    "name": "Iran",
+    "Iso2": "IR",
+    "Iso3": "IRN",
+    "dialCode": "+98"
+  },
+  {
+    "name": "Iraq",
+    "Iso2": "IQ",
+    "Iso3": "IRQ",
+    "dialCode": "+964"
+  },
+  {
+    "name": "Ireland",
+    "Iso2": "IE",
+    "Iso3": "IRL",
+    "dialCode": "+353"
+  },
+  {
+    "name": "Isle of Man",
+    "Iso2": "IM",
+    "Iso3": "IMN",
+    "dialCode": "+44"
+  },
+  {
+    "name": "Israel",
+    "Iso2": "IL",
+    "Iso3": "ISR",
+    "dialCode": "+972"
+  },
+  {
+    "name": "Italy",
+    "Iso2": "IT",
+    "Iso3": "ITA",
+    "dialCode": "+39"
+  },
+  {
+    "name": "Jamaica",
+    "Iso2": "JM",
+    "Iso3": "JAM",
+    "dialCode": "+1-876"
+  },
+  {
+    "name": "Japan",
+    "Iso2": "JP",
+    "Iso3": "JPN",
+    "dialCode": "+81"
+  },
+  {
+    "name": "Jersey",
+    "Iso2": "JE",
+    "Iso3": "JEY",
+    "dialCode": "+44"
+  },
+  {
+    "name": "Jordan",
+    "Iso2": "JO",
+    "Iso3": "JOR",
+    "dialCode": "+962"
+  },
+  {
+    "name": "Kazakhstan",
+    "Iso2": "KZ",
+    "Iso3": "KAZ",
+    "dialCode": "+7"
+  },
+  {
+    "name": "Kenya",
+    "Iso2": "KE",
+    "Iso3": "KEN",
+    "dialCode": "+254"
+  },
+  {
+    "name": "Kiribati",
+    "Iso2": "KI",
+    "Iso3": "KIR",
+    "dialCode": "+686"
+  },
+  {
+    "name": "Kuwait",
+    "Iso2": "KW",
+    "Iso3": "KWT",
+    "dialCode": "+965"
+  },
+  {
+    "name": "Kyrgyzstan",
+    "Iso2": "KG",
+    "Iso3": "KGZ",
+    "dialCode": "+996"
+  },
+  {
+    "name": "Laos",
+    "Iso2": "LA",
+    "Iso3": "LAO",
+    "dialCode": "+856"
+  },
+  {
+    "name": "Latvia",
+    "Iso2": "LV",
+    "Iso3": "LVA",
+    "dialCode": "+371"
+  },
+  {
+    "name": "Lebanon",
+    "Iso2": "LB",
+    "Iso3": "LBN",
+    "dialCode": "+961"
+  },
+  {
+    "name": "Lesotho",
+    "Iso2": "LS",
+    "Iso3": "LSO",
+    "dialCode": "+266"
+  },
+  {
+    "name": "Liberia",
+    "Iso2": "LR",
+    "Iso3": "LBR",
+    "dialCode": "+231"
+  },
+  {
+    "name": "Libya",
+    "Iso2": "LY",
+    "Iso3": "LBY",
+    "dialCode": "+218"
+  },
+  {
+    "name": "Liechtenstein",
+    "Iso2": "LI",
+    "Iso3": "LIE",
+    "dialCode": "+423"
+  },
+  {
+    "name": "Lithuania",
+    "Iso2": "LT",
+    "Iso3": "LTU",
+    "dialCode": "+370"
+  },
+  {
+    "name": "Luxembourg",
+    "Iso2": "LU",
+    "Iso3": "LUX",
+    "dialCode": "+352"
+  },
+  {
+    "name": "Macau",
+    "Iso2": "MO",
+    "Iso3": "MAC",
+    "dialCode": "+853"
+  },
+  {
+    "name": "Madagascar",
+    "Iso2": "MG",
+    "Iso3": "MDG",
+    "dialCode": "+261"
+  },
+  {
+    "name": "Malawi",
+    "Iso2": "MW",
+    "Iso3": "MWI",
+    "dialCode": "+265"
+  },
+  {
+    "name": "Malaysia",
+    "Iso2": "MY",
+    "Iso3": "MYS",
+    "dialCode": "+60"
+  },
+  {
+    "name": "Maldives",
+    "Iso2": "MV",
+    "Iso3": "MDV",
+    "dialCode": "+960"
+  },
+  {
+    "name": "Mali",
+    "Iso2": "ML",
+    "Iso3": "MLI",
+    "dialCode": "+223"
+  },
+  {
+    "name": "Malta",
+    "Iso2": "MT",
+    "Iso3": "MLT" ,
+    "dialCode": "+356"
+  },
+  {
+    "name": "Marshall Islands",
+    "Iso2": "MH",
+    "Iso3": "MHL",
+    "dialCode": "+692"
+  },
+  {
+    "name": "Martinique",
+    "Iso2": "MQ",
+    "Iso3": "MTQ",
+    "dialCode": "+596"
+  },
+  {
+    "name": "Mauritania",
+    "Iso2": "MR",
+    "Iso3": "MRT",
+    "dialCode": "+222"
+  },
+  {
+    "name": "Mauritius",
+    "Iso2": "MU",
+    "Iso3": "MUS",
+    "dialCode": "+230"
+  },
+  {
+    "name": "Mayotte",
+    "Iso2": "YT",
+    "Iso3": "MYT",
+    "dialCode": "+262"
+  },
+  {
+    "name": "Mexico",
+    "Iso2": "MX",
+    "Iso3": "MEX",
+    "dialCode": "+52"
+  },
+  {
+    "name": "Monaco",
+    "Iso2": "MC",
+    "Iso3": "MCO",
+    "dialCode": "+377"
+  },
+  {
+    "name": "Mongolia",
+    "Iso2": "MN",
+    "Iso3": "MNG",
+    "dialCode": "+976"
+  },
+  {
+    "name": "Montenegro",
+    "Iso2": "ME",
+    "Iso3": "MNE",
+    "dialCode": "+382"
+  },
+  {
+    "name": "Montserrat",
+    "Iso2": "MS",
+    "Iso3": "MSR",
+    "dialCode": "+1-664"
+  },
+  {
+    "name": "Morocco",
+    "Iso2": "MA",
+    "Iso3": "MAR",
+    "dialCode": "+212"
+  },
+  {
+    "name": "Mozambique",
+    "Iso2": "MZ",
+    "Iso3": "MOZ",
+    "dialCode": "+258"
+  },
+  {
+    "name": "Myanmar",
+    "Iso2": "MM",
+    "Iso3": "MMR",
+    "dialCode": "+95"
+  },
+  {
+    "name": "Namibia",
+    "Iso2": "NA",
+    "Iso3": "NAM",
+    "dialCode": "+264"
+  },
+  {
+    "name": "Nauru",
+    "Iso2": "NR",
+    "Iso3": "NRU",
+    "dialCode": "+674"
+  },
+  {
+    "name": "Nepal",
+    "Iso2": "NP",
+    "Iso3": "NPL",
+    "dialCode": "+977"
+  },
+  {
+    "name": "Netherlands",
+    "Iso2": "NL",
+    "Iso3": "NLD",
+    "dialCode": "+31"
+  },
+  {
+    "name": "New Caledonia",
+    "Iso2": "NC",
+    "Iso3": "NCL",
+    "dialCode": "+687"
+  },
+  {
+    "name": "New Zealand",
+    "Iso2": "NZ",
+    "Iso3": "NZL",
+    "dialCode": "+64"
+  },
+  {
+    "name": "Nicaragua",
+    "Iso2": "NI",
+    "Iso3": "NIC",
+    "dialCode": "+505"
+  },
+  {
+    "name": "Niger",
+    "Iso2": "NE",
+    "Iso3": "NER",
+    "dialCode": "+227"
+  },
+  {
+    "name": "Nigeria",
+    "Iso2": "NG",
+    "Iso3": "NGA",
+    "dialCode": "+234"
+  },
+  {
+    "name": "Niue",
+    "Iso2": "NU",
+    "Iso3": "NIU",
+    "dialCode": "+683"
+  },
+  {
+    "name": "Norfolk Island",
+    "Iso2": "NF",
+    "Iso3": "NFK",
+    "dialCode": "+672"
+  },
+  {
+    "name": "Northern Mariana Islands",
+    "Iso2": "MP",
+    "Iso3": "MNP",
+    "dialCode": "+1-670"
+  },
+  {
+    "name": "Norway",
+    "Iso2": "NO",
+    "Iso3": "NOR",
+    "dialCode": "+47"
+  },
+  {
+    "name": "Oman",
+    "Iso2": "OM",
+    "Iso3": "OMN",
+    "dialCode": "+968"
+  },
+  {
+    "name": "Pakistan",
+    "Iso2": "PK",
+    "Iso3": "PAK",
+    "dialCode": "+92"
+  },
+  {
+    "name": "Palau",
+    "Iso2": "PW",
+    "Iso3": "PLW",
+    "dialCode": "+680"
+  },
+  {
+    "name": "Panama",
+    "Iso2": "PA",
+    "Iso3": "PAN",
+    "dialCode": "+507"
+  },
+  {
+    "name": "Papua New Guinea",
+    "Iso2": "PG",
+    "Iso3": "PNG",
+    "dialCode": "+675"
+  },
+  {
+    "name": "Paraguay",
+    "Iso2": "PY",
+    "Iso3": "PRY",
+    "dialCode": "+595"
+  },
+  {
+    "name": "Peru",
+    "Iso2": "PE",
+    "Iso3": "PER",
+    "dialCode": "+51"
+  },
+  {
+    "name": "Philippines",
+    "Iso2": "PH",
+    "Iso3": "PHL",
+    "dialCode": "+63"
+  },
+  {
+    "name": "Pitcairn",
+    "Iso2": "PN",
+    "Iso3": "PCN",
+    "dialCode": "+64"
+  },
+  {
+    "name": "Poland",
+    "Iso2": "PL",
+    "Iso3": "POL",
+    "dialCode": "+48"
+  },
+  {
+    "name": "Portugal",
+    "Iso2": "PT",
+    "Iso3": "PRT",
+    "dialCode": "+351"
+  },
+  {
+    "name": "Puerto Rico",
+    "Iso2": "PR",
+    "Iso3": "PRI",
+    "dialCode": "+1-787"
+  },
+  {
+    "name": "Qatar",
+    "Iso2": "QA",
+    "Iso3": "QAT",
+    "dialCode": "+974"
+  },
+  {
+    "name": "Réunion",
+    "Iso2": "RE",
+    "Iso3": "REU",
+    "dialCode": "+262"
+  },
+  {
+    "name": "Moldova",
+    "Iso2": "MD",
+    "Iso3": "MDA",
+    "dialCode": "+373"
+  },
+  {
+    "name": "North Macedonia",
+    "Iso2": "MK",
+    "Iso3": "MKD",
+    "dialCode": "+389"
+  },
+  {
+    "name": "Republic of Korea",
+    "Iso2": "KR",
+    "Iso3": "KOR",
+    "dialCode": "+82"
+  },
+  {
+    "name": "Romania",
+    "Iso2": "RO",
+    "Iso3": "ROU",
+    "dialCode": "+40"
+  },
+  {
+    "name": "Rwanda",
+    "Iso2": "RW",
+    "Iso3": "RWA",
+    "dialCode": "+250"
+  },
+  {
+    "name": "Russian Federation",
+    "Iso2": "RU",
+    "Iso3": "RUS",
+    "dialCode": "+7"
+  },
+  {
+    "name": "Saint Kitts and Nevis",
+    "Iso2": "KN",
+    "Iso3": "KNA",
+    "dialCode": "+1-869"
+  },
+  {
+    "name": "Saint Lucia",
+    "Iso2": "LC",
+    "Iso3": "LCA",
+    "dialCode": "+1-758"
+  },
+  {
+    "name": "Saint Martin",
+    "Iso2": "MF",
+    "Iso3": "MAF",
+    "dialCode": "+590"
+  },
+  {
+    "name": "Saint Pierre and Miquelon",
+    "Iso2": "PM",
+    "Iso3": "SPM",
+    "dialCode": "+508"
+  },
+  {
+    "name": "Saint Vincent and the Grenadines",
+    "Iso2": "VC",
+    "Iso3": "VCT",
+    "dialCode": "+1-784"
+  },
+  {
+    "name": "Samoa",
+    "Iso2": "WS",
+    "Iso3": "WSM",
+    "dialCode": "+685"
+  },
+  {
+    "name": "San Marino",
+    "Iso2": "SM",
+    "Iso3": "SMR",
+    "dialCode": "+378"
+  },
+  {
+    "name": "Sao Tome and Principe",
+    "Iso2": "ST",
+    "Iso3": "STP",
+    "dialCode": "+239"
+  },
+  {
+    "name": "Saudi Arabia",
+    "Iso2": "SA",
+    "Iso3": "SAU",
+    "dialCode": "+966"
+  },
+  {
+    "name": "Senegal",
+    "Iso2": "SN",
+    "Iso3": "SEN",
+    "dialCode": "+221"
+  },
+  {
+    "name": "Serbia",
+    "Iso2": "RS",
+    "Iso3": "SRB",
+    "dialCode": "+381"
+  },
+  {
+    "name": "Seychelles",
+    "Iso2": "SC",
+    "Iso3": "SYC",
+    "dialCode": "+248"
+  },
+  {
+    "name": "Sierra Leone",
+    "Iso2": "SL",
+    "Iso3": "SLE",
+    "dialCode": "+232"
+  },
+  {
+    "name": "Singapore",
+    "Iso2": "SG",
+    "Iso3": "SGP",
+    "dialCode": "+65"
+  },
+  {
+    "name": "Slovakia",
+    "Iso2": "SK",
+    "Iso3": "SVK",
+    "dialCode": "+421"
+  },
+  {
+    "name": "Slovenia",
+    "Iso2": "SI",
+    "Iso3": "SVN",
+    "dialCode": "+386"
+  },
+  {
+    "name": "Solomon Islands",
+    "Iso2": "SB",
+    "Iso3": "SLB",
+    "dialCode": "+677"
+  },
+  {
+    "name": "Somalia",
+    "Iso2": "SO",
+    "Iso3": "SOM",
+    "dialCode": "+252"
+  },
+  {
+    "name": "South Africa",
+    "Iso2": "ZA",
+    "Iso3": "ZAF",
+    "dialCode": "+27"
+  },
+  {
+    "name": "South Georgia and the South Sandwich Islands",
+    "Iso2": "GS",
+    "Iso3": "SGS",
+    "dialCode": "+500"
+  },
+  {
+    "name": " South Sudan",
+    "Iso2": "SS",
+    "Iso3": "SSD",
+    "dialCode": "+211"
+  },
+  {
+    "name": "Spain",
+    "Iso2": "ES",
+    "Iso3": "ESP",
+    "dialCode": "+34"
+  },
+  {
+    "name": "Sri Lanka",
+    "Iso2": "LK",
+    "Iso3": "LKA",
+    "dialCode": "+94"
+  },
+  {
+    "name": "State of Palestine",
+    "Iso2": "PS",
+    "Iso3": "PSE",
+    "dialCode": "+970"
+  },
+  {
+    "name": "Sudan",
+    "Iso2": "SD",
+    "Iso3": "SDN",
+    "dialCode": "+249"
+  },
+  {
+    "name": "Suriname",
+    "Iso2": "SR",
+    "Iso3": "SUR",
+    "dialCode": "+597"
+  },
+  {
+    "name": "Swaziland",
+    "Iso2": "SZ",
+    "Iso3": "SWZ",
+    "dialCode": "+268"
+  },
+  {
+    "name": "Sweden",
+    "Iso2": "SE",
+    "Iso3": "SWE",
+    "dialCode": "+46"
+  },
+  {
+    "name": "Switzerland",
+    "Iso2": "CH",
+    "Iso3": "CHE",
+    "dialCode": "+41"
+  },
+  {
+    "name": "Syria",
+    "Iso2": "SY",
+    "Iso3": "SYR",
+    "dialCode": "+963"
+  },
+  {
+    "name": "Taiwan",
+    "Iso2": "TW",
+    "Iso3": "TWN",
+    "dialCode": "+886"
+  },
+  {
+    "name": "Tajikistan",
+    "Iso2": "TJ",
+    "Iso3": "TJK",
+    "dialCode": "+992"
+  },
+  {
+    "name": "Tanzania",
+    "Iso2": "TZ",
+    "Iso3": "TZA",
+    "dialCode": "+255"
+  },
+  {
+    "name": "Thailand",
+    "Iso2": "TH",
+    "Iso3": "THA",
+    "dialCode": "+66"
+  },
+  {
+    "name": "Timor-Leste",
+    "Iso2": "TL",
+    "Iso3": "TLS",
+    "dialCode": "+670"
+  },
+  {
+    "name": "Togo",
+    "Iso2": "TG",
+    "Iso3": "TGO",
+    "dialCode": "+228"
+  },
+  {
+    "name": "Tokelau",
+    "Iso2": "TK",
+    "Iso3": "TKL",
+    "dialCode": "+690"
+  },
+  {
+    "name": "Tonga",
+    "Iso2": "TO",
+    "Iso3": "TON",
+    "dialCode": "+676"
+  },
+  {
+    "name": "Trinidad and Tobago",
+    "Iso2": "TT",
+    "Iso3": "TTO",
+    "dialCode": "+1-868"
+  },
+  {
+    "name": "Tunisia",
+    "Iso2": "TN",
+    "Iso3": "TUN",
+    "dialCode": "+216"
+  },
+  {
+    "name": "Turkey",
+    "Iso2": "TR",
+    "Iso3": "TUR",
+    "dialCode": "+90"
+  },
+  {
+    "name": "Turkmenistan",
+    "Iso2": "TM",
+    "Iso3": "TKM",
+    "dialCode": "+993"
+  },
+  {
+    "name": "Turks and Caicos Islands",
+    "Iso2": "TC",
+    "Iso3": "TCA",
+    "dialCode": "+1-649"
+  },
+  {
+    "name": "Tuvalu",
+    "Iso2": "TV",
+    "Iso3": "TUV",
+    "dialCode": "+688"
+  },
+  {
+    "name": "Uganda",
+    "Iso2": "UG",
+    "Iso3": "UGA",
+    "dialCode": "+256"
+  },
+  {
+    "name": "Ukraine",
+    "Iso2": "UA",
+    "Iso3": "UKR",
+    "dialCode": "+380"
+  },
+  {
+    "name": "United Arab Emirates",
+    "Iso2": "AE",
+    "Iso3": "ARE",
+    "dialCode": "+971"
+  },
+  {
+    "name": "United Kingdom",
+    "Iso2": "GB",
+    "Iso3": "GBR",
+    "dialCode": "+44"
+  },
+  {
+    "name": "United States",
+    "Iso2": "US",
+    "Iso3": "USA",
+    "dialCode": "+1"
+  },
+  {
+    "name": "United States Minor Outlying Islands",
+    "Iso2": "UM",
+    "Iso3": "UMI",
+    "dialCode": "+1"
+  },
+  {
+    "name": "Uruguay",
+    "Iso2": "UY",
+    "Iso3": "URY",
+    "dialCode": "+598"
+  },
+  {
+    "name": "Uzbekistan",
+    "Iso2": "UZ",
+    "Iso3": "UZB",
+    "dialCode": "+998"
+  },
+  {
+    "name": "Vanuatu",
+    "Iso2": "VU",
+    "Iso3": "VUT",
+    "dialCode": "+678"
+  },
+  {
+    "name": "Vietnam",
+    "Iso2": "VN",
+    "Iso3": "VNM",
+    "dialCode": "+84"
+  },
+  {
+    "name": "Virgin Islands",
+    "Iso2": "VG",
+    "Iso3": "VGB",
+    "dialCode": "+1-284"
+  },
+  {
+    "name": "Wallis and Futuna",
+    "Iso2": "WF",
+    "Iso3": "WLF",
+    "dialCode": "+681"
+  },
+  {
+    "name": "Kosovo",
+    "Iso2": "XK",
+    "Iso3": "XKX",
+    "dialCode": "+383"
+  },
+  {
+    "name": "Yemen",
+    "Iso2": "YE",
+    "Iso3": "YEM",
+    "dialCode": "+967"
+  },
+  {
+    "name": "Zambia",
+    "Iso2": "ZM",
+    "Iso3": "ZMB",
+    "dialCode": "+260"
+  },
+  {
+    "name": "Zimbabwe",
+    "Iso2": "ZW",
+    "Iso3": "ZWE",
+    "dialCode": "+263"
+  }
+];
+    artx.userCountry = "IN";
+    artx.userRegion = "as";
+    artx.industries = ["Architect","Interior Designer","Landscape Architect","Engineer","Builder\/Contractor","3D Artist","Student","Other"];
+    artx.sketchupVersion = 0;
+    artx.sliderImages = [
+        {
+            "src": "/uploads/24/7/hvixo8-Southwald_Beach_House.jpg",
+            "text": "Southwold Beach House, Tom Groves Studio for Architecture For London",
+            "color": "#474c3c"
+        },
+        {
+            "src": "/uploads/24/7/a9atbs-Axson-Office_New-Works_Coombe-Street.jpg",
+            "text": "Coombe Street, Axson Office for New Works",
+            "color": "#7f503d"
+        },
+        {
+            "src": "/uploads/24/7/jmbcf4-Passivehouse_Cohousing.jpg",
+            "text": "Passivhaus Cohousing, Architecture For London",
+            "color": "#a3a594"
+        },
+        {
+            "src": "/uploads/24/10/y82yqm-OssianArchitects-StockbridgeTownhouse-Image06.jpg",
+            "text": "Stockbridge Townhouse, Ossian Architects",
+            "color": "#9a887a"
+        },
+        {
+            "src": "/uploads/23/4/f6ok3c-haa-tg-rc.jpg",
+            "text": "Hamilton Mausoleum, Titas Grikevičius &amp; Ross Cameron",
+            "color": "#9c9a91"
+        },
+        // {
+        //     "src": "/uploads/24/7/xpmucv-Axson-Office_O'Donnell-Brown_Crichton.jpg",
+        //     "text": "Chrichton Project, Axson Office for O'Donnell Brown",
+        //     "color": "#2a1f13"
+        // },
+        // {
+        //     "src": "/uploads/24/7/2v3xol-Axson-Office_Studio-Millership_Bendix.jpg",
+        //     "text": "Axson Office for Studio Millership",
+        //     "color": "#5f4e46"
+        // }
+    ];
+</script>
+<script src="/dist/lib/piexif.js?v=5de873cc"></script>
+    <script src="/dist/lib/jquery-3.4.1.min.js?v=2115753c" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/dist/lib/fancybox@5.0.min.css?v=82269e38">
+<link rel="stylesheet" href="/dist/css/lightbox-overrides.min.css?v=d9fe50da">
+<script src="/dist/lib/fancybox@5.0.umd.min.js?v=2dbee8e9"></script>
+<script src="/dist/lib/day.min.js?v=6510bee6"></script>
+<script src="/dist/js/components/CreateElement.js?v=c828bc32"></script>
+<script src="/dist/js/handler/BrandRequest.js?v=e9c3f47c"></script>
+<script src="/dist/js/spa/namespace.js?v=3d22f456"></script>
+<script src="/dist/js/spa/TextureView.js?v=d89df93a"></script>
+<script src="/dist/js/spa/SpaManager.js?v=d8c2d217"></script>
+<script src="/dist/js/architextures.min.js?v=70e463a9"></script>
+<link rel="stylesheet" href="/dist/lib/flickity.min.css?v=a5c05e6b">
+<script src="/dist/lib/flickity.pkgd.min.js?v=e96d27e9"></script>
+<script src="/dist/lib/panzoom.min.js?v=e1689fb8"></script>
+<script src="/dist/js/handler/RegistrationForm.js?v=ac30927c"></script>
+<script src="/dist/js/handler/CollectRegistrationData.js?v=f165694a"></script>
+<script src="/dist/js/handler/UserRegistration.js?v=98c2fd5d"></script>
+<script src="/dist/js/handler/ImageSlides.js?v=44427dd2"></script>
+<script src="/dist/js/components/AbstractMenuItems.js?v=c1a749f5"></script>
+<script src="/dist/js/components/AbstractContextMenu.js?v=e32641d2"></script>
+<script src="/dist/js/components/SearchSelect.js?v=c899ce70"></script>
+<script src="/dist/js/components/RegularSelectMenu.js?v=6772f7c0"></script>
+<script src="/dist/js/components/CategoryMenu.js?v=bbda1836"></script>
+<script src="/dist/js/components/BrandMenu.js?v=fa9d170f"></script>
+<script src="/dist/js/components/CheckboxSelectMenu.js?v=a988342d"></script>
+<script src="/dist/js/components/SearchCheckboxMenu.js?v=e174b691"></script>
+<script src="/dist/lib/Sortable.min.js?v=e074fbba"></script>
+<script src="/dist/js/handler/PositionOverrideHandler.js?v=252c35a3"></script>
+<script src="/dist/js/collections/namespace.js?v=35dec746"></script>
+<script src="/dist/js/collections/api.js?v=571d0997"></script>
+
+<script src="/dist/js/collections/SaveInCollectionsMenu.js?v=c02b0892"></script>
+
+<script src="/dist/js/collections/CollectionsManager.js?v=35969567"></script>
+<script src="/dist/js/collections/CollectionsListPage.js?v=d4755a50"></script>
+<script src="/dist/js/collections/CollectionDetailPage.js?v=98786368"></script>
+<script src="/dist/js/actions/show-registration-modal.js?v=f2aad366"></script>
+<link rel="stylesheet" href="/build/modal-BYApU0hL.css">
+    <link rel="stylesheet" href="/build/theme-D4lgSMP2.css">
+</head>
+<body>
+    <a class="skip-to-content-link leftright" data-skip-to-content-link href="#main-about-content">Skip to main content</a>
+    <div id="page-body">
+        <div class="lr-page">
+            <div class="lr-left column-container ">
+                
+                <div class="lr-slide">
+    <div class='cc fw fh' style='background-color: rgb(222, 198, 167);background-size: 500px; background-position: center center; background-image: url('https://cdn.architextures.org/brands/712/uploads/2591771/textures/2591771_rb5v3r_texture_map.jpg');'>
+        <img style='width:500px;height:auto;' alt='A seamless fabric texture with plain blue sheer units arranged in a None pattern' src='https://cdn.architextures.org/brands/712/uploads/2591771/textures/2591771_rb5v3r_texture_map.jpg'>
+    </div>
+</div>
+            </div>
+            <div class="lr-right sect-container column-container gallery">
+                <div class="top">
+    <div class="cc">
+        <a href="/">
+                            <img id="logo" alt="ARTX, the Architextures logo" src="/img/artx-logo.svg">
+                    </a>
+    </div>
+    <div class="cc s-gap">
+                            <a id="pro-button-header" href="/pro" class="fbutt lilac">Get Pro</a>
+                            <a href="/login?redirect=%2Ftextures%2F6955" class="fbutt">Login</a>
+        
+        <div class="home-menu-container">
+            <img id="show-main-menu" class="menu-icon icon" src="/icon/kebab.svg" draggable="false">
+            <div id="main-menu" class="nav-menu home-menu-content hide-me main-menu-position">
+                <div class="home-menu-close-container" id="close-main-menu">
+                        <svg width="16" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 160 160">
+                            <path d="M27.2,122.2L122.2,27.2l10.6,10.6-95,95-10.6-10.6Z"/>
+                            <path d="M37.8,27.2l95,95-10.6,10.6L27.2,37.8l10.6-10.6Z"/>
+                        </svg>
+                    </div>
+                <div class="nav-menu-items">
+                        <a class="nav-menu-item" href="/create" >
+        <div>Create</div>
+    </a>
+<a class="nav-menu-item" href="/textures" >
+    <div>Seamless Textures</div>
+</a>
+<a class="nav-menu-item" target="_blank" href="https://stories.architextures.org" >
+    <div>Stories</div>
+</a>
+<a class="nav-menu-item" href="https://manufacturers.architextures.org/home" >
+    <div>For Manufacturers</div>
+</a>
+<a class="nav-menu-item" href="/about" >
+    <div>About &amp; Contact</div>
+</a>
+<a class="nav-menu-item" href="/user-guide" >
+    <div>User guide</div>
+</a>
+    <a class="nav-menu-item" href="/pro" >
+        <div>Get a Pro Account</div>
+    </a>
+    <a class="nav-menu-item menu-link" href="/login?redirect=%2Ftextures%2F6955">
+        <div class="fr s-gap">
+            Login
+        </div>
+    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (()=>{
+        const userMenu = document.getElementById("user-menu");
+        const showUserMenu = document.getElementById("show-user-menu");
+        const closeUserMenu = document.getElementById("close-user-menu");
+        const mainMenu = document.getElementById("main-menu");
+        const showMainMenu = document.getElementById("show-main-menu");
+        const closeMainMenu = document.getElementById("close-main-menu");
+
+        /**
+         * Event listener to close the dropdown menus when clicked outside of them
+         */
+        document.addEventListener("click", function(event) {
+            // close main menu
+            if(
+                mainMenu &&
+                !mainMenu.contains(event.target) &&
+                !mainMenu.classList.contains("hide-me") &&
+                !document.getElementById('show-main-menu').contains(event.target)
+            ) {
+                mainMenu.classList.add("hide-me");
+            }
+            // close user menu
+            if(
+                userMenu &&
+                !userMenu.contains(event.target) &&
+                !userMenu.classList.contains("hide-me") &&
+                !document.getElementById('show-user-menu').contains(event.target)
+            ) {
+                userMenu.classList.add("hide-me");
+            }
+        });
+
+
+        [
+            [showUserMenu, userMenu],
+            [showMainMenu, mainMenu]
+        ].forEach(([button, menu]) => {
+            if (button && menu) {
+                button.addEventListener("click", () => menu.classList.toggle("hide-me"));
+            }
+        });
+
+        if (closeMainMenu) {
+            closeMainMenu.addEventListener("click", () => mainMenu.classList.add("hide-me"));
+        }
+        if (closeUserMenu) {
+            closeUserMenu.addEventListener("click", () => userMenu.classList.add("hide-me"));
+        }
+    })();
+</script>
+                <div class="lr-content">
+                    <div class="gallery-content">                        <div class="lr-header row column vstin">
+                            <h1 class="lr-title">Plain Blue Sheer</h1>
+                            <div class="stin cv">
+            <div>
+            <div class="inlab">Maker</div>
+            <a target="_blank" href="https://textures.twinbru.com/en/FabricLibrary?utm_source=architextures&amp;utm_campaign=fabriclibrary">Fabric Library</a>
+        </div>
+        <div>
+        <div class="inlab">Category</div>
+        <div>Fabric</div>
+    </div>
+</div>
+<div class="fbutt-container">
+    <div class="fbutt download">Download</div>
+    <div class="fbutt edit">Edit</div>
+            <a href="https://textures.twinbru.com/en/FabricLibrary?utm_source=architextures&amp;utm_campaign=fabriclibrary" target="_blank" class="fbutt link"><img class="blogo" src="https://cdn.architextures.org/uploads/25/7/jty3lr-logo_fabric-library_original_large.png?s=200"></a>
+    </div>
+                        </div>
+                        <div class="row column">
+    <div class="lr-section-content para">This plain design drapery fabric features sheer characteristics and is available in a blue tone. Made from 52% Recycled Polyester, 48% Polyester, it has a usable width of 308 cm and a fabric weight of 116 g/m². This is a plain fabric with no repeat. With a wear resistance of unspecified and certifications including OEKO-TEX 2111231, ISO 14001, B1 Germany, BS5867 part 2 type B, NFPA 701, AATCC 96, CAN/ULC S109 large flame, CAN/ULC S109 small flame, Oeko-Tex 2111231, it is a reliable option for both residential and commercial interiors. Most Fabric Library fabrics meet fire safety standards, making them especially suited for contract applications. Fabric Library offers high-quality, decorative drapery fabrics that meet the latest environmental standards. Luxuriously soft and fully washable, they are OEKO-TEX® certified and made to enhance both style and comfort.</div>
+</div>
+<div class="row column soft-top">
+    <p class="input-label">A seamless fabric texture with a plain blue sheer surface. Seamless textures can be tiled repeatedly across a surface without visible seams making them useful for architectural drawings and 3D models. This image can be used as a SketchUp texture, Revit material or imported into Photoshop for use in 2D illustrations. A high resolution version of this texture is available, as well as CAD hatches and PBR maps with Architextures Pro.</p>
+</div>
+                    </div>                </div>
+                                <div class="@container bg-artx-black w-full text-artx-white px-10 @md:px-20 box-border pb-27.5 @md:pb-15 pt-50 @md:pt-35 @xl:pt-13 selection:bg-artx-calacatta selection:text-artx-black">
+    <div class="border-y border-artx-footer-border @md:flex @md:justify-between pb-20">
+        <h2 class="uppercase text-artx-xl font-medium py-20 pr-4">architextures</h2>
+        <div class="grid grid-cols-2 gap-x-25 gap-y-15 @md:flex @md:justify-between @md:pt-20">
+            
+
+<div data-type="grid" class="grid grid-cols-[max-content_max-content] gap-x-8 content-start">
+    <div
+        class="text-artx-footer-header font-secondary text-artx-xs md:text-artx-xs-sm uppercase col-span-2"
+    >materials</div>
+    <ul>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/stone" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Stone
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/brick" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Brick
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/concrete" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Concrete
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/metal" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Metal
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/tile" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Tile
+    </a>
+</li>
+                </ul>
+                <ul>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/wood" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Wood
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/terrazzo" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Terrazzo
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/fabric" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Fabric
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/carpet" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Carpet
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/category/wallpaper" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Wallpaper
+    </a>
+</li>
+                </ul>
+            </div>            
+
+<div data-type="default" class="">
+    <div
+        class="text-artx-footer-header font-secondary text-artx-xs md:text-artx-xs-sm uppercase "
+    >content</div>
+    <ul>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/create" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Create
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Seamless Textures
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/textures/type/pbr" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        PBR Textures
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/hatches" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        CAD & Revit Hatches
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://stories.architextures.org" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        Stories
+    </a>
+</li>
+                </ul>
+            </div>            
+
+<div data-type="default" class="">
+    <div
+        class="text-artx-footer-header font-secondary text-artx-xs md:text-artx-xs-sm uppercase "
+    >documentation</div>
+    <ul>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/user-guide" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        User Guide
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/page/updates" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Updates
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/page/architextures-for-sketchup-guide" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        SketchUp Extension
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/page/architextures-for-revit" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Revit Add-in
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/page/architextures-for-rhino" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Architextures for Rhino
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/page/architextures-for-vectorworks" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Vectorworks plugin
+    </a>
+</li>
+                </ul>
+            </div>            
+
+<div data-type="default" class="">
+    <div
+        class="text-artx-footer-header font-secondary text-artx-xs md:text-artx-xs-sm uppercase "
+    >architextures</div>
+    <ul>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/register" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Register
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/about" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        About
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/about" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Contact
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://144083254.hs-sites-eu1.com/architextures-newsletter-sign-up" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        Newsletter sign-up
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="/pro" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+            >
+        Get a Pro Account
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://manufacturers.architextures.org/home" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        For Manufacturers
+    </a>
+</li>
+                </ul>
+            </div>            
+
+<div data-type="default" class="col-span-2 mt-5 @md:justify-self-end @md:mt-0">
+    <div
+        class="text-artx-footer-header font-secondary text-artx-xs md:text-artx-xs-sm uppercase "
+    >socials</div>
+    <ul class="flex gap-8 @md:block">
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://www.instagram.com/_architextures/" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        Instagram
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://www.linkedin.com/company/architexturesorg" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        LinkedIn
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://www.youtube.com/channel/UCQeRssb0C7UhZkCro4J79BQ" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        YouTube
+    </a>
+</li>
+                    <li class="my-1.5 [[data-type=grid]_&]:first:mt-0">
+    <a href="https://www.pinterest.co.uk/architextureswebsite" class="text-artx-footer-link text-artx-sm @md:text-artx-md"
+                    target="_blank"
+            >
+        Pinterest
+    </a>
+</li>
+                </ul>
+            </div>        </div>
+    </div>
+    <div class="flex justify-between py-10">
+        <div>© Architextures 2026</div>
+        <div><img width="23" alt="ARTX, the Architextures logo" src="/img/white-artx-logo.png"></div>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+    uiListener();
+    const page = artx.spa.TextureView.render({"alt_tag":"A seamless fabric texture with plain blue sheer units arranged in a None pattern","brand":712,"brands_logo":"\/uploads\/25\/7\/jty3lr-logo_fabric-library_original_large.png","brands_name":"Fabric Library","brands_website_link":"https:\/\/textures.twinbru.com\/en\/FabricLibrary?utm_source=architextures&utm_campaign=fabriclibrary","category":"Fabric","color":"#eeeeee","description":"This plain design drapery fabric features sheer characteristics and is available in a blue tone. Made from 52% Recycled Polyester, 48% Polyester, it has a usable width of 308 cm and a fabric weight of 116 g\/m\u00b2. This is a plain fabric with no repeat. With a wear resistance of unspecified and certifications including OEKO-TEX 2111231, ISO 14001, B1 Germany, BS5867 part 2 type B, NFPA 701, AATCC 96, CAN\/ULC S109 large flame, CAN\/ULC S109 small flame, Oeko-Tex 2111231, it is a reliable option for both residential and commercial interiors. Most Fabric Library fabrics meet fire safety standards, making them especially suited for contract applications. Fabric Library offers high-quality, decorative drapery fabrics that meet the latest environmental standards. Luxuriously soft and fully washable, they are OEKO-TEX\u00ae certified and made to enhance both style and comfort.","image_description":"A seamless fabric texture with a plain blue sheer surface. Seamless textures can be tiled repeatedly across a surface without visible seams making them useful for architectural drawings and 3D models. This image can be used as a SketchUp texture, Revit material or imported into Photoshop for use in 2D illustrations. A high resolution version of this texture is available, as well as CAD hatches and PBR maps with Architextures Pro.","height_mm":390,"id":6955,"imgurl":"\/brands\/712\/uploads\/2591771\/textures\/2591771_rb5v3r_texture_map.jpg","materials":[7650],"datasheet":[],"name":"Plain Blue Sheer","params":{"hue":0,"rows":6,"view":"texture","regen":false,"inches":false,"setRes":true,"tileID":"3054","columns":4,"jointID":3,"pxPerMm":0,"randSrc":85326,"trigger":"drawParams","cropType":"new","hatchApp":"autocad","randCrop":87349,"randEdge":78981,"randTone":85451,"tileTilt":0,"tileTint":"#FFFFFF","edgeScale":1,"edgeValue":0,"hatchType":"model","jointTint":"#FFFFFF","jointType":0,"patternId":17,"tileWidth":400,"variation":0,"cornerType":0,"pixelWidth":3000,"shadowBlur":5,"tileHeight":100,"tileStyles":{"a":{"hue":0,"edge":{"scale":1,"width":25,"exclude":[],"profile":"fine"},"tint":"#FFFFFF","finish":{"width":800},"invert":false,"rotate":false,"profile":{"gap":0,"reps":5},"contrast":1,"depthTop":255,"bumpEdges":true,"bumpImage":"grayscale","metalness":0,"roughness":0.85,"brightness":1,"bumpInvert":false,"materialId":"7650","preDefault":{"hue":0,"edge":{"scale":1,"width":25,"exclude":[],"profile":"handmade"},"tint":"#FFFFFF","invert":false,"contrast":"1","brightness":"1","saturation":"1"},"saturation":1,"bumpOpacity":1,"depthBottom":20,"bumpContrast":1.5,"materialWidth":940,"bumpBrightness":1.5,"metalnessImage":"none","roughnessImage":"none","metalnessInvert":false,"roughnessInvert":true,"materialCategory":"brick","metalnessOpacity":1,"roughnessOpacity":1,"displacementEdges":true,"displacementImage":"grayscale","metalnessContrast":1,"roughnessContrast":1,"displacementInvert":false,"displacementOpacity":1,"metalnessBrightness":1,"roughnessBrightness":1,"displacementContrast":1.5,"displacementBrightness":1.5}},"cornerValue":0,"edgeProfile":"handmade","fillScaling":true,"hatchJoints":false,"jointLocked":true,"patternName":"None","patternAngle":30,"recessJoints":true,"tileMinWidth":"50","tileRotation":false,"jointRotation":false,"selectedTiles":[],"shadowOpacity":0.2,"showEdgeDepth":true,"tileMinHeight":"50","tileRealWidth":2000,"diffuseOpacity":0.5,"jointRealWidth":2000,"randFinishCrop":57160,"tonalVariation":"0","tileUploadWidth":null,"additionalStyles":false,"jointdepthBottom":0,"showPatternHatch":true,"patternStretchers":3,"jointWidthVertical":"5","patternRotateAngle":0,"showSurfaceProfile":false,"jointWidthHorizontal":"5","patternAdditionalInteger1":3},"type":null,"width_mm":390,"link":null}, true);
+    const skipToContentLink = createHtml({tag: "a", href: "#main-texture-content", class: "skip-to-content-link leftright", "data-skip-to-content-link": "", text: "Skip to main content"});
+    document.body.innerText = "";
+    insertHtml(skipToContentLink);
+    insertHtml(page);
+</script>
+    <link rel="modulepreload" href="/build/PopperContent-SD8Kraha.js"><link rel="modulepreload" href="/build/dist-CqDTs5Hu.js"><link rel="modulepreload" href="/build/useArtxUser-Cj6sbi0Z.js"><link rel="modulepreload" href="/build/_plugin-vue_export-helper-ZqkoytNy.js"><link rel="modulepreload" href="/build/useAnalytics-B-Iqd_dZ.js"><link rel="modulepreload" href="/build/useCountries-gYP-i-Pc.js"><script src="/build/modal-BaIiHu0H.js" type="module"></script>
+
+<script>
+    window.artx.analytics = {
+        track: (event_name, data) => {
+            let enrichedData = data || {};
+            enrichedData.userId = window.artx.user ? window.artx.user.id : undefined;
+            enrichedData.location = window.artx.location || undefined;
+            if (!enrichedData.hasOwnProperty("source")) {
+                let pathname = window.location.pathname;
+                if (pathname === '/') {
+                    enrichedData.source = 'home';
+                }
+                if (pathname.startsWith('/textures')) {
+                    // !isNaN here checks if the last part *is* a number, ie this matches /textures/1234
+                    let pathNameParts = pathname.split('/');
+                    if (pathNameParts.length === 3 && !isNaN(pathNameParts[2])) {
+                        enrichedData.source = 'textures_view';
+                    }
+                    enrichedData.source = 'texture_listing';
+                }
+                if (pathname.startsWith('/create')) {
+                    enrichedData.source = 'editor';
+                }
+                if (pathname.startsWith('/plugin')) {
+                    enrichedData.source = 'plugin';
+                }
+            }
+
+            // this is to make sure calls to analytics don't block other functionality
+            // if umami is blocked by an ad blocker or otherwise uninitialized
+            if (typeof umami !== 'undefined') {
+                umami.track(event_name, enrichedData);
+                return;
+            }
+
+            console.log(event_name, enrichedData)
+        },
+    }
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"65dfc2be62dc46b0827421a17b521749","spa":2}' crossorigin="anonymous"></script>
+</body>
+<script>
+    </script>
+</html>
