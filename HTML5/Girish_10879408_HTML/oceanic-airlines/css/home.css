@@ -1,0 +1,80 @@
+@font-face {
+  font-family: "Oceanic Display";
+  src: local("Palatino Linotype Bold"), local("Palatino Bold"), local("Book Antiqua Bold");
+  font-weight: bold;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #e6f4ee;
+  background-image: url("../images/waves.svg");
+  color: #173c40;
+  font: 1rem/1.6 "Segoe UI", Arial, sans-serif;
+}
+.masthead, nav, main, footer { width: 94%; max-width: 64rem; margin: 0 auto; }
+.masthead { display: flex; align-items: center; justify-content: center; position: relative; padding: 1.6rem 0; }
+.masthead img { margin-right: .75rem; }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; margin: 0 0 .65rem; }
+h1 { font-family: "Oceanic Display", Georgia, serif; font-size: 2.4rem; margin: 0; }
+.edition, .label { font-size: .75rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+.edition { position: absolute; right: 0; }
+.label { margin: 0 0 .75rem; }
+a { color: #075c60; }
+a:hover { color: #864127; }
+a:focus { outline: 3px solid #983b17; outline-offset: 2px; }
+.skip { position: absolute; left: -100em; }
+.skip:focus { left: 1rem; top: .5rem; background: white; padding: .6rem; z-index: 1; }
+nav { background: #123f47; border-radius: .85rem .85rem 0 0; padding: 0 .55rem; }
+.tabs { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.tabs li { flex: 1 1 9rem; display: flex; align-items: flex-end; height: 5.2rem; padding: 0 .18rem; }
+.tabs a {
+  position: relative; display: block; width: 100%; height: 3rem;
+  padding: .65rem .15rem; border-radius: .6rem .6rem 0 0;
+  background-color: #ffb987; color: #243939; text-align: center;
+  text-decoration: none; font-weight: bold; transition: height .5s ease;
+}
+.tabs a::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; margin-left: -.55rem;
+  border: .55rem solid transparent; border-top: 0; border-bottom-color: #ffb987;
+}
+/* Keep the image on browsers that discard the layered gradient. */
+.tabs a:hover, .tabs a:focus {
+  height: 4.35rem; background-color: #fff3da;
+  background-image: url("../images/waves.svg");
+  background-image: url("../images/waves.svg"), linear-gradient(#fff9eb, #ffdbad);
+}
+.tabs a:hover::before, .tabs a:focus::before { display: none; }
+.tabs a:focus { outline-offset: -4px; }
+main { display: block; background: #fffdf6; padding: 1.5rem; border: 1px solid #acd1c7; }
+.postcard { display: flex; align-items: center; overflow: hidden; background: #124b52; color: white; border-radius: .65rem; }
+.caption { width: 45%; padding: 2rem; }
+.caption h2 { font-size: 3.2rem; }
+.caption .label, .caption a { color: #ffcd9e; }
+.caption a { font-weight: bold; }
+.caption a:focus { outline-color: white; }
+.bay { display: block; width: 55%; height: auto; }
+.welcome { padding: 2rem 0 1.2rem; max-width: 65ch; }
+.welcome .label, .guides .label { color: #885037; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.45rem; }
+.guides { display: flex; flex-wrap: wrap; margin: 0 -.4rem; }
+.guides section { flex: 1 1 16rem; padding: 1.25rem; margin: .4rem; background: #eef5eb; border-top: .2rem solid #41817a; }
+.guides ul { margin: 0; padding-left: 1.3rem; }
+.guides li { padding: .15rem 0; }
+footer { padding: 1.2rem 0 2rem; font-size: .9rem; }
+@media (max-width: 48rem) {
+  .edition { display: none; }
+  .postcard { display: block; }
+  .caption, .bay { width: 100%; }
+  .caption { padding: 1.5rem; }
+  .caption h2 { font-size: 2.5rem; }
+  main { padding: 1rem; }
+}
+@media (max-width: 32rem) {
+  h1 { font-size: 1.75rem; }
+  .tabs li { flex-basis: 45%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs a { transition: none; }
+}
