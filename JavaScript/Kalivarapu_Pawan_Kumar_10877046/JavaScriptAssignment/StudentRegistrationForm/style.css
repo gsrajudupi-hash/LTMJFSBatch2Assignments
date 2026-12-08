@@ -1,0 +1,83 @@
+/* Page styling */
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef4fb;
+    color: #243247;
+}
+
+/* Heading */
+.header-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header-section h2 {
+    color: #17365d;
+    font-size: 28px;
+}
+
+/* Form container */
+.form-section {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Form fields */
+.form-section form > div {
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.form-section label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Input fields */
+.form-section input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* Input focus */
+.form-section input:focus {
+    outline: 2px solid #3498db;
+    border-color: #3498db;
+}
+
+/* Error messages */
+.form-section small {
+    display: block;
+    margin-top: 5px;
+    color: #c62828;
+    font-size: 12px;
+}
+
+/* Submit button */
+#btn-student {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1769aa;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Button hover */
+#btn-student:hover {
+    background-color: #104e80;
+}

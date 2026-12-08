@@ -1,0 +1,177 @@
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef3f9;
+    color: #243447;
+    line-height: 1.5;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #17365d;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Main Container */
+main {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Sections */
+.input-section,
+.salary-section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Section Headings */
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #17365d;
+    font-size: 23px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Input Fields */
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+/* Input Focus */
+.form-group input:focus-visible {
+    outline: 2px solid #2874a6;
+    outline-offset: 2px;
+}
+
+/* Calculate Button */
+#calculateBtn {
+    width: 100%;
+    padding: 14px;
+    background-color: #2874a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Button Hover */
+#calculateBtn:hover {
+    background-color: #17365d;
+}
+
+/* Salary Slip Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table Cells */
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Labels */
+th {
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Amount Values */
+td {
+    text-align: right;
+    color: #2874a6;
+    font-weight: bold;
+}
+
+/* Gross Salary Row */
+.highlight {
+    background-color: #e0f2fe;
+}
+
+/* Net Salary Row */
+.net-salary {
+    background-color: #dcfce7;
+}
+
+.net-salary th,
+.net-salary td {
+    color: #166534;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Hide salary slip until calculation */
+.salary-section[hidden] {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .input-section,
+    .salary-section {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 10px 6px;
+        font-size: 14px;
+    }
+
+    .net-salary th,
+    .net-salary td {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,122 @@
+/* General Page Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #243447;
+}
+
+/* Heading */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h2 {
+    color: #17365d;
+    font-size: 28px;
+}
+
+/* Input Section */
+.inputSection {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.inputSection div {
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.inputSection label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Input Fields */
+.inputSection input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.inputSection input:focus {
+    outline: 2px solid #2874a6;
+    border-color: #2874a6;
+}
+
+/* Results Section */
+.displaySection {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.displaySection div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.displaySection strong {
+    font-size: 16px;
+}
+
+.displaySection p {
+    margin: 0;
+    font-weight: bold;
+    color: #2874a6;
+}
+
+/* Calculate Button */
+#calculateBtn {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 14px;
+    background-color: #2874a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Button Hover */
+#calculateBtn:hover {
+    background-color: #17365d;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    header h2 {
+        font-size: 23px;
+    }
+
+    .inputSection,
+    .displaySection {
+        padding: 18px;
+    }
+}
