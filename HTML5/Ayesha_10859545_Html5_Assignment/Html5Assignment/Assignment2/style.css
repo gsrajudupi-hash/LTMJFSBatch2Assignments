@@ -1,0 +1,219 @@
+/* General Page Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #83d5df;
+    background-image: linear-gradient(
+        135deg,
+        #a9e8ed,
+        #54bdce
+    );
+    color: #333;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 38px;
+    text-shadow: 2px 2px 4px #555;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background-color: #2499aa;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Navigation Menu */
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    margin: 25px 0 0;
+    padding: 0;
+}
+
+.menu li {
+    flex: 1;
+    position: relative;
+}
+
+.menu li a {
+    display: block;
+    position: relative;
+    text-align: center;
+    padding: 15px 5px;
+    background-color: #f28c00;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    border-radius: 12px 12px 0 0;
+    transition: padding-top 0.5s,
+                background-color 0.5s;
+}
+
+/* Small Arrow Above Each Tab */
+
+.menu li a::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 12px solid #f28c00;
+}
+
+/* Navigation Hover Effect */
+
+.menu li a:hover,
+.menu li a:focus-visible {
+    background-color: #ffffff;
+    background-image: linear-gradient(
+        to bottom,
+        #ffffff,
+        #d8f4f6
+    );
+    color: #e67e00;
+    padding-top: 30px;
+}
+
+/* Hide Arrow On Hover */
+
+.menu li a:hover::before,
+.menu li a:focus-visible::before {
+    display: none;
+}
+
+/* Main Content */
+
+main {
+    background-color: white;
+    padding: 25px;
+    border-radius: 5px;
+    min-height: 450px;
+}
+
+/* Banner Image */
+
+.banner {
+    text-align: center;
+}
+
+.banner img {
+    width: 100%;
+    max-width: 600px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Welcome Section */
+
+.welcome {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.welcome h2 {
+    color: #218b9c;
+    font-family: Georgia, serif;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Two Column Layout */
+
+.content {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.content section {
+    width: 45%;
+}
+
+.content h3 {
+    color: #218b9c;
+    font-family: Georgia, serif;
+}
+
+.content ul {
+    padding-left: 20px;
+}
+
+.content li {
+    margin-bottom: 10px;
+}
+
+.content a {
+    color: #d88700;
+}
+
+.content a:hover {
+    color: #218b9c;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    .menu li {
+        flex: 1 1 45%;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .content section {
+        width: 100%;
+    }
+
+    .banner img {
+        height: auto;
+    }
+}
