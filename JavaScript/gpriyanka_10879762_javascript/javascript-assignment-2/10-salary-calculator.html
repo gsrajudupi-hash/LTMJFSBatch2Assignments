@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 10 — Employee Salary Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      margin-bottom: 20px;
+    }
+    h2 { text-align: center; color: #1e3c72; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .error { color: #e74c3c; font-size: 13px; min-height: 16px; display: block; margin-bottom: 4px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e3c72; }
+    #slipCard { display: none; }
+    .slip-head { text-align: center; border-bottom: 2px solid #1e3c72; padding-bottom: 10px; margin-bottom: 12px; }
+    .slip-head h3 { color: #1e3c72; }
+    .slip-head p { font-size: 12px; color: #777; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 10px; border: 1px solid #ddd; }
+    th { background: #f5f8ff; text-align: left; color: #1e3c72; }
+    td.amount { text-align: right; }
+    tr.section th { background: #2a5298; color: #fff; text-align: center; }
+    tr.highlight td { font-weight: 700; background: #d4edda; color: #155724; font-size: 15px; }
+    a.back { display: block; text-align: center; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>💼 Employee Salary Calculator</h2>
+      <div class="field">
+        <label for="empName">Employee Name</label>
+        <input type="text" id="empName" placeholder="e.g. Anita Desai">
+      </div>
+      <div class="field">
+        <label for="basicSalary">Basic Salary (₹ per month)</label>
+        <input type="number" id="basicSalary" min="0" placeholder="e.g. 30000">
+      </div>
+      <span class="error" id="errMsg"></span>
+      <button id="calcBtn">Generate Salary Slip</button>
+    </div>
+
+    <div class="card" id="slipCard">
+      <div class="slip-head">
+        <h3>Salary Slip</h3>
+        <p id="slipMeta"></p>
+      </div>
+      <table id="slipTable"></table>
+    </div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const HRA_RATE = 0.20;       // 20% of basic
+    const DA_RATE = 0.15;        // 15% of basic
+    const PF_RATE = 0.12;        // 12% of basic
+    const PROFESSIONAL_TAX = 200; // flat ₹200
+
+    function fmt(n) {
+      return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function addRow(table, label, value, options) {
+      options = options || {};
+      const tr = document.createElement('tr');
+      if (options.section) {
+        const th = document.createElement('th');
+        th.colSpan = 2;
+        th.textContent = label;
+        tr.className = 'section';
+        tr.appendChild(th);
+      } else {
+        if (options.highlight) tr.className = 'highlight';
+        const tdLabel = document.createElement('td');
+        tdLabel.textContent = label;
+        const tdValue = document.createElement('td');
+        tdValue.className = 'amount';
+        tdValue.textContent = value;
+        tr.append(tdLabel, tdValue);
+      }
+      table.appendChild(tr);
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      const name = document.getElementById('empName').value.trim();
+      const basic = parseFloat(document.getElementById('basicSalary').value);
+      const errMsg = document.getElementById('errMsg');
+      const slipCard = document.getElementById('slipCard');
+
+      if (name === '' || isNaN(basic) || basic <= 0) {
+        errMsg.textContent = 'Please enter the employee name and a valid basic salary.';
+        slipCard.style.display = 'none';
+        return;
+      }
+      errMsg.textContent = '';
+
+      const hra = basic * HRA_RATE;
+      const da = basic * DA_RATE;
+      const pf = basic * PF_RATE;
+
+      const grossSalary = basic + hra + da;
+      const totalDeductions = pf + PROFESSIONAL_TAX;
+      const netSalary = grossSalary - totalDeductions;
+
+      document.getElementById('slipMeta').textContent =
+        'Employee: ' + name + '  |  Generated on ' + new Date().toLocaleDateString();
+
+      // Build salary slip table using DOM manipulation
+      const table = document.getElementById('slipTable');
+      table.innerHTML = '';
+      addRow(table, 'Earnings', '', { section: true });
+      addRow(table, 'Basic Salary', fmt(basic));
+      addRow(table, 'HRA (20%)', fmt(hra));
+      addRow(table, 'DA (15%)', fmt(da));
+      addRow(table, 'Gross Salary', fmt(grossSalary));
+      addRow(table, 'Deductions', '', { section: true });
+      addRow(table, 'PF (12%)', fmt(pf));
+      addRow(table, 'Professional Tax', fmt(PROFESSIONAL_TAX));
+      addRow(table, 'Total Deductions', fmt(totalDeductions));
+      addRow(table, 'Net Salary', fmt(netSalary), { highlight: true });
+
+      slipCard.style.display = 'block';
+      slipCard.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

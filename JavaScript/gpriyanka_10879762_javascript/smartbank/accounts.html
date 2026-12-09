@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – My Accounts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected="true">
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="loan.html">Loans</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>My Accounts</h1>
+    </div>
+
+    <div class="card-grid" id="accountsList"></div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2 style="margin-bottom: 1rem;">💵 Deposit</h2>
+        <form id="depositForm" novalidate>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="depositAccount">Account Number</label>
+            <select id="depositAccount" name="depositAccount"></select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="depositAmount">Amount (₹)</label>
+            <input type="number" id="depositAmount" name="depositAmount" min="1" step="0.01" placeholder="e.g. 1000" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="depositType">Deposit Type</label>
+            <select id="depositType" name="depositType">
+              <option>Cash</option>
+              <option>Cheque</option>
+              <option>Online</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.1rem;">
+            <label for="depositDescription">Description</label>
+            <input type="text" id="depositDescription" name="depositDescription" placeholder="Optional description">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Deposit</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 1rem;">🏧 Withdraw</h2>
+        <form id="withdrawForm" novalidate>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="withdrawAccount">Account Number</label>
+            <select id="withdrawAccount" name="withdrawAccount"></select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="withdrawAmount">Amount (₹)</label>
+            <input type="number" id="withdrawAmount" name="withdrawAmount" min="1" step="0.01" placeholder="e.g. 500" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.1rem;">
+            <label for="withdrawDescription">Description</label>
+            <input type="text" id="withdrawDescription" name="withdrawDescription" placeholder="Optional description">
+          </div>
+          <button type="submit" class="btn btn-danger" style="width: 100%;">Withdraw</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. Client-side simulation only.</footer>
+
+  <script type="module" src="js/account.js"></script>
+</body>
+</html>

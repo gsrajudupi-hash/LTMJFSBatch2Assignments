@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5 — Login Form</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h2 { text-align: center; color: #1e3c72; margin-bottom: 6px; }
+    p.hint { text-align: center; font-size: 12px; color: #999; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .show-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e3c72; }
+    .msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .msg.ok { background: #d4edda; color: #155724; }
+    .msg.err { background: #f8d7da; color: #721c24; }
+    a.back { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🔐 Login</h2>
+    <p class="hint">Demo credentials — username: <b>admin</b>, password: <b>admin@123</b></p>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" autofocus>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+    <div class="show-row">
+      <input type="checkbox" id="showPassword">
+      <label for="showPassword" style="margin:0; font-weight:400;">Show Password</label>
+    </div>
+
+    <button id="loginBtn">Login</button>
+    <div class="msg" id="msg"></div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const VALID_USERNAME = 'admin';
+    const VALID_PASSWORD = 'admin@123';
+
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const showPassword = document.getElementById('showPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const msg = document.getElementById('msg');
+
+    // Show / hide password
+    showPassword.addEventListener('change', function () {
+      password.type = this.checked ? 'text' : 'password';
+    });
+
+    function login() {
+      const user = username.value.trim();
+      const pass = password.value;
+
+      msg.style.display = 'block';
+      if (user === '' || pass === '') {
+        msg.className = 'msg err';
+        msg.textContent = '⚠️ Please enter both username and password.';
+      } else if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
+        msg.className = 'msg ok';
+        msg.textContent = '🎉 Welcome, ' + user + '! Login successful.';
+      } else {
+        msg.className = 'msg err';
+        msg.textContent = '❌ Invalid username or password.';
+      }
+    }
+
+    loginBtn.addEventListener('click', login);
+
+    // Press Enter in either field to login
+    [username, password].forEach(function (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') login();
+      });
+    });
+  </script>
+</body>
+</html>

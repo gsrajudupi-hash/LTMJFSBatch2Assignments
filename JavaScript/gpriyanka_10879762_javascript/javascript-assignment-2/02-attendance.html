@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 — Employee Attendance Management</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+    h2 { color: #1e3c72; margin-bottom: 6px; }
+    .clock { font-size: 14px; color: #555; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; text-align: left; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .btn-row { display: flex; gap: 12px; margin: 18px 0; }
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+    }
+    #checkInBtn { background: #2ecc71; }
+    #checkInBtn:hover { background: #27ae60; }
+    #checkOutBtn { background: #e74c3c; }
+    #checkOutBtn:hover { background: #c0392b; }
+    button:disabled { background: #bbb !important; cursor: not-allowed; }
+    .status {
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      background: #f1f3f6;
+      color: #555;
+      transition: background .3s, color .3s;
+      min-height: 50px;
+    }
+    .status.in { background: #d4edda; color: #155724; }
+    .status.out { background: #f8d7da; color: #721c24; }
+    .error { color: #e74c3c; font-size: 13px; min-height: 16px; display: block; margin-bottom: 6px; }
+    table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: 7px; }
+    th { background: #2a5298; color: #fff; }
+    a.back { display: block; margin-top: 14px; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Employee Attendance</h2>
+    <div class="clock" id="clock"></div>
+
+    <div class="field">
+      <label for="empId">Employee ID</label>
+      <input type="text" id="empId" placeholder="e.g. EMP101">
+    </div>
+    <div class="field">
+      <label for="empName">Employee Name</label>
+      <input type="text" id="empName" placeholder="e.g. Ravi Kumar">
+    </div>
+    <span class="error" id="errMsg"></span>
+
+    <div class="btn-row">
+      <button id="checkInBtn">Check In</button>
+      <button id="checkOutBtn" disabled>Check Out</button>
+    </div>
+
+    <div class="status" id="statusBox">Status: Not checked in</div>
+
+    <table id="logTable" style="display:none">
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Action</th><th>Date &amp; Time</th></tr>
+      </thead>
+      <tbody id="logBody"></tbody>
+    </table>
+
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const empId = document.getElementById('empId');
+    const empName = document.getElementById('empName');
+    const checkInBtn = document.getElementById('checkInBtn');
+    const checkOutBtn = document.getElementById('checkOutBtn');
+    const statusBox = document.getElementById('statusBox');
+    const errMsg = document.getElementById('errMsg');
+    const logTable = document.getElementById('logTable');
+    const logBody = document.getElementById('logBody');
+
+    // Live clock showing current date and time
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleString();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function validate() {
+      if (empId.value.trim() === '' || empName.value.trim() === '') {
+        errMsg.textContent = 'Please enter both Employee ID and Name.';
+        return false;
+      }
+      errMsg.textContent = '';
+      return true;
+    }
+
+    function addLog(action) {
+      const now = new Date();
+      const row = document.createElement('tr');
+      row.innerHTML =
+        '<td>' + empId.value.trim() + '</td>' +
+        '<td>' + empName.value.trim() + '</td>' +
+        '<td>' + action + '</td>' +
+        '<td>' + now.toLocaleDateString() + ' ' + now.toLocaleTimeString() + '</td>';
+      logBody.appendChild(row);
+      logTable.style.display = 'table';
+      return now;
+    }
+
+    checkInBtn.addEventListener('click', function () {
+      if (!validate()) return;
+      const now = addLog('Check In');
+      statusBox.className = 'status in';
+      statusBox.textContent =
+        '✅ ' + empName.value.trim() + ' checked IN at ' + now.toLocaleTimeString() +
+        ' on ' + now.toLocaleDateString();
+      checkInBtn.disabled = true;
+      checkOutBtn.disabled = false;
+      empId.readOnly = true;
+      empName.readOnly = true;
+    });
+
+    checkOutBtn.addEventListener('click', function () {
+      const now = addLog('Check Out');
+      statusBox.className = 'status out';
+      statusBox.textContent =
+        '🚪 ' + empName.value.trim() + ' checked OUT at ' + now.toLocaleTimeString() +
+        ' on ' + now.toLocaleDateString();
+      checkOutBtn.disabled = true;
+      checkInBtn.disabled = false;
+      empId.readOnly = false;
+      empName.readOnly = false;
+    });
+  </script>
+</body>
+</html>

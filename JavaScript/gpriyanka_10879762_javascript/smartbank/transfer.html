@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – Fund Transfer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected="true">
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="loan.html">Loans</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Fund Transfer</h1>
+      <span class="muted">IMPS ≤ ₹5L · NEFT ≤ ₹10L · RTGS ₹2L–₹20L</span>
+    </div>
+
+    <div class="card form-card">
+      <form id="transferForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fromAccount">From Account</label>
+            <select id="fromAccount" name="fromAccount"></select>
+          </div>
+          <div class="form-group">
+            <label for="beneficiaryAccount">Beneficiary Account</label>
+            <input type="text" id="beneficiaryAccount" name="beneficiaryAccount" placeholder="e.g. SB100002">
+          </div>
+          <div class="form-group">
+            <label for="beneficiaryName">Beneficiary Name</label>
+            <input type="text" id="beneficiaryName" name="beneficiaryName" placeholder="Beneficiary full name">
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" placeholder="e.g. 2500">
+          </div>
+          <div class="form-group">
+            <label for="transferType">Transfer Type</label>
+            <select id="transferType" name="transferType">
+              <option>IMPS</option>
+              <option>NEFT</option>
+              <option>RTGS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="remarks">Remarks</label>
+            <input type="text" id="remarks" name="remarks" placeholder="Optional remarks">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Continue</button>
+      </form>
+
+      <!-- Confirmation screen shown before completing the transfer -->
+      <div id="confirmPanel" hidden>
+        <h2>Confirm Transfer</h2>
+        <p class="muted">Please review the details before confirming.</p>
+        <ul class="confirm-list" id="confirmDetails"></ul>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-primary" id="confirmTransfer">Confirm Transfer</button>
+          <button type="button" class="btn btn-outline" id="cancelTransfer">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. Client-side simulation only.</footer>
+
+  <script type="module" src="js/transfer.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – Open an Account</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="loan.html">Loans</a>
+      <a href="login.html" data-auth="out">Login</a>
+      <a href="register.html" data-auth="out">Register</a>
+      <a href="dashboard.html" data-auth="in">Dashboard</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="card form-card">
+        <h1 style="margin-bottom: 1rem;">Customer Registration</h1>
+
+        <div class="error-box" hidden>
+          <ul id="registerErrors"></ul>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerId">Customer ID</label>
+              <input type="text" id="customerId" name="customerId" readonly>
+            </div>
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" name="firstName" placeholder="First name">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Last name">
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth *</label>
+              <input type="date" id="dob" name="dob">
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender *</label>
+              <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="mobile">Mobile Number *</label>
+              <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile" maxlength="10">
+            </div>
+            <div class="form-group full">
+              <label for="address">Address *</label>
+              <input type="text" id="address" name="address" placeholder="Street address">
+            </div>
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" name="city" placeholder="City">
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input type="text" id="state" name="state" placeholder="State">
+            </div>
+            <div class="form-group">
+              <label for="pin">PIN Code *</label>
+              <input type="text" id="pin" name="pin" placeholder="6-digit PIN" maxlength="6">
+            </div>
+            <div class="form-group">
+              <label for="accountType">Account Type *</label>
+              <select id="accountType" name="accountType">
+                <option value="">Select type</option>
+                <option>Savings</option>
+                <option>Current</option>
+                <option>Fixed Deposit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="initialDeposit">Initial Deposit (min ₹500) *</label>
+              <input type="number" id="initialDeposit" name="initialDeposit" placeholder="e.g. 5000" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="regUsername">Username *</label>
+              <input type="text" id="regUsername" name="username" placeholder="Choose a username" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password (min 6 chars) *</label>
+              <input type="password" id="regPassword" name="password" placeholder="Password" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password *</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Register</button>
+        </form>
+
+        <p class="muted center" style="margin-top: 1rem;">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. Client-side simulation only.</footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

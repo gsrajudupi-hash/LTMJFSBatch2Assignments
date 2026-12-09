@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 6 — Customer Feedback Form</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      margin-bottom: 24px;
+    }
+    h2 { text-align: center; color: #1e3c72; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+    .rating { display: flex; gap: 16px; flex-wrap: wrap; }
+    .rating label { font-weight: 400; display: flex; align-items: center; gap: 4px; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .error { color: #e74c3c; font-size: 13px; min-height: 16px; display: block; margin-bottom: 4px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e3c72; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #2a5298; color: #fff; }
+    tr:nth-child(even) td { background: #f5f8ff; }
+    #feedbackCard { display: none; }
+    a.back { display: block; text-align: center; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>📝 Customer Feedback Form</h2>
+      <form id="feedbackForm" novalidate>
+        <div class="field">
+          <label for="custName">Customer Name</label>
+          <input type="text" id="custName" placeholder="Enter your name">
+        </div>
+        <div class="field">
+          <label for="custEmail">Email</label>
+          <input type="email" id="custEmail" placeholder="example@mail.com">
+        </div>
+        <div class="field">
+          <label>Rating (1–5)</label>
+          <div class="rating">
+            <label><input type="radio" name="rating" value="1">1 ⭐</label>
+            <label><input type="radio" name="rating" value="2">2 ⭐</label>
+            <label><input type="radio" name="rating" value="3">3 ⭐</label>
+            <label><input type="radio" name="rating" value="4">4 ⭐</label>
+            <label><input type="radio" name="rating" value="5">5 ⭐</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="suggestions">Suggestions</label>
+          <textarea id="suggestions" placeholder="Share your suggestions..."></textarea>
+        </div>
+        <div class="field">
+          <label for="department">Department</label>
+          <select id="department">
+            <option value="">-- Select Department --</option>
+            <option>Sales</option>
+            <option>Customer Support</option>
+            <option>Billing</option>
+            <option>Technical</option>
+            <option>Delivery</option>
+          </select>
+        </div>
+        <div class="field check-row">
+          <input type="checkbox" id="subscribe">
+          <label for="subscribe" style="margin:0; font-weight:400;">Subscribe to newsletter</label>
+        </div>
+        <span class="error" id="errMsg"></span>
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </div>
+
+    <div class="card" id="feedbackCard">
+      <h2>Submitted Feedback</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Name</th><th>Email</th><th>Rating</th>
+            <th>Suggestions</th><th>Department</th><th>Subscribed</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackBody"></tbody>
+      </table>
+    </div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const errMsg = document.getElementById('errMsg');
+    const feedbackCard = document.getElementById('feedbackCard');
+    const feedbackBody = document.getElementById('feedbackBody');
+    let count = 0;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // no page refresh
+
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const rating = document.querySelector('input[name="rating"]:checked');
+      const suggestions = document.getElementById('suggestions').value.trim();
+      const department = document.getElementById('department').value;
+      const subscribed = document.getElementById('subscribe').checked;
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (name === '' || !emailOk || !rating || department === '') {
+        errMsg.textContent = 'Please fill name, a valid email, rating and department.';
+        return;
+      }
+      errMsg.textContent = '';
+      count++;
+
+      // Build the table row safely using textContent
+      const row = document.createElement('tr');
+      const values = [
+        count,
+        name,
+        email,
+        '⭐'.repeat(Number(rating.value)) + ' (' + rating.value + ')',
+        suggestions || '—',
+        department,
+        subscribed ? 'Yes' : 'No'
+      ];
+      values.forEach(function (v) {
+        const td = document.createElement('td');
+        td.textContent = v;
+        row.appendChild(td);
+      });
+      feedbackBody.appendChild(row);
+      feedbackCard.style.display = 'block';
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
