@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="loan.html">Loans</a>
+      <a href="login.html" data-auth="out">Login</a>
+      <a href="register.html" data-auth="out">Register</a>
+      <a href="dashboard.html" data-auth="in">Dashboard</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="card form-card narrow">
+        <h1 class="center" style="margin-bottom: 1rem;">Net Banking Login</h1>
+        <form id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="e.g. john" autocomplete="username" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+              <button type="button" id="togglePassword" title="Show / hide password">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+        <p class="muted center" style="margin-top: 1rem;">
+          New to SmartBank? <a href="register.html">Open an account</a><br>
+          <small>Demo users: <strong>john / john@123</strong> or <strong>priya / priya@123</strong></small>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. Client-side simulation only.</footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

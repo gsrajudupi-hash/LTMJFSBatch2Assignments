@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – Transaction History</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-protected="true">
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="accounts.html">Accounts</a>
+      <a href="transfer.html">Transfer</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="loan.html">Loans</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Transaction History</h1>
+      <span class="muted" id="txnCount"></span>
+    </div>
+
+    <!-- Stats computed with reduce() -->
+    <div class="stat-grid" id="txnStats"></div>
+
+    <form id="filterForm" class="filters" onsubmit="return false;">
+      <div class="form-group">
+        <label for="searchInput">Search (ID / description)</label>
+        <input type="text" id="searchInput" placeholder="e.g. TXN2026 or Salary">
+      </div>
+      <div class="form-group">
+        <label for="typeFilter">Type</label>
+        <select id="typeFilter">
+          <option value="All">All</option>
+          <option value="Credit">Credit</option>
+          <option value="Debit">Debit</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="dateFrom">From Date</label>
+        <input type="date" id="dateFrom">
+      </div>
+      <div class="form-group">
+        <label for="dateTo">To Date</label>
+        <input type="date" id="dateTo">
+      </div>
+      <div class="form-group">
+        <label for="minAmount">Min Amount</label>
+        <input type="number" id="minAmount" min="0" placeholder="₹">
+      </div>
+      <div class="form-group">
+        <label for="maxAmount">Max Amount</label>
+        <input type="number" id="maxAmount" min="0" placeholder="₹">
+      </div>
+      <div class="form-group">
+        <label for="sortSelect">Sort By</label>
+        <select id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="highest">Highest Amount</option>
+          <option value="lowest">Lowest Amount</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="clearFilters">Clear Filters</button>
+    </form>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Transaction ID</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="transactionsBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. Client-side simulation only.</footer>
+
+  <script type="module" src="js/transaction.js"></script>
+</body>
+</html>

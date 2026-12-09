@@ -1,0 +1,179 @@
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef3f9;
+    color: #243447;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h2 {
+    color: #17365d;
+    font-size: 30px;
+}
+
+/* Main Container */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Sections */
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Input Groups */
+.cart-items {
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.cart-items label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Input Fields */
+.cart-items input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+/* Input Focus */
+.cart-items input:focus-visible {
+    outline: 2px solid #2874a6;
+    outline-offset: 2px;
+}
+
+/* Add Product Button */
+#addProductBtn {
+    padding: 13px 25px;
+    background-color: #2874a6;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#addProductBtn:hover {
+    background-color: #17365d;
+}
+
+/* Shopping Cart Table */
+#productTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table Header */
+#productTable th {
+    background-color: #17365d;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+/* Table Cells */
+#productTable td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Alternate Row Colors */
+#productTable tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+/* Table Hover */
+#productTable tbody tr:hover {
+    background-color: #e0f2fe;
+}
+
+/* Quantity Buttons */
+.quantity-btn {
+    padding: 6px 12px;
+    margin: 0 5px;
+    background-color: #2874a6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quantity-btn:hover {
+    background-color: #17365d;
+}
+
+/* Remove Product Button */
+.remove-btn {
+    padding: 7px 12px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: #991b1b;
+}
+
+/* Cart Summary */
+section:last-child {
+    text-align: right;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#totalItems,
+#grandTotal {
+    color: #2874a6;
+    font-size: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    header h2 {
+        font-size: 24px;
+    }
+
+    #productTable {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    #addProductBtn {
+        width: 100%;
+    }
+}

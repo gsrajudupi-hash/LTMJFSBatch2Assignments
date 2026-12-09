@@ -1,0 +1,170 @@
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef3f9;
+    color: #243447;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #17365d;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Main Container */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Exam Form */
+#examForm {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Individual Question Box */
+fieldset {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: #f8fafc;
+}
+
+/* Question Text */
+legend {
+    font-size: 17px;
+    font-weight: bold;
+    color: #17365d;
+    padding: 0 8px;
+}
+
+/* Answer Options */
+fieldset label {
+    display: block;
+    padding: 10px 12px;
+    margin: 8px 0;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Hover Effect */
+fieldset label:hover {
+    background-color: #e0f2fe;
+}
+
+/* Radio Buttons */
+input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #2874a6;
+    cursor: pointer;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: #2874a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Button Hover */
+button[type="submit"]:hover {
+    background-color: #17365d;
+}
+
+/* Keyboard Focus */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #73b9e8;
+    outline-offset: 3px;
+}
+
+/* Results Section */
+main > section {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Results Heading */
+main > section h2 {
+    margin-top: 0;
+    color: #17365d;
+    font-size: 24px;
+}
+
+/* Result Values */
+main > section p {
+    font-size: 17px;
+    font-weight: bold;
+    padding: 8px 0;
+    margin: 5px 0;
+}
+
+/* Percentage Highlight */
+#percentage {
+    color: #2874a6;
+}
+
+/* Pass/Fail Status */
+#examStatus {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    #examForm {
+        padding: 18px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    legend {
+        font-size: 15px;
+    }
+
+    main > section {
+        padding: 18px;
+    }
+}

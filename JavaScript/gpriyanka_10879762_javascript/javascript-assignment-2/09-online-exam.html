@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 9 — Online Exam System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      margin-bottom: 20px;
+    }
+    h2 { text-align: center; color: #1e3c72; margin-bottom: 18px; }
+    .question { margin-bottom: 20px; }
+    .question h4 { font-size: 15px; margin-bottom: 8px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .option:hover { border-color: #2a5298; background: #f5f8ff; }
+    .option.correct { border-color: #2ecc71; background: #d4edda; }
+    .option.wrong { border-color: #e74c3c; background: #f8d7da; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #1e3c72; }
+    button:disabled { background: #bbb; cursor: not-allowed; }
+    .error { color: #e74c3c; font-size: 13px; min-height: 16px; display: block; margin-top: 8px; text-align: center; }
+    #resultCard { display: none; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      text-align: center;
+    }
+    .result-box { padding: 16px; border-radius: 8px; background: #f1f3f6; }
+    .result-box .big { font-size: 26px; font-weight: 700; }
+    .result-box .lbl { font-size: 12px; color: #666; }
+    .pass { background: #d4edda; color: #155724; }
+    .fail { background: #f8d7da; color: #721c24; }
+    a.back { display: block; text-align: center; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>📝 Online Exam — JavaScript Basics</h2>
+      <div id="examArea"></div>
+      <button id="submitBtn">Submit Exam</button>
+      <span class="error" id="errMsg"></span>
+    </div>
+
+    <div class="card" id="resultCard">
+      <h2>Result</h2>
+      <div class="result-grid">
+        <div class="result-box"><div class="big" id="correctCount">0</div><div class="lbl">Correct Answers</div></div>
+        <div class="result-box"><div class="big" id="wrongCount">0</div><div class="lbl">Wrong Answers</div></div>
+        <div class="result-box"><div class="big" id="percentage">0%</div><div class="lbl">Percentage</div></div>
+        <div class="result-box" id="statusBox"><div class="big" id="statusText">—</div><div class="lbl">Status (pass ≥ 40%)</div></div>
+      </div>
+    </div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: '1. Which method is used to select an element by its ID?',
+        options: ['getElementByClass()', 'getElementById()', 'querySelectorAll()', 'getElementsByTagName()'],
+        answer: 1
+      },
+      {
+        q: '2. Which keyword declares a block-scoped variable?',
+        options: ['var', 'let', 'function', 'static'],
+        answer: 1
+      },
+      {
+        q: '3. What does addEventListener() do?',
+        options: ['Creates a new element', 'Removes an event', 'Attaches an event handler to an element', 'Submits a form'],
+        answer: 2
+      },
+      {
+        q: '4. Which event fires when a form is submitted?',
+        options: ['click', 'change', 'submit', 'load'],
+        answer: 2
+      },
+      {
+        q: '5. What does event.preventDefault() do?',
+        options: ['Stops the default browser action', 'Reloads the page', 'Deletes the event', 'Hides the element'],
+        answer: 0
+      }
+    ];
+    const PASS_PERCENT = 40;
+
+    const examArea = document.getElementById('examArea');
+    const submitBtn = document.getElementById('submitBtn');
+    const errMsg = document.getElementById('errMsg');
+
+    // Build the questions dynamically with DOM methods
+    questions.forEach(function (item, qIndex) {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+
+      const heading = document.createElement('h4');
+      heading.textContent = item.q;
+      qDiv.appendChild(heading);
+
+      item.options.forEach(function (opt, oIndex) {
+        const label = document.createElement('label');
+        label.className = 'option';
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'q' + qIndex;    // one answer per question
+        radio.value = oIndex;
+
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(opt));
+        qDiv.appendChild(label);
+      });
+
+      examArea.appendChild(qDiv);
+    });
+
+    submitBtn.addEventListener('click', function () {
+      // Require every question to be answered
+      for (let i = 0; i < questions.length; i++) {
+        if (!document.querySelector('input[name="q' + i + '"]:checked')) {
+          errMsg.textContent = 'Please answer all questions before submitting.';
+          return;
+        }
+      }
+      errMsg.textContent = '';
+
+      let correct = 0;
+      questions.forEach(function (item, qIndex) {
+        const radios = document.querySelectorAll('input[name="q' + qIndex + '"]');
+        const selected = document.querySelector('input[name="q' + qIndex + '"]:checked');
+        const chosen = Number(selected.value);
+
+        if (chosen === item.answer) correct++;
+
+        // Highlight correct and wrong options
+        radios.forEach(function (radio, oIndex) {
+          radio.disabled = true;
+          if (oIndex === item.answer) radio.parentElement.classList.add('correct');
+          else if (oIndex === chosen) radio.parentElement.classList.add('wrong');
+        });
+      });
+
+      const total = questions.length;
+      const wrong = total - correct;
+      const percent = (correct / total) * 100;
+
+      document.getElementById('correctCount').textContent = correct;
+      document.getElementById('wrongCount').textContent = wrong;
+      document.getElementById('percentage').textContent = percent.toFixed(0) + '%';
+
+      const statusBox = document.getElementById('statusBox');
+      const statusText = document.getElementById('statusText');
+      if (percent >= PASS_PERCENT) {
+        statusText.textContent = 'PASS ✅';
+        statusBox.classList.add('pass');
+      } else {
+        statusText.textContent = 'FAIL ❌';
+        statusBox.classList.add('fail');
+      }
+
+      document.getElementById('resultCard').style.display = 'block';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Exam Submitted';
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

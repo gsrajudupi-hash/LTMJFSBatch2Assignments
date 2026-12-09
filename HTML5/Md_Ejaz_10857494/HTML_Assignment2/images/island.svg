@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="620" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#83c5c3"/>
+      <stop offset="1" stop-color="#d9e8cf"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#5caeaa"/>
+      <stop offset="1" stop-color="#b9d1b3"/>
+    </linearGradient>
+    <linearGradient id="land" x2="1" y2="1">
+      <stop stop-color="#548a74"/>
+      <stop offset="1" stop-color="#254d4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="390" fill="url(#sky)"/>
+  <circle cx="1110" cy="118" r="58" fill="#f8e5bb" opacity=".8"/>
+  <path d="M0 245 Q180 207 320 242 T620 240 T920 238 T1230 228 T1440 234 V390 H0Z" fill="#e3ede0" opacity=".34"/>
+  <path d="M0 345 Q130 305 260 334 T520 328 T810 326 T1080 314 T1440 324 V435 H0Z" fill="#8bb4a6"/>
+  <rect y="370" width="1440" height="250" fill="url(#sea)"/>
+  <path d="M595 398 L642 359 664 323 685 301 706 243 728 224 747 175 772 194 787 236 810 255 823 304 847 328 865 376 898 405Z" fill="#4d7b6c"/>
+  <path d="M719 402 L745 356 757 297 781 254 801 277 821 320 842 351 865 400Z" fill="#385e55"/>
+  <path d="M901 408 L934 365 945 330 969 301 986 249 1014 218 1035 239 1056 294 1075 307 1094 361 1126 410Z" fill="#547d6b"/>
+  <path d="M1010 410 L1032 369 1044 323 1065 303 1088 330 1108 374 1140 412Z" fill="#315c52"/>
+  <path d="M1190 416 L1219 369 1231 322 1253 301 1267 251 1291 223 1318 244 1337 285 1366 314 1380 366 1440 405 V448Z" fill="url(#land)"/>
+  <path d="M0 408 Q160 389 290 410 T560 408" fill="none" stroke="#e9f0d7" stroke-width="3" opacity=".35"/>
+  <path d="M380 456 Q490 449 578 456 M852 461 Q960 454 1040 461 M1090 492 Q1215 485 1360 491 M590 520 Q720 512 825 519" fill="none" stroke="#e8eed5" stroke-width="3" opacity=".45"/>
+  <path d="M0 560 Q165 518 330 555 T665 556 T1000 570 T1440 540 V620 H0Z" fill="#d9cba5"/>
+  <path d="M0 559 Q165 518 330 555 T665 556 T1000 570 T1440 540" fill="none" stroke="#eef0d7" stroke-width="8" opacity=".7"/>
+  <path d="M0 620 V474 Q46 448 88 466 Q134 483 171 620Z" fill="#234e4b"/>
+  <path d="M0 509 Q55 467 101 485 M0 531 Q44 497 122 511 M29 474 Q67 456 107 463" fill="none" stroke="#3f7663" stroke-width="11" stroke-linecap="round"/>
+</svg>

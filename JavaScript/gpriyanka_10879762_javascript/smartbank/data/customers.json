@@ -1,0 +1,92 @@
+{
+  "customers": [
+    {
+      "customerId": "CUST001",
+      "firstName": "John",
+      "lastName": "Mathews",
+      "dob": "1995-04-12",
+      "gender": "Male",
+      "email": "john.mathews@example.com",
+      "mobile": "9876543210",
+      "address": "12, MG Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "pin": "560001",
+      "username": "john",
+      "password": "john@123"
+    },
+    {
+      "customerId": "CUST002",
+      "firstName": "Priya",
+      "lastName": "Sharma",
+      "dob": "1998-09-25",
+      "gender": "Female",
+      "email": "priya.sharma@example.com",
+      "mobile": "9123456780",
+      "address": "45, Anna Salai",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "pin": "600002",
+      "username": "priya",
+      "password": "priya@123"
+    }
+  ],
+  "accounts": [
+    {
+      "accountNumber": "SB100001",
+      "customerId": "CUST001",
+      "type": "Savings",
+      "balance": 85000,
+      "status": "Active"
+    },
+    {
+      "accountNumber": "SB100002",
+      "customerId": "CUST002",
+      "type": "Savings",
+      "balance": 125000,
+      "status": "Active"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TXN202610010001",
+      "accountNumber": "SB100001",
+      "type": "Credit",
+      "category": "Deposit",
+      "description": "Salary",
+      "amount": 50000,
+      "balanceAfter": 85000,
+      "date": "2026-10-01T10:15:00.000Z"
+    },
+    {
+      "id": "TXN202610020001",
+      "accountNumber": "SB100001",
+      "type": "Debit",
+      "category": "Withdrawal",
+      "description": "Electricity Bill",
+      "amount": 2500,
+      "balanceAfter": 82500,
+      "date": "2026-10-02T14:30:00.000Z"
+    },
+    {
+      "id": "TXN202610030001",
+      "accountNumber": "SB100002",
+      "type": "Credit",
+      "category": "Deposit",
+      "description": "Freelance Payment",
+      "amount": 30000,
+      "balanceAfter": 125000,
+      "date": "2026-10-03T09:00:00.000Z"
+    },
+    {
+      "id": "TXN202610040001",
+      "accountNumber": "SB100001",
+      "type": "Credit",
+      "category": "Deposit",
+      "description": "Interest Credit",
+      "amount": 2500,
+      "balanceAfter": 85000,
+      "date": "2026-10-04T08:00:00.000Z"
+    }
+  ]
+}

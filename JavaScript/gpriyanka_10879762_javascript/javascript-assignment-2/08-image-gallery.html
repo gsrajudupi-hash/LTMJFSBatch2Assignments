@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 8 — Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; text-align: center; }
+    h2 { color: #1e3c72; margin-bottom: 20px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .thumb {
+      position: relative;
+      cursor: pointer;
+    }
+    .thumb img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.15);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .thumb img.enlarged {
+      transform: scale(1.15);
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      z-index: 2;
+      position: relative;
+    }
+    .title-tag {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%);
+      background: #1e3c72;
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    .preview {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+    }
+    .preview img {
+      max-width: 100%;
+      width: 480px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .preview h3 { margin-top: 10px; color: #1e3c72; }
+    .preview p.placeholder { color: #999; padding: 40px 0; }
+    a.back { display: block; margin-top: 16px; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>🖼️ Image Gallery</h2>
+
+    <div class="gallery" id="gallery">
+      <div class="thumb" data-title="Sunset Mountains">
+        <img alt="Sunset Mountains">
+        <span class="title-tag"></span>
+      </div>
+      <div class="thumb" data-title="Ocean Waves">
+        <img alt="Ocean Waves">
+        <span class="title-tag"></span>
+      </div>
+      <div class="thumb" data-title="Green Forest">
+        <img alt="Green Forest">
+        <span class="title-tag"></span>
+      </div>
+      <div class="thumb" data-title="Desert Dunes">
+        <img alt="Desert Dunes">
+        <span class="title-tag"></span>
+      </div>
+    </div>
+
+    <div class="preview" id="preview">
+      <p class="placeholder" id="previewPlaceholder">Click an image above to see a larger preview.</p>
+    </div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    // Generate simple SVG images so the page works without internet access
+    function makeImage(title, color1, color2, emoji) {
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + color1 + '"/>' +
+        '<stop offset="100%" stop-color="' + color2 + '"/></linearGradient></defs>' +
+        '<rect width="480" height="300" fill="url(#g)"/>' +
+        '<text x="50%" y="48%" font-size="72" text-anchor="middle">' + emoji + '</text>' +
+        '<text x="50%" y="75%" font-size="26" fill="#fff" font-family="Segoe UI, Arial" text-anchor="middle">' + title + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    const sources = {
+      'Sunset Mountains': makeImage('Sunset Mountains', '#ff7e5f', '#feb47b', '🏔️'),
+      'Ocean Waves':      makeImage('Ocean Waves', '#2193b0', '#6dd5ed', '🌊'),
+      'Green Forest':     makeImage('Green Forest', '#134e5e', '#71b280', '🌲'),
+      'Desert Dunes':     makeImage('Desert Dunes', '#c79081', '#dfa579', '🏜️')
+    };
+
+    const preview = document.getElementById('preview');
+
+    document.querySelectorAll('.thumb').forEach(function (thumb) {
+      const title = thumb.dataset.title;
+      const img = thumb.querySelector('img');
+      const tag = thumb.querySelector('.title-tag');
+      img.src = sources[title];
+      tag.textContent = title;
+
+      // Mouse hover: enlarge image and show its title
+      thumb.addEventListener('mouseenter', function () {
+        img.classList.add('enlarged');
+        tag.style.display = 'block';
+      });
+
+      // Mouse leave: restore original size and hide title
+      thumb.addEventListener('mouseleave', function () {
+        img.classList.remove('enlarged');
+        tag.style.display = 'none';
+      });
+
+      // Click: show image in a larger preview area
+      thumb.addEventListener('click', function () {
+        preview.innerHTML = '';
+        const bigImg = document.createElement('img');
+        bigImg.src = sources[title];
+        bigImg.alt = title;
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        preview.append(bigImg, heading);
+      });
+    });
+  </script>
+</body>
+</html>

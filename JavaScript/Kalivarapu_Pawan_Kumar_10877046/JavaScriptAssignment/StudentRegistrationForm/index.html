@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="header-section">
+        <h2>Student Registration Form</h2>
+    </header>
+
+    <section class="form-section">
+        <form id="studentForm">
+
+            <div>
+                <label for="studentName">Name</label>
+                <input type="text" id="studentName" placeholder="Enter your name">
+                <small id="nameError"></small>
+            </div>
+            
+            <div>
+                <label for="studentEmail">Email</label>
+                <input type="email" id="studentEmail" placeholder="Enter your Email">
+                <small id="emailError"></small>
+            </div>
+
+            <div>
+                <label for="studentPhone">Phone</label>
+                <input type="tel" id="studentPhone" placeholder="Enter your Phone Number">
+                <small id="numberError"></small>
+            </div>
+
+            <div>
+                <label for="studentPassword">Password</label>
+                <input type="password" id="studentPassword" placeholder="Enter your Password">
+                <small id="passwordError"></small>
+            </div>
+
+            <div>
+                <label for="studentConfirmPassword">Confirm Password</label>
+                <input type="password" id="studentConfirmPassword" placeholder="Enter your Password">
+                <small id="confirmPasswordError"></small>
+            </div>
+
+            <button type="submit" id="btn-student">
+                Submit
+            </button>            
+        </form>
+    </section>
+
+    <script src="./script.js"></script>
+    
+</body>
+</html>

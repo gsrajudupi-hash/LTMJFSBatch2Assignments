@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank – Banking Made Smart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand"><span>🏦</span> SmartBank</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="loan.html">Loans</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="login.html" data-auth="out">Login</a>
+      <a href="register.html" data-auth="out">Register</a>
+      <a href="dashboard.html" data-auth="in">Dashboard</a>
+      <a href="#" id="logoutLink" data-auth="in">Logout</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle light/dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Welcome to <span class="accent">SmartBank</span></h1>
+      <p>Banking made simple, secure and smart — anytime, anywhere.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="register.html">Open an Account</a>
+        <a class="btn btn-outline" href="login.html">Net Banking Login</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p>
+        SmartBank is a fictional digital-first bank built as a client-side simulation.
+        We bring you a complete online banking experience — accounts, deposits,
+        withdrawals, fund transfers, transaction history and loan planning — powered
+        entirely by modern JavaScript (ES6/ES7) in your browser.
+      </p>
+    </section>
+
+    <section id="services" class="section">
+      <h2>Our Services</h2>
+      <!-- Service cards are generated dynamically by js/app.js -->
+      <div class="card-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="loans" class="section">
+      <h2>Loans</h2>
+      <p>
+        Planning a big purchase? Explore personal, home, car and education loans with
+        competitive interest rates. Use our
+        <a href="loan.html">Loan EMI Calculator</a> to estimate your monthly payments instantly.
+      </p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li>📍 SmartBank Tower, 100 Finance Street, Bengaluru 560001</li>
+        <li>📞 1800-000-1234 (Toll Free)</li>
+        <li>✉️ support@smartbank.example.com</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 SmartBank. This is a client-side simulation for learning purposes only.</footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

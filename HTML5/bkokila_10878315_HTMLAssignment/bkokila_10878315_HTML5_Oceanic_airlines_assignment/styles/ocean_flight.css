@@ -1,0 +1,351 @@
+/* Oceanic Airlines: progressive enhancement with CSS3 effects */
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background-color: #dce9ed;
+    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .18) 0, rgba(255, 255, 255, .18) 2px, transparent 2px, transparent 9px);
+    color: #18364b;
+    font: 16px/1.65 Arial, Helvetica, sans-serif
+}
+
+a {
+    color: #006e92
+}
+
+a:focus-visible {
+    outline: 3px solid #ffba49;
+    outline-offset: 3px
+}
+
+.page {
+    max-width: 1160px;
+    margin: 24px auto;
+    background: #fff;
+    box-shadow: 0 14px 45px rgba(21, 59, 81, .15)
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 42px 18px;
+    background: #fff
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #123f5b;
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -1px
+}
+
+.brand strong {
+    color: #0097bd;
+    font-weight: normal
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #0b7d9e;
+    color: white;
+    font: 32px Arial;
+    transform: rotate(-20deg)
+}
+
+.tagline {
+    color: #6c8290;
+    font-style: italic
+}
+
+.main-nav {
+    background: #0d4c6b;
+    padding: 16px 36px 0
+}
+
+.main-nav ul {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.main-nav li {
+    position: relative
+}
+
+.main-nav a {
+    position: relative;
+    display: block;
+    min-height: 49px;
+    padding: 13px 20px 12px;
+    border-radius: 10px 10px 0 0;
+    background-color: #146f91;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    background-image: linear-gradient(#248bac, #0c6285);
+    transition: padding .5s ease, background-color .5s ease
+}
+
+.main-nav a:before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    margin-left: -4px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid #b7e5f0
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    padding-top: 24px;
+    background-color: #0a9bc0;
+    background-image: linear-gradient(#30b7d5, #087b9f)
+}
+
+.main-nav a:hover:before,
+.main-nav a:focus-visible:before {
+    display: none
+}
+
+.hero {
+    position: relative;
+    min-height: 410px;
+    overflow: hidden;
+    background: #084e72
+}
+
+.hero img {
+    display: block;
+    width: 100%;
+    height: 460px;
+    object-fit: cover
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(2, 38, 60, .88), rgba(2, 38, 60, .4) 52%, transparent 90%);
+    pointer-events: none
+}
+
+.hero-copy {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    max-width: 450px;
+    color: white
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #0c8eae
+}
+
+.hero .eyebrow {
+    color: #8fe7f8
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2
+}
+
+h1 {
+    font: normal 48px/1.1 Georgia, serif;
+    margin: 12px 0
+}
+
+h2 {
+    font: normal 31px/1.2 Georgia, serif;
+    margin: 8px 0 15px
+}
+
+h3 {
+    margin: 8px 0
+}
+
+.button {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 11px 22px;
+    border-radius: 4px;
+    background: #f7bd56;
+    color: #153b52;
+    text-decoration: none;
+    font-weight: bold
+}
+
+.button:hover {
+    background: #ffcf79
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 65px;
+    padding: 58px 55px
+}
+
+.intro p {
+    max-width: 550px
+}
+
+.info-card {
+    padding: 25px 30px;
+    background: #edf7f9;
+    border-top: 4px solid #0e91b2
+}
+
+.info-card h2 {
+    font-size: 25px
+}
+
+.info-card ul {
+    padding-left: 20px
+}
+
+.info-card li {
+    margin: 10px 0
+}
+
+.destinations {
+    padding: 36px 55px 60px;
+    background: #f5f9fa
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 26px
+}
+
+.tiles article {
+    padding: 23px;
+    background: white;
+    border: 1px solid #dce8ec;
+    border-radius: 5px
+}
+
+.tile-icon {
+    color: #058db0;
+    font-size: 30px
+}
+
+footer {
+    padding: 24px 55px;
+    background: #103e58;
+    color: #e7f5fa;
+    font-size: 13px
+}
+
+footer p {
+    margin: 5px 0
+}
+
+@media(max-width:720px) {
+    .page {
+        margin: 0
+    }
+
+    .site-header {
+        padding: 20px;
+        display: block
+    }
+
+    .brand {
+        font-size: 27px
+    }
+
+    .tagline {
+        margin: 8px 0 0
+    }
+
+    .main-nav {
+        padding: 12px 12px 0
+    }
+
+    .main-nav ul {
+        gap: 5px
+    }
+
+    .main-nav a {
+        padding: 12px;
+        font-size: 13px
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+        padding-top: 18px
+    }
+
+    .hero img {
+        height: 430px
+    }
+
+    .hero-copy {
+        left: 6%;
+        right: 6%
+    }
+
+    h1 {
+        font-size: 35px
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 35px 24px
+    }
+
+    .destinations {
+        padding: 35px 24px
+    }
+
+    .tiles {
+        grid-template-columns: 1fr
+    }
+
+    footer {
+        padding: 22px 24px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    .main-nav a {
+        transition: none
+    }
+}

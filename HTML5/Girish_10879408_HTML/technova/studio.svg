@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+  <defs>
+    <linearGradient id="day" x2="1" y2="1"><stop stop-color="#abdeda"/><stop offset="1" stop-color="#fff0cb"/></linearGradient>
+    <pattern id="panes" width="78" height="180" patternUnits="userSpaceOnUse"><path d="M3 0v180m0-102h78" fill="none" stroke="#406368" stroke-width="5"/></pattern>
+  </defs>
+  <rect width="600" height="320" fill="#e2c29c"/>
+  <rect x="25" y="16" width="550" height="178" fill="url(#day)"/>
+  <path d="M25 168l60-40 74 28 110-56 70 29 82-41 154 52v54H25" fill="#82aca8"/>
+  <rect x="25" y="16" width="550" height="178" fill="url(#panes)"/>
+  <path d="M0 204h600v116H0" fill="#a8826e"/>
+  <path d="M185 0v40m224-40v36" stroke="#173743" stroke-width="4"/>
+  <path d="M148 56q37-48 74 0zm224-4q37-48 74 0z" fill="#214456"/>
+  <g fill="#234451">
+    <path d="M95 229q2-61 43-61t49 61z"/><path d="M393 224q2-63 45-63t49 63z"/>
+  </g>
+  <ellipse cx="139" cy="145" rx="21" ry="27" fill="#ad694c"/>
+  <path d="M117 147q-6-38 20-37 27 0 26 29l-13-7-10 4-9-3z" fill="#283443"/>
+  <ellipse cx="439" cy="140" rx="20" ry="25" fill="#dfaa83"/>
+  <path d="M415 147q-2-36 19-38 30-4 30 39l-11-8-4-15q-13 12-28 11z" fill="#513b3d"/>
+  <path d="M82 213h417l76 62H29z" fill="#e8b47e"/>
+  <path d="M29 275h546v9H29zm32 9h11v36H61zm474 0h11v36h-11" fill="#664e48"/>
+  <path d="M154 185h52l-9 30h-52zm216-1h43l13 31h-46z" fill="#577c81"/>
+  <path d="M255 222l36-5 24 11-40 7z" fill="#f3ebd5"/>
+  <path d="M262 320v-39q2-48 42-49t55 49v39" fill="#267c77"/>
+  <ellipse cx="308" cy="213" rx="24" ry="29" fill="#ba785b"/>
+  <path d="M282 217q-7-41 24-41 34 1 31 37l-12 9-33 2z" fill="#342f37"/>
+  <path d="M255 295q47-17 108 0v25H255" fill="#2c505a"/>
+</svg>

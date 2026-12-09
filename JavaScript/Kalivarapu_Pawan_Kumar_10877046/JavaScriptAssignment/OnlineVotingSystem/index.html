@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Online Voting System</h2>
+        <p>Cast your vote below:</p> 
+    </header>
+
+    <section>
+        <div>
+            <ul>
+                <li>
+                    <label>
+                    <input type="radio" name="candidate" value="Candidate 1">
+                    Pawan
+                    </label>
+                </li>
+                <li>
+                    <label>
+                    <input type="radio" name="candidate" value="Candidate 2">
+                    Ramesh
+                    </label>
+                </li>
+                <li>
+                    <label>
+                    <input type="radio" name="candidate" value="Candidate 3">
+                    Suresh
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section>
+        <button type="button" id="voteBtn">Submit Vote</button>
+    </section>
+
+    <section>
+        <p id="result"></p>
+    </section>
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* Page styling */
+body {
+    margin: 0;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f7f4;
+    color: #243247;
+}
+
+/* Page heading */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h2 {
+    color: #174d3b;
+    font-size: 28px;
+}
+
+/* Attendance form */
+section {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Form fields */
+form > div {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+/* Inputs */
+input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* Input focus */
+input:focus {
+    outline: 2px solid #2e8b57;
+    border-color: #2e8b57;
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Check In button */
+#checkedIn {
+    background-color: #218838;
+}
+
+#checkedIn:hover {
+    background-color: #17692a;
+}
+
+/* Check Out button */
+#checkedOut {
+    background-color: #c62828;
+}
+
+#checkedOut:hover {
+    background-color: #9f2020;
+}
+
+/* Attendance result */
+#attendanceResult {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Attendance status */
+#attendanceStatus {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Attendance timestamp */
+#attendanceTime {
+    color: #555;
+    font-size: 14px;
+}

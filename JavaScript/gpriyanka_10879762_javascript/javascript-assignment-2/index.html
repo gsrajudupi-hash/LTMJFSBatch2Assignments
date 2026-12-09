@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Assignment 2 — DOM, Forms & Event Handling</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #333;
+    }
+    h1 { text-align: center; color: #fff; margin-bottom: 8px; }
+    p.sub { text-align: center; color: #cfe0ff; margin-bottom: 32px; }
+    .grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    a.card {
+      display: block;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: #1e3c72;
+      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      transition: transform .15s, box-shadow .15s;
+    }
+    a.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+    a.card .num { font-size: 13px; color: #888; }
+    a.card h3 { margin-top: 4px; font-size: 18px; }
+    a.card p { margin-top: 6px; font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Practical Assignment 2</h1>
+  <p class="sub">DOM, Forms &amp; Event Handling — click any task to open it</p>
+  <div class="grid">
+    <a class="card" href="01-registration-form.html"><span class="num">Task 1</span><h3>Student Registration Form</h3><p>Form validation with messages below each field.</p></a>
+    <a class="card" href="02-attendance.html"><span class="num">Task 2</span><h3>Employee Attendance</h3><p>Check In / Check Out with date-time and status colors.</p></a>
+    <a class="card" href="03-price-calculator.html"><span class="num">Task 3</span><h3>Product Price Calculator</h3><p>Subtotal, GST 18%, discount and final amount.</p></a>
+    <a class="card" href="04-voting-system.html"><span class="num">Task 4</span><h3>Online Voting System</h3><p>Radio buttons, vote once, thank-you message.</p></a>
+    <a class="card" href="05-login-form.html"><span class="num">Task 5</span><h3>Login Form</h3><p>Show/hide password, Enter-key login, validation.</p></a>
+    <a class="card" href="06-feedback-form.html"><span class="num">Task 6</span><h3>Customer Feedback Form</h3><p>All form elements, output shown in a table.</p></a>
+    <a class="card" href="07-shopping-cart.html"><span class="num">Task 7</span><h3>Shopping Cart</h3><p>Add/remove products, quantity, live totals.</p></a>
+    <a class="card" href="08-image-gallery.html"><span class="num">Task 8</span><h3>Image Gallery</h3><p>Hover to enlarge, click for large preview.</p></a>
+    <a class="card" href="09-online-exam.html"><span class="num">Task 9</span><h3>Online Exam System</h3><p>5 MCQs, score, percentage and pass/fail.</p></a>
+    <a class="card" href="10-salary-calculator.html"><span class="num">Task 10</span><h3>Employee Salary Calculator</h3><p>HRA, DA, PF, tax — salary slip via DOM.</p></a>
+  </div>
+</body>
+</html>

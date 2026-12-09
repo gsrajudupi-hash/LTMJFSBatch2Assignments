@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 — Product Price Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+      width: 100%;
+      max-width: 440px;
+    }
+    h2 { text-align: center; color: #1e3c72; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .error { color: #e74c3c; font-size: 13px; min-height: 16px; display: block; margin-bottom: 4px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2a5298;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e3c72; }
+    .bill {
+      display: none;
+      margin-top: 20px;
+      border-top: 2px dashed #ccc;
+      padding-top: 14px;
+    }
+    .bill h3 { text-align: center; color: #1e3c72; margin-bottom: 10px; font-size: 16px; }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 4px;
+      font-size: 14px;
+    }
+    .bill-row.total {
+      border-top: 1px solid #333;
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #1e3c72;
+    }
+    .note { font-size: 12px; color: #888; text-align: center; margin-top: 8px; }
+    a.back { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: #2a5298; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🛒 Product Price Calculator</h2>
+    <div class="field">
+      <label for="productName">Product Name</label>
+      <input type="text" id="productName" placeholder="e.g. Laptop Bag">
+    </div>
+    <div class="field">
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" min="1" placeholder="e.g. 3">
+    </div>
+    <div class="field">
+      <label for="price">Price per Unit (₹)</label>
+      <input type="number" id="price" min="0" step="0.01" placeholder="e.g. 1500">
+    </div>
+    <span class="error" id="errMsg"></span>
+    <button id="calcBtn">Calculate</button>
+
+    <div class="bill" id="bill">
+      <h3 id="billTitle"></h3>
+      <div class="bill-row"><span>Subtotal</span><span id="subtotal"></span></div>
+      <div class="bill-row"><span>GST (18%)</span><span id="gst"></span></div>
+      <div class="bill-row"><span>Discount <span id="discLabel"></span></span><span id="discount"></span></div>
+      <div class="bill-row total"><span>Final Amount</span><span id="finalAmount"></span></div>
+      <p class="note">10% discount applies when subtotal exceeds ₹5000.</p>
+    </div>
+    <a class="back" href="index.html">← Back to all tasks</a>
+  </div>
+
+  <script>
+    const GST_RATE = 0.18;
+    const DISCOUNT_RATE = 0.10;
+    const DISCOUNT_THRESHOLD = 5000;
+
+    function fmt(amount) {
+      return '₹' + amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', function () {
+      const name = document.getElementById('productName').value.trim();
+      const qty = parseFloat(document.getElementById('quantity').value);
+      const price = parseFloat(document.getElementById('price').value);
+      const errMsg = document.getElementById('errMsg');
+      const bill = document.getElementById('bill');
+
+      if (name === '' || isNaN(qty) || isNaN(price) || qty <= 0 || price < 0) {
+        errMsg.textContent = 'Please enter a product name, a valid quantity and a valid price.';
+        bill.style.display = 'none';
+        return;
+      }
+      errMsg.textContent = '';
+
+      const subtotal = qty * price;
+      const discount = subtotal > DISCOUNT_THRESHOLD ? subtotal * DISCOUNT_RATE : 0;
+      const taxable = subtotal - discount;
+      const gst = taxable * GST_RATE;
+      const finalAmount = taxable + gst;
+
+      document.getElementById('billTitle').textContent = name + ' × ' + qty;
+      document.getElementById('subtotal').textContent = fmt(subtotal);
+      document.getElementById('gst').textContent = fmt(gst);
+      document.getElementById('discount').textContent = '− ' + fmt(discount);
+      document.getElementById('discLabel').textContent = discount > 0 ? '(10%)' : '(not applicable)';
+      document.getElementById('finalAmount').textContent = fmt(finalAmount);
+      bill.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
