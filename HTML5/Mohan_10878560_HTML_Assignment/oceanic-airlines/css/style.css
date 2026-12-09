@@ -1,0 +1,31 @@
+/* Oceanic Airlines: original HTML5/CSS3 homepage */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background-color: #83ced5; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0, rgba(255,255,255,.09) 2px, transparent 2px, transparent 12px); color: #34484a; font: 16px/1.6 Arial, Helvetica, sans-serif; }
+a { color: #b65b10; }
+a:focus { outline: 3px solid #183c72; outline-offset: 3px; }
+.site-wrap { max-width: 960px; width: 92%; margin: 48px auto 20px; }
+.site-header { text-align: center; padding: 0 0 22px; }
+.brand { color: white; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: bold; letter-spacing: 1px; text-shadow: 2px 3px 2px #267e8d; }
+.brand-symbol { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-right: 12px; border: 5px dotted #3d5792; border-radius: 50%; background: #d3eff0; color: #31559b; font-size: 26px; vertical-align: middle; text-shadow: none; }
+.main-nav { background: #2098a9; padding: 34px 8px 0; border-radius: 10px 10px 0 0; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: flex-end; }
+.main-nav li { flex: 1; min-width: 0; }
+.main-nav a { display: flex; justify-content: center; align-items: center; position: relative; min-height: 42px; padding: 9px 5px; border-radius: 12px 12px 0 0; background-color: #f58210; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.12) 2px, transparent 2px, transparent 9px); color: #fff; font: bold 14px/1.2 Georgia, serif; text-align: center; text-decoration: none; transition: min-height .5s ease, background-color .5s ease; }
+.main-nav a::before { content: ''; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); border-left: 13px solid transparent; border-right: 13px solid transparent; border-bottom: 13px solid #f58210; }
+.main-nav a:hover, .main-nav a:focus { min-height: 72px; background-color: #fff; background-image: repeating-linear-gradient(135deg, rgba(237,245,246,.9) 0, rgba(237,245,246,.9) 2px, #fff 2px, #fff 10px), linear-gradient(#fff, #e5f3f5); color: #bf650b; }
+.main-nav a:hover::before, .main-nav a:focus::before { display: none; }
+.content { background: #fff; border: 4px solid #168fa0; border-top: 0; border-radius: 0 0 10px 10px; padding: 24px 8% 46px; box-shadow: 0 3px 9px rgba(0,0,0,.12); }
+.hero { height: 285px; border-radius: 9px; background: #4c9fba url('../images/coast.svg') center / cover no-repeat; }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; color: #267e87; }
+h1 { margin: 24px 0 7px; font-size: 1.55rem; }
+h2 { font-size: 1.15rem; margin-bottom: 10px; }
+p { margin: 7px 0; }
+.columns { display: flex; gap: 10%; margin-top: 25px; }
+.columns section { flex: 1; }
+.columns ul { padding-left: 22px; }
+.columns li { margin: 5px 0; }
+footer { text-align: center; font-size: .85rem; color: #287781; padding: 18px 0; }
+footer a { color: #20636b; }
+@media (max-width: 650px) { .site-wrap { width: 96%; margin-top: 22px; } .main-nav { padding-top: 20px; } .main-nav ul { flex-wrap: wrap; } .main-nav li { flex: 1 1 30%; } .main-nav a { font-size: 12px; } .content { padding: 18px 5%; } .hero { height: 210px; } .columns { display: block; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
