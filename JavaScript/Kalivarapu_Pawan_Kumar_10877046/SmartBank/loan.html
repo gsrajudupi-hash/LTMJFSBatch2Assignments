@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBank | Loan EMI Calculator</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="loan-header">
+        <h1>SmartBank Loan EMI Calculator</h1>
+        <button type="button" id="themeToggle">
+    🌙 Dark Mode
+</button>
+    </header>
+
+    <main class="loan-container">
+
+        <section class="loan-calculator">
+
+            <h2>Calculate Your Loan EMI</h2>
+
+            <form id="loanForm">
+
+                <label for="loanAmount">Loan Amount (₹)</label>
+                <input
+                    type="number"
+                    id="loanAmount"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+                <label for="interestRate">Annual Interest Rate (%)</label>
+                <input
+                    type="number"
+                    id="interestRate"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <label for="loanTenure">Loan Tenure (Years)</label>
+                <input
+                    type="number"
+                    id="loanTenure"
+                    min="1"
+                    max="30"
+                    required
+                >
+
+                <button type="submit">
+                    Calculate EMI
+                </button>
+
+            </form>
+
+            <p id="loanError" role="alert"></p>
+
+        </section>
+
+        <section class="loan-results" id="loanResults" hidden>
+
+            <h2>Loan Calculation Results</h2>
+
+            <div>
+                <strong>Monthly EMI</strong>
+                <p id="monthlyEMI"></p>
+            </div>
+
+            <div>
+                <strong>Total Interest</strong>
+                <p id="totalInterest"></p>
+            </div>
+
+            <div>
+                <strong>Total Payable Amount</strong>
+                <p id="totalPayable"></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/loan.js"></script>
+    <script type="module" src="./js/theme.js"></script>
+</body>
+</html>

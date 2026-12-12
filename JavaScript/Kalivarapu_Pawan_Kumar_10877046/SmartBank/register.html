@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="header-section">
+        <h2>Customer Registration Form</h2>
+        <button type="button" id="themeToggle">
+    🌙 Dark Mode
+</button>
+    </header>
+
+    <section class="form-section">
+        <form id="registerForm">
+
+            <div>
+                <label for="customerName">Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name">
+                <small id="nameError"></small>
+            </div>
+            
+            <div>
+                <label for="customerEmail">Email</label>
+                <input type="email" id="customerEmail" placeholder="Enter your Email">
+                <small id="emailError"></small>
+            </div>
+
+            <div>
+                <label for="customerPhone">Phone</label>
+                <input type="tel" id="customerPhone" placeholder="Enter your Phone Number">
+                <small id="numberError"></small>
+            </div>
+
+            <div>
+                <label for="customerPassword">Password</label>
+                <input type="password" id="customerPassword" placeholder="Enter your Password">
+                <small id="passwordError"></small>
+            </div>
+
+            <div>
+                <label for="customerConfirmPassword">Confirm Password</label>
+                <input type="password" id="customerConfirmPassword" placeholder="Enter your Password">
+                <small id="confirmPasswordError"></small>
+            </div>
+
+            <button type="submit" id="registerBtn">
+                Submit
+            </button>     
+            
+             <p id="registerResult"></p>
+        </form>
+    </section>
+
+
+    <script type="module" src="./js/register.js"></script>
+    <script type="module" src="./js/theme.js"></script>
+</body>
+</html>

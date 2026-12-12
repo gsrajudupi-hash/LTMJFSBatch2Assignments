@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBank | My Profile</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="profile-header">
+
+    <h1>SmartBank | My Profile</h1>
+
+    <div class="profile-header-actions">
+
+        <button type="button" id="themeToggle">
+            🌙 Dark Mode
+        </button>
+
+        <a href="./dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</header>
+
+    <main class="profile-container">
+
+        <section class="profile-card">
+
+            <h2>Customer Information</h2>
+
+            <p>
+                Customer ID:
+                <strong id="profileCustomerId"></strong>
+            </p>
+
+            <form id="profileForm">
+
+                <label for="profileName">Full Name</label>
+                <input
+                    type="text"
+                    id="profileName"
+                    required
+                >
+
+                <label for="profileEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="profileEmail"
+                    required
+                >
+
+                <label for="profilePhone">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="profilePhone"
+                    required
+                >
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+            </form>
+
+            <p id="profileResult" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/profile.js"></script>
+    <script type="module" src="./js/theme.js"></script>
+
+</body>
+</html>

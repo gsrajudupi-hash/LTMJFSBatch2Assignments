@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "name": "Savings Account",
+        "description": "Save money securely and manage your finances."
+    },
+    {
+        "id": 2,
+        "name": "Current Account",
+        "description": "Flexible banking for everyday business transactions."
+    },
+    {
+        "id": 3,
+        "name": "Fixed Deposit",
+        "description": "Explore fixed-term savings options."
+    },
+    {
+        "id": 4,
+        "name": "Personal Loan",
+        "description": "Explore financing options for personal needs."
+    },
+    {
+        "id": 5,
+        "name": "Home Loan",
+        "description": "Plan financing for your dream home."
+    },
+    {
+        "id": 6,
+        "name": "Education Loan",
+        "description": "Explore financing for educational expenses."
+    },
+    {
+        "id": 7,
+        "name": "Credit Card",
+        "description": "Explore convenient payment options."
+    },
+    {
+        "id": 8,
+        "name": "Internet Banking",
+        "description": "Access your banking services online."
+    }
+]

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBank | Dashboard</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+    <h1>SmartBank Dashboard</h1>
+
+    <a href="./profile.html" class="profile-link">
+        My Profile
+    </a>
+
+    <button type="button" id="themeToggle">
+        🌙 Dark Mode
+    </button>
+
+    <button type="button" id="logoutBtn">
+        Logout
+    </button>
+
+</header>
+
+    <main class="dashboard-container">
+
+        <section class="customer-info">
+            <h2>Welcome, <span id="customerName"></span></h2>
+
+            <div class="account-selector">
+    <label for="accountSelect">Select Account:</label>
+
+    <select id="accountSelect">
+        <option value="">Select an account</option>
+    </select>
+</div>
+
+            <p>
+                Account Number:
+                <span id="accountNumber">Not assigned</span>
+            </p>
+        </section>
+
+        <section class="dashboard-cards">
+
+            <article class="dashboard-card">
+                <h3>Available Balance</h3>
+                <p id="availableBalance">₹0.00</p>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Total Deposits</h3>
+                <p id="totalDeposits">₹0.00</p>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Total Withdrawals</h3>
+                <p id="totalWithdrawals">₹0.00</p>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>Total Transactions</h3>
+                <p id="totalTransactions">0</p>
+            </article>
+
+        </section>
+
+        <section class="recent-transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTransactionsBody">
+                    <tr>
+                        <td colspan="4">No transactions available</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <section class="account-creation">
+
+    <h2>Create Bank Account</h2>
+
+    <form id="createAccountForm">
+
+        <label for="accountType">Account Type</label>
+
+        <select id="accountType" required>
+            <option value="">Select Account Type</option>
+            <option value="SAVINGS">Savings Account</option>
+            <option value="CURRENT">Current Account</option>
+        </select>
+
+        <label for="initialBalance">Initial Balance</label>
+
+        <input
+            type="number"
+            id="initialBalance"
+            min="0"
+            step="0.01"
+            value="0"
+            required
+        >
+
+        <button type="submit">
+            Create Account
+        </button>
+
+    </form>
+
+    <p id="accountResult"></p>
+
+</section>
+
+<section class="banking-operations">
+
+    <h2>Banking Operations</h2>
+
+    <p>
+        Selected Account:
+        <strong id="operationAccountNumber">None</strong>
+    </p>
+
+    <div class="operation-forms">
+
+        <form id="depositForm">
+            <h3>Deposit Money</h3>
+
+            <label for="depositAmount">Amount</label>
+
+            <input
+                type="number"
+                id="depositAmount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter deposit amount"
+                required
+            >
+
+            <button type="submit">Deposit</button>
+        </form>
+
+        <form id="withdrawForm">
+            <h3>Withdraw Money</h3>
+
+            <label for="withdrawAmount">Amount</label>
+
+            <input
+                type="number"
+                id="withdrawAmount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter withdrawal amount"
+                required
+            >
+
+            <button type="submit">Withdraw</button>
+        </form>
+
+    </div>
+
+    <p id="operationResult" role="status"></p>
+
+</section>
+
+    <section class="fund-transfer">
+
+    <h2>Fund Transfer</h2>
+
+    <form id="transferForm">
+
+        <label for="targetAccount">Beneficiary Account Number</label>
+        <input
+            type="text"
+            id="targetAccount"
+            placeholder="Enter target account number"
+            required
+        >
+
+        <label for="transferAmount">Transfer Amount</label>
+        <input
+            type="number"
+            id="transferAmount"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter amount"
+            required
+        >
+
+        <button type="submit">Transfer Money</button>
+
+    </form>
+
+    <p id="transferResult" role="status"></p>
+
+</section>
+
+    </main>
+
+    <script type="module" src="./js/dashboard.js"></script>
+    <script type="module" src="./js/theme.js"></script>
+
+</body>
+</html>
