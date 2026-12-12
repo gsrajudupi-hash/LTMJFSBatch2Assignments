@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="loan.html">Loans</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to SmartBank</h1>
+    <p>Secure • Simple • Smart Banking</p>
+    <br>
+    <a href="register.html" class="btn btn-success">Open Account</a>
+    <a href="login.html" class="btn btn-outline" style="margin-left:10px;color:#fff;border-color:#fff;">Login</a>
+  </section>
+
+  <div class="container">
+    <section id="services">
+      <h2>Our Services</h2>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="about" style="margin-top:2rem;">
+      <div class="card">
+        <h2>About SmartBank</h2>
+        <p>SmartBank is a fictional digital bank offering a complete client-side banking experience. Open accounts, transfer funds, track transactions and calculate loans — all powered by modern JavaScript.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1rem;">
+      <div class="card">
+        <h2>Contact Us</h2>
+        <p>Email: support@smartbank.demo | Phone: 1800-123-4567</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 SmartBank. Client-side simulation only.
+  </footer>
+
+  <script type="module">
+    import { setupMobileNav, applyTheme } from "./js/app.js";
+
+    applyTheme();
+    setupMobileNav();
+
+    const services = [
+      { title: "Savings Account", desc: "Earn interest on your savings" },
+      { title: "Current Account", desc: "For business transactions" },
+      { title: "Fixed Deposit", desc: "Higher returns with lock-in" },
+      { title: "Personal Loan", desc: "Quick personal finance" },
+      { title: "Home Loan", desc: "Affordable home financing" },
+      { title: "Education Loan", desc: "Invest in your future" },
+      { title: "Credit Card", desc: "Rewards & cashback" },
+      { title: "Internet Banking", desc: "Bank anytime, anywhere" }
+    ];
+
+    const grid = document.getElementById("servicesGrid");
+    services.forEach(({ title, desc }) => {
+      const card = document.createElement("div");
+      card.className = "service-card";
+      card.innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

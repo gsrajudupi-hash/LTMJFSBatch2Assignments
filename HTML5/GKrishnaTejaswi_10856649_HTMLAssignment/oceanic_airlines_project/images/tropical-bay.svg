@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79c9e2"/><stop offset="1" stop-color="#e7f1dc"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#55b7c1"/><stop offset="1" stop-color="#176f7c"/></linearGradient>
+    <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#547d57"/><stop offset="1" stop-color="#183e38"/></linearGradient>
+  </defs>
+  <rect width="1200" height="560" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".55"><ellipse cx="230" cy="105" rx="100" ry="24"/><ellipse cx="300" cy="95" rx="65" ry="30"/><ellipse cx="880" cy="90" rx="120" ry="25"/></g>
+  <path d="M0 300 Q110 175 245 205 Q340 80 470 195 Q560 150 665 235 L665 390 L0 390Z" fill="#3c7452"/>
+  <path d="M0 335 Q145 225 260 255 Q370 145 485 245 Q570 210 690 300 L690 410 L0 410Z" fill="#285b45"/>
+  <path d="M640 345 Q730 180 840 205 Q940 80 1050 190 Q1120 165 1200 250 L1200 410 L640 410Z" fill="#47784c"/>
+  <path d="M0 380 Q190 330 350 365 Q520 390 700 350 Q920 315 1200 365 L1200 560 L0 560Z" fill="url(#water)"/>
+  <path d="M0 410 Q200 390 390 415 T800 408 T1200 415" fill="none" stroke="#c7edf0" stroke-width="5" opacity=".6"/>
+  <path d="M0 500 Q190 470 390 500 T800 492 T1200 500" fill="none" stroke="#a6e0df" stroke-width="3" opacity=".45"/>
+  <path d="M0 315 Q85 275 165 310 L240 560 L0 560Z" fill="url(#rock)"/>
+  <path d="M960 275 Q1075 240 1200 300 L1200 560 L1050 560Z" fill="url(#rock)"/>
+  <g fill="#1e573e"><path d="M55 290 l25 -90 22 90z"/><path d="M90 300 l28 -115 30 115z"/><path d="M1040 280 l28 -100 30 100z"/><path d="M1100 300 l32 -120 30 120z"/></g>
+  <path d="M0 535 Q180 500 360 535 L430 560 L0 560Z" fill="#e4d3a3"/>
+</svg>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Transactions</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="accounts.html">Accounts</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Transaction History</h2>
+
+    <div class="filters card">
+      <input type="text" id="searchId" placeholder="Search by Txn ID">
+      <select id="filterType">
+        <option value="">All Types</option>
+        <option value="Credit">Credit</option>
+        <option value="Debit">Debit</option>
+      </select>
+      <input type="number" id="filterAmount" placeholder="Min Amount">
+      <input type="date" id="filterDate">
+      <select id="sortBy">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="high">Highest Amount</option>
+        <option value="low">Lowest Amount</option>
+      </select>
+      <button id="applyFilter" class="btn btn-primary">Apply</button>
+    </div>
+
+    <div class="card">
+      <p id="summary"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Transaction ID</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody id="txnBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth, getCurrentCustomer } from "./js/auth.js";
+    import { getTransactions } from "./js/storage.js";
+    import { setupCommonUI, setupMobileNav } from "./js/app.js";
+
+    requireAuth();
+    setupCommonUI();
+    setupMobileNav();
+
+    const customer = getCurrentCustomer();
+    let txns = getTransactions().filter(t => t.accountNumber === customer.accountNumber);
+
+    const render = (list) => {
+      const tbody = document.getElementById("txnBody");
+      tbody.innerHTML = "";
+      list.forEach(t => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${t.date}</td>
+          <td>${t.id}</td>
+          <td>${t.type}</td>
+          <td>${t.description}</td>
+          <td>₹${t.amount.toLocaleString()}</td>
+          <td>₹${(t.balance || 0).toLocaleString()}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      const credits = list.filter(t => t.type === "Credit").reduce((s, t) => s + t.amount, 0);
+      const debits = list.filter(t => t.type === "Debit").reduce((s, t) => s + t.amount, 0);
+      const amounts = list.map(t => t.amount);
+      const avg = amounts.length ? (amounts.reduce((a, b) => a + b, 0) / amounts.length).toFixed(2) : 0;
+      const highest = amounts.length ? Math.max(...amounts) : 0;
+      const lowest = amounts.length ? Math.min(...amounts) : 0;
+
+      document.getElementById("summary").textContent =
+        `Credits: ₹${credits.toLocaleString()} | Debits: ₹${debits.toLocaleString()} | Avg: ₹${avg} | High: ₹${highest} | Low: ₹${lowest}`;
+    };
+
+    const applyFilters = () => {
+      let filtered = [...txns];
+
+      const searchId = document.getElementById("searchId").value.trim().toLowerCase();
+      const type = document.getElementById("filterType").value;
+      const minAmt = parseFloat(document.getElementById("filterAmount").value) || 0;
+      const date = document.getElementById("filterDate").value;
+      const sort = document.getElementById("sortBy").value;
+
+      if (searchId) filtered = filtered.filter(t => t.id.toLowerCase().includes(searchId));
+      if (type) filtered = filtered.filter(t => t.type === type);
+      if (minAmt) filtered = filtered.filter(t => t.amount >= minAmt);
+      if (date) filtered = filtered.filter(t => t.date === date);
+
+      if (sort === "newest") filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (sort === "oldest") filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+      if (sort === "high") filtered.sort((a, b) => b.amount - a.amount);
+      if (sort === "low") filtered.sort((a, b) => a.amount - b.amount);
+
+      render(filtered);
+    };
+
+    document.getElementById("applyFilter").addEventListener("click", applyFilters);
+    render(txns);
+  </script>
+</body>
+</html>

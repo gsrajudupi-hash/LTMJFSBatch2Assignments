@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Attendance Management</title>
+</head>
+<body>
+  Employee ID: <input type="text" id="empId"><br><br>
+  Employee Name: <input type="text" id="empName"><br><br>
+
+  <button id="checkInBtn">Check In</button>
+  <button id="checkOutBtn">Check Out</button>
+
+  <p>Date & Time: <span id="dateTime"></span></p>
+  <p>Attendance Status: <span id="status"></span></p>
+
+<script>
+function updateDateTime() {
+  document.getElementById("dateTime").innerText = new Date().toLocaleString();
+}
+
+document.getElementById("checkInBtn").addEventListener("click", function() {
+  updateDateTime();
+  let status = document.getElementById("status");
+  status.innerText = "Checked In";
+  status.style.color = "green";
+});
+
+document.getElementById("checkOutBtn").addEventListener("click", function() {
+  updateDateTime();
+  let status = document.getElementById("status");
+  status.innerText = "Checked Out";
+  status.style.color = "red";
+});
+</script>
+</body>
+</html>

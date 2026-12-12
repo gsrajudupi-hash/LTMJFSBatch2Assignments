@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Salary Calculator</title>
+</head>
+<body>
+  Employee Name: <input type="text" id="empName"><br><br>
+  Basic Salary: <input type="number" id="basic"><br><br>
+
+  <button id="calcBtn">Calculate</button>
+
+  <div id="salarySlip"></div>
+
+<script>
+document.getElementById("calcBtn").addEventListener("click", function() {
+  let name = document.getElementById("empName").value;
+  let basic = parseFloat(document.getElementById("basic").value) || 0;
+
+  let hra = basic * 0.20;
+  let da = basic * 0.15;
+  let pf = basic * 0.12;
+  let pt = 200;
+
+  let gross = basic + hra + da;
+  let totalDeductions = pf + pt;
+  let net = gross - totalDeductions;
+
+  document.getElementById("salarySlip").innerHTML =
+    "<h3>Salary Slip</h3>" +
+    "<p>Employee Name: " + name + "</p>" +
+    "<p>Basic Salary: ₹" + basic.toFixed(2) + "</p>" +
+    "<p>HRA (20%): ₹" + hra.toFixed(2) + "</p>" +
+    "<p>DA (15%): ₹" + da.toFixed(2) + "</p>" +
+    "<p>Gross Salary: ₹" + gross.toFixed(2) + "</p>" +
+    "<p>PF (12%): ₹" + pf.toFixed(2) + "</p>" +
+    "<p>Professional Tax: ₹" + pt + "</p>" +
+    "<p>Total Deductions: ₹" + totalDeductions.toFixed(2) + "</p>" +
+    "<p>Net Salary: ₹" + net.toFixed(2) + "</p>";
+});
+</script>
+</body>
+</html>

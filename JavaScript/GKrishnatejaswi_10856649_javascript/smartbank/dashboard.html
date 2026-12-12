@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="accounts.html">Accounts</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+        <li><button id="themeToggle" class="btn btn-outline" style="padding:0.3rem 0.6rem;color:#fff;border-color:#fff;">Theme</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="dashboard-header">
+      <h2>Welcome, <span id="userName">User</span></h2>
+      <p>Account: <strong id="accNumber"></strong></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h4>Available Balance</h4>
+        <div class="value" id="balance">₹0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Total Deposits</h4>
+        <div class="value" id="totalDeposits">₹0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Total Withdrawals</h4>
+        <div class="value" id="totalWithdrawals">₹0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Transactions</h4>
+        <div class="value" id="txnCount">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Transactions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="recentTxns"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:1rem;display:flex;gap:0.8rem;flex-wrap:wrap;">
+      <a href="accounts.html" class="btn btn-primary">Deposit / Withdraw</a>
+      <a href="transfer.html" class="btn btn-success">Fund Transfer</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth, getCurrentCustomer } from "./js/auth.js";
+    import { getTransactions } from "./js/storage.js";
+    import { setupCommonUI, setupMobileNav } from "./js/app.js";
+
+    requireAuth();
+    setupCommonUI();
+    setupMobileNav();
+
+    const customer = getCurrentCustomer();
+    if (!customer) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("accNumber").textContent = customer.accountNumber;
+    document.getElementById("balance").textContent = `₹${customer.balance.toLocaleString()}`;
+
+    const allTxns = getTransactions().filter(t => t.accountNumber === customer.accountNumber);
+    const credits = allTxns.filter(t => t.type === "Credit");
+    const debits = allTxns.filter(t => t.type === "Debit");
+
+    const totalCredits = credits.reduce((sum, t) => sum + t.amount, 0);
+    const totalDebits = debits.reduce((sum, t) => sum + t.amount, 0);
+
+    document.getElementById("totalDeposits").textContent = `₹${totalCredits.toLocaleString()}`;
+    document.getElementById("totalWithdrawals").textContent = `₹${totalDebits.toLocaleString()}`;
+    document.getElementById("txnCount").textContent = allTxns.length;
+
+    const recent = [...allTxns].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+    const tbody = document.getElementById("recentTxns");
+    recent.forEach(t => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${t.date}</td>
+        <td>${t.id}</td>
+        <td>${t.type}</td>
+        <td>${t.description}</td>
+        <td>₹${t.amount.toLocaleString()}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  </script>
+</body>
+</html>

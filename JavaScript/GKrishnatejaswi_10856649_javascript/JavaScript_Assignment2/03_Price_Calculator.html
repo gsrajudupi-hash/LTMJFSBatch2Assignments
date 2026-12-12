@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Price Calculator</title>
+</head>
+<body>
+  Product Name: <input type="text" id="productName"><br><br>
+  Quantity: <input type="number" id="quantity"><br><br>
+  Price: <input type="number" id="price"><br><br>
+
+  <button id="calculateBtn">Calculate</button>
+
+  <p>Subtotal: <span id="subtotal"></span></p>
+  <p>GST (18%): <span id="gst"></span></p>
+  <p>Discount: <span id="discount"></span></p>
+  <p>Final Amount: <span id="finalAmount"></span></p>
+
+<script>
+document.getElementById("calculateBtn").addEventListener("click", function() {
+  let qty = parseFloat(document.getElementById("quantity").value) || 0;
+  let price = parseFloat(document.getElementById("price").value) || 0;
+
+  let subtotal = qty * price;
+  let gst = subtotal * 0.18;
+  let totalBeforeDiscount = subtotal + gst;
+  let discount = 0;
+
+  if (totalBeforeDiscount > 5000) {
+    discount = totalBeforeDiscount * 0.10;
+  }
+
+  let finalAmount = totalBeforeDiscount - discount;
+
+  document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+  document.getElementById("gst").innerText = gst.toFixed(2);
+  document.getElementById("discount").innerText = discount.toFixed(2);
+  document.getElementById("finalAmount").innerText = finalAmount.toFixed(2);
+});
+</script>
+</body>
+</html>

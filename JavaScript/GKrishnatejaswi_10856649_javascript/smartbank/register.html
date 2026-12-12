@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" style="max-width:640px;margin-top:2rem;">
+    <div class="card">
+      <h2>Customer Registration</h2>
+      <form id="regForm">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="firstName">
+          <div class="error-msg" id="fnErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lastName">
+          <div class="error-msg" id="lnErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="dob">
+          <div class="error-msg" id="dobErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Gender *</label>
+          <select id="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+          <div class="error-msg" id="genderErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email">
+          <div class="error-msg" id="emailErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="text" id="mobile" maxlength="10">
+          <div class="error-msg" id="mobileErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Address *</label>
+          <input type="text" id="address">
+          <div class="error-msg" id="addressErr"></div>
+        </div>
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="city">
+          <div class="error-msg" id="cityErr"></div>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <input type="text" id="state">
+          <div class="error-msg" id="stateErr"></div>
+        </div>
+        <div class="form-group">
+          <label>PIN Code *</label>
+          <input type="text" id="pin" maxlength="6">
+          <div class="error-msg" id="pinErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Account Type *</label>
+          <select id="accountType">
+            <option value="Savings">Savings</option>
+            <option value="Current">Current</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Initial Deposit (min ₹1000) *</label>
+          <input type="number" id="deposit" min="1000">
+          <div class="error-msg" id="depositErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Username *</label>
+          <input type="text" id="username">
+          <div class="error-msg" id="userErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Password * (min 8 chars)</label>
+          <input type="password" id="password">
+          <div class="error-msg" id="passErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" id="confirm">
+          <div class="error-msg" id="confirmErr"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getCustomers, saveCustomers } from "./js/storage.js";
+    import { generateCustomerId, generateAccountNumber, Customer } from "./js/customer.js";
+    import { showNotification, applyTheme } from "./js/app.js";
+
+    applyTheme();
+
+    document.getElementById("regForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fields = ["fnErr","lnErr","dobErr","genderErr","emailErr","mobileErr","addressErr","cityErr","stateErr","pinErr","depositErr","userErr","passErr","confirmErr"];
+      fields.forEach(id => document.getElementById(id).textContent = "");
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const dob = document.getElementById("dob").value;
+      const gender = document.getElementById("gender").value;
+      const email = document.getElementById("email").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const state = document.getElementById("state").value.trim();
+      const pin = document.getElementById("pin").value.trim();
+      const accountType = document.getElementById("accountType").value;
+      const deposit = parseFloat(document.getElementById("deposit").value) || 0;
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+
+      let valid = true;
+
+      if (!firstName) { document.getElementById("fnErr").textContent = "Required"; valid = false; }
+      if (!lastName) { document.getElementById("lnErr").textContent = "Required"; valid = false; }
+      if (!dob) { document.getElementById("dobErr").textContent = "Required"; valid = false; }
+      if (!gender) { document.getElementById("genderErr").textContent = "Required"; valid = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById("emailErr").textContent = "Invalid email"; valid = false; }
+      if (!/^\d{10}$/.test(mobile)) { document.getElementById("mobileErr").textContent = "Must be 10 digits"; valid = false; }
+      if (!address) { document.getElementById("addressErr").textContent = "Required"; valid = false; }
+      if (!city) { document.getElementById("cityErr").textContent = "Required"; valid = false; }
+      if (!state) { document.getElementById("stateErr").textContent = "Required"; valid = false; }
+      if (!/^\d{6}$/.test(pin)) { document.getElementById("pinErr").textContent = "Must be 6 digits"; valid = false; }
+      if (deposit < 1000) { document.getElementById("depositErr").textContent = "Minimum ₹1000"; valid = false; }
+      if (!username) { document.getElementById("userErr").textContent = "Required"; valid = false; }
+      if (password.length < 8) { document.getElementById("passErr").textContent = "Min 8 characters"; valid = false; }
+      if (password !== confirm) { document.getElementById("confirmErr").textContent = "Passwords do not match"; valid = false; }
+
+      const customers = getCustomers();
+      if (customers.find(c => c.username === username)) {
+        document.getElementById("userErr").textContent = "Username already exists";
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const newCustomer = new Customer({
+        customerId: generateCustomerId(customers),
+        firstName, lastName, dob, gender, email, mobile, address, city, state, pin,
+        accountType, balance: deposit,
+        accountNumber: generateAccountNumber(customers),
+        username, password
+      });
+
+      customers.push(newCustomer);
+      saveCustomers(customers);
+      showNotification("Registration successful! Please login.", "success");
+      setTimeout(() => window.location.href = "login.html", 1200);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login Form</title>
+</head>
+<body>
+  Username: <input type="text" id="username"><br><br>
+  Password: <input type="password" id="password"><br><br>
+  <input type="checkbox" id="showPass"> Show/Hide Password<br><br>
+
+  <button id="loginBtn">Login</button>
+
+  <p id="message"></p>
+
+<script>
+const validUser = "admin";
+const validPass = "admin123";
+
+document.getElementById("showPass").addEventListener("change", function() {
+  let passField = document.getElementById("password");
+  passField.type = this.checked ? "text" : "password";
+});
+
+function login() {
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+  let msg = document.getElementById("message");
+
+  if (user === validUser && pass === validPass) {
+    msg.innerText = "Welcome " + user;
+    msg.style.color = "green";
+  } else {
+    msg.innerText = "Invalid login";
+    msg.style.color = "red";
+  }
+}
+
+document.getElementById("loginBtn").addEventListener("click", login);
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    login();
+  }
+});
+</script>
+</body>
+</html>

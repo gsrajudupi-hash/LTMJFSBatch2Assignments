@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Loan Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="accounts.html">Accounts</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" style="max-width:560px;">
+    <h2>Loan Calculator</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>Loan Type</label>
+        <select id="loanType">
+          <option value="Personal Loan">Personal Loan (12%)</option>
+          <option value="Home Loan">Home Loan (8.5%)</option>
+          <option value="Car Loan">Car Loan (9.5%)</option>
+          <option value="Education Loan">Education Loan (10%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Loan Amount (₹)</label>
+        <input type="number" id="loanAmount" min="10000" value="500000">
+      </div>
+      <div class="form-group">
+        <label>Interest Rate (% p.a.)</label>
+        <input type="number" id="interestRate" step="0.1" value="12">
+      </div>
+      <div class="form-group">
+        <label>Tenure (Months)</label>
+        <input type="number" id="tenure" min="6" value="60">
+      </div>
+      <button id="calcBtn" class="btn btn-primary">Calculate EMI</button>
+
+      <div id="result" style="margin-top:1.5rem;display:none;">
+        <h3>Results</h3>
+        <p>Monthly EMI: <strong id="emi"></strong></p>
+        <p>Total Interest: <strong id="totalInterest"></strong></p>
+        <p>Total Amount Payable: <strong id="totalPayable"></strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth } from "./js/auth.js";
+    import { calculateEMI, LOAN_TYPES } from "./js/loan.js";
+    import { setupCommonUI, setupMobileNav } from "./js/app.js";
+
+    requireAuth();
+    setupCommonUI();
+    setupMobileNav();
+
+    document.getElementById("loanType").addEventListener("change", function () {
+      document.getElementById("interestRate").value = LOAN_TYPES[this.value] || 12;
+    });
+
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      const P = parseFloat(document.getElementById("loanAmount").value) || 0;
+      const rate = parseFloat(document.getElementById("interestRate").value) || 0;
+      const N = parseInt(document.getElementById("tenure").value) || 0;
+
+      if (P <= 0 || N <= 0) {
+        alert("Please enter valid values");
+        return;
+      }
+
+      const { emi, totalInterest, totalPayable } = calculateEMI(P, rate, N);
+      document.getElementById("emi").textContent = `₹${emi.toLocaleString()}`;
+      document.getElementById("totalInterest").textContent = `₹${totalInterest.toLocaleString()}`;
+      document.getElementById("totalPayable").textContent = `₹${totalPayable.toLocaleString()}`;
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+</body>
+</html>

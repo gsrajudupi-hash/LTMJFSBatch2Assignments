@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Accounts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="accounts.html">Accounts</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Account Management</h2>
+
+    <div class="card">
+      <h3>Account Details</h3>
+      <p>Account Number: <strong id="accNum"></strong></p>
+      <p>Account Type: <strong id="accType"></strong></p>
+      <p>Status: <strong style="color:green;">Active</strong></p>
+      <p>Balance: <strong id="accBalance" class="balance-val">₹0</strong>
+        <button id="toggleBalance" class="btn btn-outline" style="padding:0.2rem 0.6rem;margin-left:8px;">Hide</button>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Deposit</h3>
+      <div class="form-group">
+        <label>Amount</label>
+        <input type="number" id="depAmount" min="1">
+      </div>
+      <div class="form-group">
+        <label>Deposit Type</label>
+        <select id="depType">
+          <option>Cash</option>
+          <option>Cheque</option>
+          <option>NEFT</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="depDesc" placeholder="Optional">
+      </div>
+      <button id="depositBtn" class="btn btn-success">Deposit</button>
+    </div>
+
+    <div class="card">
+      <h3>Withdraw</h3>
+      <div class="form-group">
+        <label>Amount</label>
+        <input type="number" id="wdAmount" min="1">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" id="wdDesc" placeholder="Optional">
+      </div>
+      <button id="withdrawBtn" class="btn btn-danger">Withdraw</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth, getCurrentCustomer } from "./js/auth.js";
+    import { getCustomers, saveCustomers, getTransactions, saveTransactions } from "./js/storage.js";
+    import { createTransaction } from "./js/transaction.js";
+    import { verifyAccount } from "./js/api.js";
+    import { setupCommonUI, setupMobileNav, showNotification } from "./js/app.js";
+
+    requireAuth();
+    setupCommonUI();
+    setupMobileNav();
+
+    let customer = getCurrentCustomer();
+    let balanceVisible = true;
+
+    const updateUI = () => {
+      document.getElementById("accNum").textContent = customer.accountNumber;
+      document.getElementById("accType").textContent = customer.accountType;
+      document.getElementById("accBalance").textContent = `₹${customer.balance.toLocaleString()}`;
+    };
+    updateUI();
+
+    document.getElementById("toggleBalance").addEventListener("click", function () {
+      balanceVisible = !balanceVisible;
+      document.getElementById("accBalance").classList.toggle("balance-hidden", !balanceVisible);
+      this.textContent = balanceVisible ? "Hide" : "Show";
+    });
+
+    document.getElementById("depositBtn").addEventListener("click", async () => {
+      const amount = parseFloat(document.getElementById("depAmount").value) || 0;
+      const type = document.getElementById("depType").value;
+      const desc = document.getElementById("depDesc").value || "Deposit";
+
+      if (amount <= 0) {
+        showNotification("Amount must be greater than zero", "error");
+        return;
+      }
+
+      try {
+        await verifyAccount(customer.accountNumber);
+        customer.balance += amount;
+
+        const customers = getCustomers().map(c =>
+          c.username === customer.username ? { ...c, balance: customer.balance } : c
+        );
+        saveCustomers(customers);
+
+        const txn = createTransaction({
+          accountNumber: customer.accountNumber,
+          type: "Credit",
+          description: `${type} - ${desc}`,
+          amount,
+          balanceAfter: customer.balance
+        });
+        const txns = getTransactions();
+        saveTransactions([...txns, txn]);
+
+        updateUI();
+        showNotification("Money deposited successfully", "success");
+        document.getElementById("depAmount").value = "";
+      } catch (err) {
+        showNotification(err, "error");
+      }
+    });
+
+    document.getElementById("withdrawBtn").addEventListener("click", async () => {
+      const amount = parseFloat(document.getElementById("wdAmount").value) || 0;
+      const desc = document.getElementById("wdDesc").value || "Withdrawal";
+
+      if (amount <= 0) {
+        showNotification("Amount must be greater than zero", "error");
+        return;
+      }
+      if (amount > customer.balance) {
+        showNotification("Insufficient balance", "error");
+        return;
+      }
+
+      try {
+        await verifyAccount(customer.accountNumber);
+        customer.balance -= amount;
+
+        const customers = getCustomers().map(c =>
+          c.username === customer.username ? { ...c, balance: customer.balance } : c
+        );
+        saveCustomers(customers);
+
+        const txn = createTransaction({
+          accountNumber: customer.accountNumber,
+          type: "Debit",
+          description: desc,
+          amount,
+          balanceAfter: customer.balance
+        });
+        const txns = getTransactions();
+        saveTransactions([...txns, txn]);
+
+        updateUI();
+        showNotification("Withdrawal successful", "success");
+        document.getElementById("wdAmount").value = "";
+      } catch (err) {
+        showNotification(err, "error");
+      }
+    });
+  </script>
+</body>
+</html>

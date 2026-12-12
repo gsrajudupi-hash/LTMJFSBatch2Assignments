@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Voting System</title>
+</head>
+<body>
+  <h3>Select a Candidate</h3>
+  <input type="radio" name="candidate" value="Candidate A" id="c1"> Candidate A<br>
+  <input type="radio" name="candidate" value="Candidate B" id="c2"> Candidate B<br>
+  <input type="radio" name="candidate" value="Candidate C" id="c3"> Candidate C<br><br>
+
+  <button id="voteBtn">Vote</button>
+
+  <p id="selected"></p>
+  <p id="thankyou"></p>
+
+<script>
+document.getElementById("voteBtn").addEventListener("click", function() {
+  let selected = document.querySelector('input[name="candidate"]:checked');
+  if (selected) {
+    document.getElementById("selected").innerText = "Selected Candidate: " + selected.value;
+    document.getElementById("thankyou").innerText = "Thank you for voting.";
+    document.getElementById("voteBtn").disabled = true;
+  } else {
+    alert("Please select a candidate");
+  }
+});
+</script>
+</body>
+</html>

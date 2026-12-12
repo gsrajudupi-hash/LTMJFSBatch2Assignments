@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Fund Transfer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <button id="navToggle">☰</button>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="accounts.html">Accounts</a></li>
+        <li><a href="transfer.html">Transfer</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="#" id="logoutBtn">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Fund Transfer</h2>
+
+    <div class="card" id="transferFormCard">
+      <div class="form-group">
+        <label>From Account</label>
+        <input type="text" id="fromAcc" readonly>
+      </div>
+      <div class="form-group">
+        <label>Beneficiary Account *</label>
+        <input type="text" id="toAcc" placeholder="e.g. SB100002">
+      </div>
+      <div class="form-group">
+        <label>Beneficiary Name</label>
+        <input type="text" id="benName" placeholder="Optional">
+      </div>
+      <div class="form-group">
+        <label>Amount *</label>
+        <input type="number" id="amount" min="1">
+      </div>
+      <div class="form-group">
+        <label>Transfer Type</label>
+        <select id="transferType">
+          <option value="IMPS">IMPS (Limit ₹2,00,000)</option>
+          <option value="NEFT">NEFT (Limit ₹5,00,000)</option>
+          <option value="RTGS">RTGS (Limit ₹20,00,000)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Remarks</label>
+        <input type="text" id="remarks">
+      </div>
+      <button id="previewBtn" class="btn btn-primary">Preview Transfer</button>
+    </div>
+
+    <div class="card" id="confirmCard" style="display:none;">
+      <h3>Confirm Transfer</h3>
+      <p id="confirmDetails"></p>
+      <button id="confirmBtn" class="btn btn-success">Confirm & Transfer</button>
+      <button id="cancelBtn" class="btn btn-outline" style="margin-left:8px;">Cancel</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth, getCurrentCustomer } from "./js/auth.js";
+    import { processTransfer, validateTransfer } from "./js/transfer.js";
+    import { setupCommonUI, setupMobileNav, showNotification } from "./js/app.js";
+
+    requireAuth();
+    setupCommonUI();
+    setupMobileNav();
+
+    const customer = getCurrentCustomer();
+    document.getElementById("fromAcc").value = customer.accountNumber;
+
+    let pendingTransfer = null;
+
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      const fromAcc = customer.accountNumber;
+      const toAcc = document.getElementById("toAcc").value.trim();
+      const amount = parseFloat(document.getElementById("amount").value) || 0;
+      const transferType = document.getElementById("transferType").value;
+      const remarks = document.getElementById("remarks").value;
+      const benName = document.getElementById("benName").value;
+
+      const result = validateTransfer(fromAcc, toAcc, amount, transferType);
+      if (!result.valid) {
+        showNotification(result.message, "error");
+        return;
+      }
+
+      pendingTransfer = { fromAcc, toAcc, amount, transferType, remarks };
+      document.getElementById("confirmDetails").innerHTML = `
+        From: <strong>${fromAcc}</strong><br>
+        To: <strong>${toAcc}</strong> ${benName ? `(${benName})` : ""}<br>
+        Amount: <strong>₹${amount.toLocaleString()}</strong><br>
+        Type: <strong>${transferType}</strong><br>
+        Remarks: ${remarks || "-"}
+      `;
+      document.getElementById("transferFormCard").style.display = "none";
+      document.getElementById("confirmCard").style.display = "block";
+    });
+
+    document.getElementById("cancelBtn").addEventListener("click", () => {
+      document.getElementById("confirmCard").style.display = "none";
+      document.getElementById("transferFormCard").style.display = "block";
+      pendingTransfer = null;
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", async () => {
+      if (!pendingTransfer) return;
+      const { fromAcc, toAcc, amount, transferType, remarks } = pendingTransfer;
+      try {
+        showNotification("Processing transfer...", "warning");
+        const result = await processTransfer(fromAcc, toAcc, amount, transferType, remarks);
+        showNotification(result.message, "success");
+        setTimeout(() => window.location.href = "dashboard.html", 1500);
+      } catch (err) {
+        showNotification(err, "error");
+        document.getElementById("confirmCard").style.display = "none";
+        document.getElementById("transferFormCard").style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

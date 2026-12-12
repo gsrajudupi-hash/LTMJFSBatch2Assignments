@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Customer Feedback Form</title>
+</head>
+<body>
+  Customer Name: <input type="text" id="custName"><br><br>
+  Email: <input type="text" id="email"><br><br>
+  Rating (1-5): <input type="number" id="rating" min="1" max="5"><br><br>
+  Suggestions: <textarea id="suggestions"></textarea><br><br>
+  Department:
+  <select id="department">
+    <option value="Sales">Sales</option>
+    <option value="Support">Support</option>
+    <option value="Billing">Billing</option>
+  </select><br><br>
+  <input type="checkbox" id="subscribe"> Subscribe<br><br>
+
+  <button id="submitBtn">Submit</button>
+
+  <h3>Entered Information</h3>
+  <table border="1" id="resultTable">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Rating</th>
+      <th>Suggestions</th>
+      <th>Department</th>
+      <th>Subscribe</th>
+    </tr>
+  </table>
+
+<script>
+document.getElementById("submitBtn").addEventListener("click", function() {
+  let name = document.getElementById("custName").value;
+  let email = document.getElementById("email").value;
+  let rating = document.getElementById("rating").value;
+  let suggestions = document.getElementById("suggestions").value;
+  let department = document.getElementById("department").value;
+  let subscribe = document.getElementById("subscribe").checked ? "Yes" : "No";
+
+  let table = document.getElementById("resultTable");
+  let row = table.insertRow();
+  row.insertCell(0).innerText = name;
+  row.insertCell(1).innerText = email;
+  row.insertCell(2).innerText = rating;
+  row.insertCell(3).innerText = suggestions;
+  row.insertCell(4).innerText = department;
+  row.insertCell(5).innerText = subscribe;
+});
+</script>
+</body>
+</html>

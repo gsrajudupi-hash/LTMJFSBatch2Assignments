@@ -1,0 +1,38 @@
+[
+  {
+    "customerId": "CUST001",
+    "firstName": "Rahul",
+    "lastName": "Sharma",
+    "email": "rahul@example.com",
+    "mobile": "9876543210",
+    "username": "rahul",
+    "password": "pass1234",
+    "accountNumber": "SB100001",
+    "accountType": "Savings",
+    "balance": 85000,
+    "address": "123 MG Road",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "pin": "500001",
+    "dob": "1995-05-15",
+    "gender": "Male"
+  },
+  {
+    "customerId": "CUST002",
+    "firstName": "Priya",
+    "lastName": "Patel",
+    "email": "priya@example.com",
+    "mobile": "9123456780",
+    "username": "priya",
+    "password": "pass1234",
+    "accountNumber": "SB100002",
+    "accountType": "Savings",
+    "balance": 125000,
+    "address": "45 Park Street",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pin": "400001",
+    "dob": "1992-08-22",
+    "gender": "Female"
+  }
+]

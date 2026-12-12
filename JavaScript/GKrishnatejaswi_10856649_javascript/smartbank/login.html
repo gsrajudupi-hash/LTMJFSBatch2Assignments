@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🏦 SmartBank</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" style="max-width:420px;margin-top:3rem;">
+    <div class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" required>
+          <div class="error-msg" id="userErr"></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" required>
+          <div class="error-msg" id="passErr"></div>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" id="showPass"> Show Password</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+      <p style="margin-top:1rem;text-align:center;">
+        Don't have an account? <a href="register.html">Register</a>
+      </p>
+      <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted);text-align:center;">
+        Demo: username <b>rahul</b> / password <b>pass1234</b>
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { login } from "./js/auth.js";
+    import { getCustomers, saveCustomers } from "./js/storage.js";
+    import { loadCustomersFromJSON } from "./js/api.js";
+    import { showNotification, applyTheme } from "./js/app.js";
+
+    applyTheme();
+
+    // Seed data if empty
+    (async () => {
+      let customers = getCustomers();
+      if (customers.length === 0) {
+        const data = await loadCustomersFromJSON();
+        if (data.length) {
+          saveCustomers(data);
+        }
+      }
+    })();
+
+    document.getElementById("showPass").addEventListener("change", function () {
+      document.getElementById("password").type = this.checked ? "text" : "password";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      document.getElementById("userErr").textContent = "";
+      document.getElementById("passErr").textContent = "";
+
+      if (!username) {
+        document.getElementById("userErr").textContent = "Username is required";
+        return;
+      }
+      if (!password) {
+        document.getElementById("passErr").textContent = "Password is required";
+        return;
+      }
+
+      const result = login(username, password);
+      if (result.success) {
+        showNotification("Login successful", "success");
+        setTimeout(() => window.location.href = "dashboard.html", 800);
+      } else {
+        showNotification(result.message, "error");
+      }
+    });
+  </script>
+</body>
+</html>

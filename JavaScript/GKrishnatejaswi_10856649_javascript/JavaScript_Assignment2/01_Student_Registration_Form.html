@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration Form Validation</title>
+</head>
+<body>
+<form id="regForm">
+  Name: <input type="text" id="name"><br>
+  <span id="nameErr" style="color:red"></span><br><br>
+
+  Email: <input type="text" id="email"><br>
+  <span id="emailErr" style="color:red"></span><br><br>
+
+  Mobile: <input type="text" id="mobile"><br>
+  <span id="mobileErr" style="color:red"></span><br><br>
+
+  Password: <input type="password" id="password"><br>
+  <span id="passErr" style="color:red"></span><br><br>
+
+  Confirm Password: <input type="password" id="confirm"><br>
+  <span id="confirmErr" style="color:red"></span><br><br>
+
+  <button type="submit">Register</button>
+</form>
+
+<script>
+document.getElementById("regForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let mobile = document.getElementById("mobile").value.trim();
+  let password = document.getElementById("password").value;
+  let confirm = document.getElementById("confirm").value;
+
+  document.getElementById("nameErr").innerText = "";
+  document.getElementById("emailErr").innerText = "";
+  document.getElementById("mobileErr").innerText = "";
+  document.getElementById("passErr").innerText = "";
+  document.getElementById("confirmErr").innerText = "";
+
+  if (name === "") {
+    document.getElementById("nameErr").innerText = "Name should not be empty";
+    valid = false;
+  }
+
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    document.getElementById("emailErr").innerText = "Email should be in valid format";
+    valid = false;
+  }
+
+  if (!/^\d{10}$/.test(mobile)) {
+    document.getElementById("mobileErr").innerText = "Mobile number should contain exactly 10 digits";
+    valid = false;
+  }
+
+  if (password.length < 8) {
+    document.getElementById("passErr").innerText = "Password should be at least 8 characters";
+    valid = false;
+  }
+
+  if (password !== confirm) {
+    document.getElementById("confirmErr").innerText = "Confirm Password should match Password";
+    valid = false;
+  }
+
+  if (valid) {
+    alert("Form submitted successfully");
+  }
+});
+</script>
+</body>
+</html>

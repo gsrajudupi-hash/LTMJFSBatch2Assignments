@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Cart</title>
+</head>
+<body>
+  Product Name: <input type="text" id="prodName"><br><br>
+  Price: <input type="number" id="prodPrice"><br><br>
+  <button id="addBtn">Add Product</button>
+
+  <h3>Cart</h3>
+  <div id="cart"></div>
+
+  <p>Total Items: <span id="totalItems">0</span></p>
+  <p>Grand Total: <span id="grandTotal">0</span></p>
+
+<script>
+let cart = [];
+
+function updateCart() {
+  let cartDiv = document.getElementById("cart");
+  cartDiv.innerHTML = "";
+  let totalItems = 0;
+  let grandTotal = 0;
+
+  cart.forEach((item, index) => {
+    totalItems += item.qty;
+    grandTotal += item.price * item.qty;
+
+    let div = document.createElement("div");
+    div.innerHTML = item.name + " - ₹" + item.price + " x " + item.qty +
+      ' <button onclick="increase(' + index + ')">+</button>' +
+      ' <button onclick="decrease(' + index + ')">-</button>' +
+      ' <button onclick="remove(' + index + ')">Remove</button>';
+    cartDiv.appendChild(div);
+  });
+
+  document.getElementById("totalItems").innerText = totalItems;
+  document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+}
+
+document.getElementById("addBtn").addEventListener("click", function() {
+  let name = document.getElementById("prodName").value;
+  let price = parseFloat(document.getElementById("prodPrice").value) || 0;
+  if (name && price > 0) {
+    cart.push({ name: name, price: price, qty: 1 });
+    updateCart();
+  }
+});
+
+function increase(index) {
+  cart[index].qty++;
+  updateCart();
+}
+
+function decrease(index) {
+  if (cart[index].qty > 1) {
+    cart[index].qty--;
+  } else {
+    cart.splice(index, 1);
+  }
+  updateCart();
+}
+
+function remove(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+</script>
+</body>
+</html>
