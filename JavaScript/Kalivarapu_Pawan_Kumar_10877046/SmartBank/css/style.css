@@ -1,0 +1,2485 @@
+/* ==========================================
+   SMARTBANK - MODERN VIOLET THEME
+========================================== */
+
+:root {
+    --primary: #7C3AED;
+    --primary-dark: #5B21B6;
+    --deep-violet: #4C1D95;
+    --lavender: #F5F3FF;
+    --background: #FAF9FF;
+    --text: #292342;
+    --muted: #625878;
+    --border: #E9DDFB;
+}
+
+/* ==========================================
+   GENERAL STYLING
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.site-header {
+    background: linear-gradient(
+        135deg,
+        #4C1D95,
+        #6D28D9
+    );
+
+    padding: 10px 35px;
+    color: white;
+}
+
+/* Logo and navigation in one row */
+
+.header-container {
+    max-width: 1250px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand img {
+    display: block;
+    width: 200px;
+    height: auto;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.site-header nav {
+    margin: 0;
+}
+
+.site-header nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header nav li {
+    margin: 0;
+}
+
+.site-header nav a {
+    display: inline-block;
+
+    padding: 10px 14px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    border-radius: 8px;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.site-header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.site-header nav a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero {
+    text-align: center;
+
+    padding: 65px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #F3E8FF,
+        #FAF9FF
+    );
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+
+    font-size: 38px;
+    font-weight: 700;
+
+    color: var(--deep-violet);
+}
+
+.hero p {
+    margin: 0 0 25px;
+
+    font-size: 18px;
+    color: var(--muted);
+}
+
+/* Get Started Button */
+
+.cta-button {
+    display: inline-block;
+
+    padding: 12px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #7C3AED,
+        #5B21B6
+    );
+
+    color: white;
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 18px rgba(109, 40, 217, 0.3);
+}
+
+.cta-button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   SERVICES SECTION
+========================================== */
+
+.services {
+    padding: 45px 30px;
+
+    background-color: var(--background);
+
+    text-align: center;
+}
+
+.services h2 {
+    margin: 0 0 10px;
+
+    font-size: 30px;
+
+    color: var(--deep-violet);
+}
+
+.services > p {
+    margin: 0 0 30px;
+
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   SERVICE CARDS
+========================================== */
+
+.service-cards {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Individual Card */
+
+.service-card {
+    background-color: white;
+
+    padding: 20px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px rgba(76, 29, 149, 0.06);
+
+    color: var(--deep-violet);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Service Heading */
+
+.service-card h3 {
+    margin: 0 0 8px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: var(--deep-violet);
+}
+
+/* Service Description */
+
+.service-card p {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--muted);
+}
+
+/* Hover Effect */
+
+.service-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.14);
+
+    border-color: var(--primary);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background-color: var(--deep-violet);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 22px 20px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 992px) {
+
+    .header-container {
+        gap: 20px;
+    }
+
+    .brand img {
+        width: 170px;
+    }
+
+    .site-header nav a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .service-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 15px 20px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .brand img {
+        width: 180px;
+    }
+
+    .site-header nav ul {
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .site-header nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .services {
+        padding: 35px 20px;
+    }
+
+    .services h2 {
+        font-size: 26px;
+    }
+
+    .service-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cta-button,
+    .service-card,
+    .site-header nav a {
+        transition: none;
+    }
+
+    .cta-button:hover,
+    .service-card:hover,
+    .site-header nav a:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   CUSTOMER REGISTRATION PAGE
+========================================== */
+
+/* Registration Page Header */
+.header-section {
+    background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.header-section h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Registration Form Container */
+.form-section {
+    width: 90%;
+    max-width: 480px;
+    margin: 45px auto;
+    padding: 35px;
+
+    background-color: white;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(76, 29, 149, 0.10);
+}
+
+/* Individual Form Groups */
+#registerForm > div {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+#registerForm label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #292342;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Input Fields */
+#registerForm input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+#registerForm input:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    background-color: white;
+}
+
+/* Input Placeholder */
+#registerForm input::placeholder {
+    color: #9187A8;
+}
+
+/* Error Messages */
+#registerForm small {
+    display: block;
+    margin-top: 5px;
+
+    color: #DC2626;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+/* Register Button */
+#registerBtn {
+    width: 100%;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Button Hover */
+#registerBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(109, 40, 217, 0.25);
+}
+
+/* Button Keyboard Focus */
+#registerBtn:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Registration Result */
+#registerResult {
+    margin-top: 18px;
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    min-height: 20px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .header-section {
+        padding: 25px 15px;
+    }
+
+    .header-section h2 {
+        font-size: 23px;
+    }
+
+    .form-section {
+        width: 95%;
+        margin: 25px auto;
+        padding: 22px;
+    }
+
+    #registerForm input {
+        padding: 12px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    #registerBtn,
+    #registerForm input {
+        transition: none;
+    }
+
+    #registerBtn:hover {
+        transform: none;
+    }
+
+}
+
+/* ==========================================
+   SMARTBANK LOGIN PAGE
+========================================== */
+
+/* Login Page Header */
+.login-header {
+    background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.login-header h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Login Form Container */
+#loginForm {
+    width: 90%;
+    max-width: 440px;
+    margin: 55px auto;
+    padding: 35px;
+
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(76, 29, 149, 0.10);
+}
+
+/* Login Form Sections */
+#loginForm section {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+#loginForm label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #292342;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Email Input */
+#loginForm input[type="email"] {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+#loginForm input:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    background-color: white;
+}
+
+/* Input Placeholder */
+#loginForm input::placeholder {
+    color: #9187A8;
+}
+
+/* Login Button */
+#loginBtn {
+    width: 100%;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Button Hover */
+#loginBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(109, 40, 217, 0.25);
+}
+
+/* Keyboard Focus */
+#loginBtn:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Login Result Message */
+#loginResult {
+    margin-top: 18px;
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    min-height: 20px;
+}
+
+/* Register Link */
+#loginForm a {
+    color: #6D28D9;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#loginForm a:hover {
+    color: #4C1D95;
+    text-decoration: underline;
+}
+
+/* Register Link Paragraph */
+#loginForm p {
+    text-align: center;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .login-header {
+        padding: 25px 15px;
+    }
+
+    .login-header h2 {
+        font-size: 23px;
+    }
+
+    #loginForm {
+        width: 95%;
+        margin: 30px auto;
+        padding: 22px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    #loginBtn,
+    #loginForm input {
+        transition: none;
+    }
+
+    #loginBtn:hover {
+        transform: none;
+    }
+}
+
+#loginForm {
+    margin: 35px auto;
+    padding: 30px;
+}
+
+#loginForm section {
+    margin-bottom: 12px;
+}
+
+#loginForm p {
+    margin: 12px 0;
+}
+
+#loginResult:empty {
+    display: none;
+}
+
+/* ==========================================
+   SMARTBANK DASHBOARD
+========================================== */
+
+/* Dashboard Header */
+.dashboard-header {
+    background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    color: white;
+
+    padding: 22px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Logout Button */
+#logoutBtn {
+    padding: 10px 22px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#logoutBtn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+#logoutBtn:focus-visible {
+    outline: 3px solid #DDD6FE;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   DASHBOARD CONTAINER
+========================================== */
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+/* Customer Welcome Section */
+.customer-info {
+    background: linear-gradient(135deg, #F3E8FF, #FFFFFF);
+
+    padding: 28px 30px;
+    margin-bottom: 30px;
+
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(76, 29, 149, 0.06);
+}
+
+.customer-info h2 {
+    margin: 0 0 10px;
+
+    color: #4C1D95;
+    font-size: 25px;
+}
+
+.customer-info p {
+    margin: 0;
+    color: #625878;
+    font-size: 16px;
+}
+
+#customerName {
+    color: #6D28D9;
+    font-weight: 700;
+}
+
+#accountNumber {
+    color: #292342;
+    font-weight: 600;
+}
+
+/* ==========================================
+   DASHBOARD SUMMARY CARDS
+========================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+/* Individual Summary Card */
+.dashboard-card {
+    background-color: white;
+
+    padding: 25px 22px;
+
+    border: 1px solid #E9DDFB;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(76, 29, 149, 0.07);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(109, 40, 217, 0.13);
+}
+
+/* Card Heading */
+.dashboard-card h3 {
+    margin: 0 0 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #625878;
+}
+
+/* Card Value */
+.dashboard-card p {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: #5B21B6;
+    overflow-wrap: anywhere;
+}
+
+/* Different Card Accents */
+.dashboard-card:nth-child(1) {
+    border-top: 4px solid #7C3AED;
+}
+
+.dashboard-card:nth-child(2) {
+    border-top: 4px solid #16A34A;
+}
+
+.dashboard-card:nth-child(3) {
+    border-top: 4px solid #EA580C;
+}
+
+.dashboard-card:nth-child(4) {
+    border-top: 4px solid #2563EB;
+}
+
+/* ==========================================
+   RECENT TRANSACTIONS
+========================================== */
+
+.recent-transactions {
+    background-color: white;
+
+    padding: 28px;
+
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px rgba(76, 29, 149, 0.07);
+
+    overflow-x: auto;
+}
+
+.recent-transactions h2 {
+    margin: 0 0 22px;
+
+    color: #4C1D95;
+    font-size: 23px;
+}
+
+/* Transaction Table */
+.recent-transactions table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+/* Table Headings */
+.recent-transactions th {
+    padding: 15px 18px;
+
+    background-color: #F3E8FF;
+    color: #4C1D95;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+
+    border-bottom: 2px solid #DDD6FE;
+}
+
+/* Table Data */
+.recent-transactions td {
+    padding: 15px 18px;
+
+    color: #292342;
+    font-size: 14px;
+
+    border-bottom: 1px solid #EDE9FE;
+}
+
+/* Alternate Row Background */
+.recent-transactions tbody tr:nth-child(even) {
+    background-color: #FAF9FF;
+}
+
+/* Row Hover */
+.recent-transactions tbody tr:hover {
+    background-color: #F5F3FF;
+}
+
+/* Empty Transaction Message */
+.recent-transactions td[colspan="4"] {
+    text-align: center;
+    color: #7C718F;
+    padding: 30px;
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 992px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-container {
+        padding: 25px 20px;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .dashboard-header {
+        padding: 18px 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 20px;
+    }
+
+    #logoutBtn {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .dashboard-container {
+        padding: 20px 15px;
+    }
+
+    .customer-info {
+        padding: 22px 20px;
+    }
+
+    .customer-info h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-card {
+        padding: 22px;
+    }
+
+    .dashboard-card p {
+        font-size: 23px;
+    }
+
+    .recent-transactions {
+        padding: 20px 15px;
+    }
+
+    .recent-transactions h2 {
+        font-size: 20px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-card,
+    #logoutBtn {
+        transition: none;
+    }
+
+    .dashboard-card:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   SMARTBANK - CREATE ACCOUNT SECTION
+========================================== */
+
+.account-creation {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    padding: 30px;
+
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px rgba(76, 29, 149, 0.08);
+}
+
+/* Section Heading */
+.account-creation h2 {
+    margin: 0 0 25px;
+    text-align: center;
+
+    color: #4C1D95;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Account Creation Form */
+#createAccountForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+#createAccountForm label {
+    color: #292342;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Dropdown and Input */
+#createAccountForm select,
+#createAccountForm input {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+#createAccountForm select:focus,
+#createAccountForm input:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    background-color: white;
+}
+
+/* Create Account Button */
+#createAccountForm button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Button Hover */
+#createAccountForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+}
+
+/* Keyboard Focus */
+#createAccountForm button:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Success / Error Message */
+#accountResult {
+    margin: 18px 0 0;
+
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #166534;
+    min-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .account-creation {
+        padding: 22px 18px;
+        margin-bottom: 25px;
+    }
+
+    .account-creation h2 {
+        font-size: 21px;
+    }
+
+    #createAccountForm input,
+    #createAccountForm select {
+        padding: 12px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    #createAccountForm button,
+    #createAccountForm input,
+    #createAccountForm select {
+        transition: none;
+    }
+
+    #createAccountForm button:hover {
+        transform: none;
+    }
+}
+
+/* Account Selector */
+.account-selector {
+    margin: 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.account-selector label {
+    color: #4C1D95;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+#accountSelect {
+    min-width: 250px;
+    padding: 11px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#accountSelect:focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    #accountSelect {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* ==========================================
+   SMARTBANK - DEPOSIT & WITHDRAWAL
+========================================== */
+
+/* Main Banking Operations Container */
+.banking-operations {
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    padding: 30px;
+    margin-bottom: 35px;
+
+    box-shadow: 0 5px 18px rgba(76, 29, 149, 0.08);
+}
+
+/* Section Heading */
+.banking-operations h2 {
+    margin: 0 0 20px;
+    color: #4C1D95;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Selected Account Information */
+.banking-operations > p {
+    color: #625878;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+#operationAccountNumber {
+    color: #6D28D9;
+    font-weight: 700;
+}
+
+/* Deposit and Withdrawal Layout */
+.operation-forms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Individual Operation Cards */
+#depositForm,
+#withdrawForm {
+    background-color: #FAF9FF;
+    border: 1px solid #E9DDFB;
+    border-radius: 14px;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Deposit Card Accent */
+#depositForm {
+    border-top: 4px solid #16A34A;
+}
+
+/* Withdrawal Card Accent */
+#withdrawForm {
+    border-top: 4px solid #EA580C;
+}
+
+/* Card Headings */
+#depositForm h3,
+#withdrawForm h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #4C1D95;
+}
+
+/* Form Labels */
+#depositForm label,
+#withdrawForm label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #292342;
+}
+
+/* Amount Input Fields */
+#depositAmount,
+#withdrawAmount {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: white;
+    color: #292342;
+
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* Input Focus */
+#depositAmount:focus,
+#withdrawAmount:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Operation Buttons */
+#depositForm button,
+#withdrawForm button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+
+    color: white;
+    border: none;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Deposit Button */
+#depositForm button {
+    background: linear-gradient(135deg, #16A34A, #15803D);
+}
+
+/* Withdrawal Button */
+#withdrawForm button {
+    background: linear-gradient(135deg, #EA580C, #C2410C);
+}
+
+/* Button Hover */
+#depositForm button:hover,
+#withdrawForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(76, 29, 149, 0.18);
+}
+
+/* Keyboard Focus */
+#depositForm button:focus-visible,
+#withdrawForm button:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Operation Result Message */
+#operationResult {
+    margin: 22px 0 0;
+    padding: 12px;
+
+    background-color: #F5F3FF;
+    border-radius: 8px;
+
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    min-height: 45px;
+}
+
+/* Hide Result Box When Empty */
+#operationResult:empty {
+    display: none;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .banking-operations {
+        padding: 22px;
+    }
+
+    .operation-forms {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #depositForm,
+    #withdrawForm {
+        padding: 20px;
+    }
+
+    .banking-operations h2 {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #depositForm button,
+    #withdrawForm button {
+        transition: none;
+    }
+
+    #depositForm button:hover,
+    #withdrawForm button:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   SMARTBANK - FUND TRANSFER
+========================================== */
+
+/* Fund Transfer Container */
+.fund-transfer {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    padding: 30px;
+
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 18px rgba(76, 29, 149, 0.08);
+}
+
+/* Section Heading */
+.fund-transfer h2 {
+    margin: 0 0 25px;
+    color: #4C1D95;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Transfer Form */
+#transferForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+#transferForm label {
+    color: #292342;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Input Fields */
+#targetAccount,
+#transferAmount {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+#targetAccount:focus,
+#transferAmount:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    background-color: #ffffff;
+}
+
+/* Placeholder */
+#transferForm input::placeholder {
+    color: #9187A8;
+}
+
+/* Transfer Button */
+#transferForm button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Button Hover */
+#transferForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+}
+
+/* Keyboard Focus */
+#transferForm button:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Transfer Result Message */
+#transferResult {
+    margin: 20px 0 0;
+    padding: 12px;
+
+    background-color: #F5F3FF;
+    border-radius: 8px;
+
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    min-height: 45px;
+    overflow-wrap: anywhere;
+}
+
+/* Hide Empty Result */
+#transferResult:empty {
+    display: none;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .fund-transfer {
+        padding: 22px 18px;
+        margin-bottom: 25px;
+    }
+
+    .fund-transfer h2 {
+        font-size: 21px;
+    }
+
+    #targetAccount,
+    #transferAmount {
+        padding: 12px;
+    }
+
+    #transferForm button {
+        padding: 13px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #transferForm button,
+    #transferForm input {
+        transition: none;
+    }
+
+    #transferForm button:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   SMARTBANK - LOAN EMI CALCULATOR
+========================================== */
+
+/* Loan Page Header */
+.loan-header {
+    background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+}
+
+.loan-header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Main Container */
+.loan-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Calculator Card */
+.loan-calculator {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 35px;
+
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(76, 29, 149, 0.08);
+}
+
+/* Calculator Heading */
+.loan-calculator h2 {
+    margin: 0 0 28px;
+    text-align: center;
+
+    color: #4C1D95;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Loan Form */
+#loanForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Labels */
+#loanForm label {
+    color: #292342;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Input Fields */
+#loanForm input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+
+    background-color: #FAF9FF;
+    color: #292342;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+#loanForm input:focus {
+    outline: none;
+    border-color: #7C3AED;
+
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+
+    background-color: white;
+}
+
+/* Calculate EMI Button */
+#loanForm button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Button Hover */
+#loanForm button:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+}
+
+/* Keyboard Focus */
+#loanForm button:focus-visible {
+    outline: 3px solid #A78BFA;
+    outline-offset: 3px;
+}
+
+/* Error Message */
+#loanError {
+    margin: 18px 0 0;
+
+    color: #DC2626;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Hide Empty Error Message */
+#loanError:empty {
+    display: none;
+}
+
+/* ==========================================
+   LOAN RESULTS
+========================================== */
+
+/* Results Card */
+.loan-results {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px 35px;
+
+    background-color: #ffffff;
+    border: 1px solid #E9DDFB;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(76, 29, 149, 0.08);
+}
+
+/* Keep Results Hidden Until Calculated */
+.loan-results[hidden] {
+    display: none;
+}
+
+/* Results Heading */
+.loan-results h2 {
+    margin: 0 0 25px;
+
+    color: #4C1D95;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Individual Result Row */
+.loan-results > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 16px 0;
+
+    border-bottom: 1px solid #EDE9FE;
+}
+
+/* Result Labels */
+.loan-results strong {
+    color: #625878;
+    font-size: 16px;
+}
+
+/* Result Amounts */
+.loan-results p {
+    margin: 0;
+
+    color: #5B21B6;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Highlight Monthly EMI */
+.loan-results > div:first-of-type {
+    padding: 20px;
+
+    background-color: #F3E8FF;
+    border-radius: 10px;
+    border-bottom: none;
+
+    margin-bottom: 12px;
+}
+
+#monthlyEMI {
+    color: #4C1D95;
+    font-size: 25px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .loan-header {
+        padding: 22px 15px;
+    }
+
+    .loan-header h1 {
+        font-size: 22px;
+    }
+
+    .loan-container {
+        padding: 25px 15px;
+    }
+
+    .loan-calculator,
+    .loan-results {
+        padding: 22px 18px;
+    }
+
+    .loan-calculator h2,
+    .loan-results h2 {
+        font-size: 21px;
+    }
+
+    .loan-results > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    #monthlyEMI {
+        font-size: 23px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #loanForm button,
+    #loanForm input {
+        transition: none;
+    }
+
+    #loanForm button:hover {
+        transform: none;
+    }
+}
+
+/* Theme Toggle */
+#themeToggle {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#themeToggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Dark Mode */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+    background-color: #171126;
+    color: #F5F3FF;
+}
+
+:root[data-theme="dark"] .customer-info,
+:root[data-theme="dark"] .dashboard-card,
+:root[data-theme="dark"] .recent-transactions,
+:root[data-theme="dark"] .account-creation,
+:root[data-theme="dark"] .banking-operations,
+:root[data-theme="dark"] .fund-transfer,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .loan-calculator,
+:root[data-theme="dark"] .loan-results {
+    background: #241B38;
+    border-color: #493567;
+    color: #F5F3FF;
+}
+
+/* Headings and Labels */
+:root[data-theme="dark"] .customer-info h2,
+:root[data-theme="dark"] .dashboard-card h3,
+:root[data-theme="dark"] .recent-transactions h2,
+:root[data-theme="dark"] .account-creation h2,
+:root[data-theme="dark"] .banking-operations h2,
+:root[data-theme="dark"] .fund-transfer h2 {
+    color: #DDD6FE;
+}
+
+/* Inputs */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+    background-color: #302447;
+    color: #F5F3FF;
+    border-color: #5B467A;
+}
+
+/* Transaction Table */
+:root[data-theme="dark"] .recent-transactions th {
+    background-color: #392951;
+    color: #DDD6FE;
+}
+
+:root[data-theme="dark"] .recent-transactions td {
+    color: #F5F3FF;
+    border-color: #493567;
+}
+
+:root[data-theme="dark"] .recent-transactions tbody tr:nth-child(even) {
+    background-color: #2D2143;
+}
+
+/* ==========================================
+   SMARTBANK PROFILE - DARK MODE
+========================================== */
+
+/* Profile Page Background */
+:root[data-theme="dark"] .profile-container {
+    color: #F5F3FF;
+}
+
+/* Profile Card */
+:root[data-theme="dark"] .profile-card {
+    background-color: #241B38;
+    border-color: #493567;
+    color: #F5F3FF;
+}
+
+/* Profile Heading */
+:root[data-theme="dark"] .profile-card h2 {
+    color: #DDD6FE;
+}
+
+/* Customer ID Container */
+:root[data-theme="dark"] .profile-card > p:first-of-type {
+    background-color: #392951;
+    color: #DDD6FE;
+}
+
+/* Customer ID */
+:root[data-theme="dark"] #profileCustomerId {
+    color: #C4B5FD;
+}
+
+/* Form Labels */
+:root[data-theme="dark"] #profileForm label {
+    color: #EDE9FE;
+}
+
+/* Form Inputs */
+:root[data-theme="dark"] #profileForm input {
+    background-color: #302447;
+    border-color: #5B467A;
+    color: #FFFFFF;
+}
+
+/* Input Focus */
+:root[data-theme="dark"] #profileForm input:focus {
+    background-color: #392951;
+    border-color: #A78BFA;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+/* Profile Result Message */
+:root[data-theme="dark"] #profileResult {
+    background-color: #392951;
+    color: #DDD6FE;
+}
+
+/* Save Button */
+:root[data-theme="dark"] #profileForm button {
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    color: white;
+}
+
+/* Profile Header Actions */
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Profile Theme Button */
+.profile-header #themeToggle {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-header #themeToggle:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 600px) {
+    .profile-header-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+/* My Profile Button */
+.dashboard-header .profile-link {
+    display: inline-block;
+    padding: 10px 18px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background-color 0.3s ease;
+}
+
+.dashboard-header .profile-link:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-header .profile-link:focus-visible {
+    outline: 3px solid #DDD6FE;
+    outline-offset: 3px;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #4C1D95, #7C3AED);
+    color: white;
+    padding: 22px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 20px;
+}
+
+.profile-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 35px;
+
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(76, 29, 149, 0.1);
+}
+
+#profileForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#profileForm input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8C8F0;
+    border-radius: 9px;
+}
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Profile Header Alignment */
+.profile-header {
+    min-height: 90px;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-header h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+/* Back to Dashboard Button */
+.profile-header-actions a {
+    display: inline-block;
+    padding: 10px 18px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-header-actions a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Save Changes Button */
+#profileForm button[type="submit"] {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+
+    background: linear-gradient(135deg, #7C3AED, #5B21B6);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#profileForm button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+}
+
+/* Mobile Header */
+@media (max-width: 600px) {
+    .profile-header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .profile-header-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* ==========================================
+   SMARTBANK - SHARED DARK MODE
+========================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Page Background */
+:root[data-theme="dark"] body {
+    background-color: #171126;
+    color: #F5F3FF;
+}
+
+/* Homepage */
+:root[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #241B38, #171126);
+}
+
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .services h2 {
+    color: #DDD6FE;
+}
+
+:root[data-theme="dark"] .hero p,
+:root[data-theme="dark"] .services > p {
+    color: #C4B5D9;
+}
+
+:root[data-theme="dark"] .services {
+    background-color: #171126;
+}
+
+:root[data-theme="dark"] .service-card {
+    background-color: #241B38;
+    border-color: #493567;
+    color: #DDD6FE;
+}
+
+:root[data-theme="dark"] .service-card h3 {
+    color: #DDD6FE;
+}
+
+:root[data-theme="dark"] .service-card p {
+    color: #C4B5D9;
+}
+
+/* Registration and Login */
+:root[data-theme="dark"] .form-section,
+:root[data-theme="dark"] #loginForm {
+    background-color: #241B38;
+    border-color: #493567;
+}
+
+:root[data-theme="dark"] #registerForm label,
+:root[data-theme="dark"] #loginForm label {
+    color: #EDE9FE;
+}
+
+:root[data-theme="dark"] #registerForm input,
+:root[data-theme="dark"] #loginForm input[type="email"] {
+    background-color: #302447;
+    color: #FFFFFF;
+    border-color: #5B467A;
+}
+
+/* Loan Calculator */
+:root[data-theme="dark"] .loan-calculator,
+:root[data-theme="dark"] .loan-results {
+    background-color: #241B38;
+    border-color: #493567;
+}
+
+:root[data-theme="dark"] .loan-calculator h2,
+:root[data-theme="dark"] .loan-results h2 {
+    color: #DDD6FE;
+}
+
+:root[data-theme="dark"] #loanForm label,
+:root[data-theme="dark"] .loan-results strong {
+    color: #EDE9FE;
+}
+
+:root[data-theme="dark"] #loanForm input {
+    background-color: #302447;
+    color: white;
+    border-color: #5B467A;
+}
+
+:root[data-theme="dark"] .loan-results p {
+    color: #C4B5FD;
+}
+
+/* Dashboard Form Labels */
+:root[data-theme="dark"] #createAccountForm label,
+:root[data-theme="dark"] #depositForm label,
+:root[data-theme="dark"] #withdrawForm label,
+:root[data-theme="dark"] #transferForm label {
+    color: #EDE9FE;
+}
+
+/* Dashboard Inner Cards */
+:root[data-theme="dark"] #depositForm,
+:root[data-theme="dark"] #withdrawForm {
+    background-color: #302447;
+    border-color: #493567;
+}
+
+/* Dashboard Values */
+:root[data-theme="dark"] .dashboard-card p,
+:root[data-theme="dark"] #customerName,
+:root[data-theme="dark"] #accountNumber {
+    color: #C4B5FD;
+}
+
+/* Result Messages */
+:root[data-theme="dark"] #operationResult,
+:root[data-theme="dark"] #transferResult,
+:root[data-theme="dark"] #profileResult {
+    background-color: #392951;
+}
+
+#menuToggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid #c4b5fd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .header-container {
+        flex-wrap: wrap;
+        flex-direction: row;
+    }
+
+    #menuToggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    #mainNav {
+        display: none;
+        width: 100%;
+    }
+
+    #mainNav.active {
+        display: block;
+    }
+
+    #mainNav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    #mainNav a {
+        display: block;
+        padding: 12px;
+    }
+}
+
+/* Compact Homepage Header */
+.site-header {
+    padding: 15px 30px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.brand img {
+    width: 200px;
+    height: auto;
+}
+
+/* Theme Button */
+.site-header #themeToggle {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 900px) {
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .site-header #themeToggle {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand img {
+        width: 160px;
+    }
+
+    #mainNav {
+        order: 4;
+        width: 100%;
+    }
+
+    #menuToggle {
+        display: block;
+    }
+}

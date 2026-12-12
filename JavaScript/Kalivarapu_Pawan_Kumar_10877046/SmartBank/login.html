@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="login-header">
+        <h2>Login Form</h2>
+        <button type="button" id="themeToggle">
+    🌙 Dark Mode
+</button>
+    </header>
+    <form id="loginForm">
+    <section>
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" name="loginEmail"
+        placeholder="Enter registered email" required>
+        <br>
+       
+
+    
+    </section>
+    <section>
+        <button type="submit" id="loginBtn">Login</button>
+    </section>
+
+    
+
+    
+
+     <p>
+    Don't have an account?
+    <a href="./register.html">Register here</a>
+    </p>
+
+    <section>
+        <p id="loginResult"></p>
+    </section>
+    </form>
+
+   
+
+    <script type="module" src="./js/login.js"></script>
+    <script type="module" src="./js/theme.js"></script>
+</body>
+</html>
