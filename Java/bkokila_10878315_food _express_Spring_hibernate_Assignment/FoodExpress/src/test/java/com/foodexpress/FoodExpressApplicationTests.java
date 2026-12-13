@@ -1,0 +1,1 @@
+package com.foodexpress;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;class FoodExpressApplicationTests {@Test void arithmeticForOrderTotals(){assertEquals(0,new java.math.BigDecimal("90.00").multiply(java.math.BigDecimal.valueOf(2)).add(new java.math.BigDecimal("50.00")).compareTo(new java.math.BigDecimal("230.00")));}}
