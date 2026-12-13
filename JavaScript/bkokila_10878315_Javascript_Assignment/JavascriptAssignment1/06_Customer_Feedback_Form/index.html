@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Customer Feedback Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="card">
+        <h1>6. Customer Feedback Form</h1>
+        <form id="form"><label>Customer Name<input id="name" required></label><label>Email<input id="email" type="email"
+                    required></label><label>Rating<select id="rating">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select></label><label>Suggestions<textarea id="suggestions"
+                    rows="3"></textarea></label><label>Department<select id="department">
+                    <option>Sales</option>
+                    <option>Support</option>
+                    <option>Billing</option>
+                    <option>Technical</option>
+                </select></label><label><input id="subscribe" type="checkbox"> Subscribe to
+                updates</label><button>Submit Feedback</button></form>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Rating</th>
+                        <th>Suggestions</th>
+                        <th>Department</th>
+                        <th>Subscribe</th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

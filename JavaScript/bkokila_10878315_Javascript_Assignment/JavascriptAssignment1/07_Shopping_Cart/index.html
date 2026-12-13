@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="card">
+        <h1>7. Shopping Cart</h1><label>Product<select id="product">
+                <option value="Laptop">Laptop - ₹45000</option>
+                <option value="Mouse">Mouse - ₹600</option>
+                <option value="Keyboard">Keyboard - ₹1200</option>
+                <option value="Headphones">Headphones - ₹2500</option>
+            </select></label><button id="add">Add Product</button>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Line Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="items"></tbody>
+            </table>
+        </div>
+        <div id="summary" class="result"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

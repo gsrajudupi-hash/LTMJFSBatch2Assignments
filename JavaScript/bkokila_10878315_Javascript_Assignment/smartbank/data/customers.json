@@ -1,0 +1,1 @@
+{"sampleCustomers":[{"customerId":"CUST001","firstName":"Asha","lastName":"Demo","accountNumber":"SB100001","type":"Savings","balance":85000},{"customerId":"CUST002","firstName":"Ravi","lastName":"Demo","accountNumber":"SB100002","type":"Savings","balance":125000}],"note":"Illustrative public sample data only. Not authentication credentials."}

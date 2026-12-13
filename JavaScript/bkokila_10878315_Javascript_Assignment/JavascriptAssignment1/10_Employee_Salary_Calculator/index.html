@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Employee Salary Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="card">
+        <h1>10. Employee Salary Calculator</h1>
+        <label>Employee Name
+            <input id="name">
+        </label>
+        <label>Basic Salary(₹)
+            <input id="basic" type="number" min="0" step="0.01">
+        </label>
+        <button id="calculate">Calculate Salary</button>
+        <div id="slip" class="result" aria-live="polite"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
