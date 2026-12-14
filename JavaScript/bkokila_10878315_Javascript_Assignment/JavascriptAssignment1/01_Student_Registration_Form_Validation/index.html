@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Student Registration Form Validation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="card">
+        <h1>1. Student Registration Form Validation</h1>
+        <form id="form" novalidate><label>Name<input id="name"></label>
+            <div class="error" id="nameErr"></div><label>Email<input id="email" type="email"></label>
+            <div class="error" id="emailErr"></div><label>Mobile Number<input id="mobile" inputmode="numeric"></label>
+            <div class="error" id="mobileErr"></div><label>Password<input id="password" type="password"></label>
+            <div class="error" id="passwordErr"></div><label>Confirm Password<input id="confirm"
+                    type="password"></label>
+            <div class="error" id="confirmErr"></div><button>Register</button>
+        </form>
+        <div id="result" role="status"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

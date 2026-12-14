@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="card">
+        <h1>4. Online Voting System</h1>
+        <p>Select one candidate:</p><label><input type="radio" name="candidate" value="Candidate A"> Candidate
+            A</label><label><input type="radio" name="candidate" value="Candidate B"> Candidate B</label><label><input
+                type="radio" name="candidate" value="Candidate C"> Candidate C</label><button id="vote">Vote</button>
+        <div id="result" class="result" aria-live="polite"></div>
+        <p><small>Demo only: voting is limited once per browser using localStorage, not a secure election
+                system.</small></p>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

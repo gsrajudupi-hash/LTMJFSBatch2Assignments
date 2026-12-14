@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="SmartBank educational banking simulation">
+    <title>Register | SmartBank</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <header class="top"><a class="brand" href="index.html">✦ Smart<span>Bank</span></a><button id="menu" class="menu"
+            aria-label="Toggle navigation">☰</button>
+        <nav id="nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a
+                href="index.html#services">Services</a><a href="loan.html">Loans</a><a
+                href="index.html#contact">Contact</a><span id="guest"><a href="login.html">Login</a><a class="btn small"
+                    href="register.html">Register</a></span><span id="member" hidden><a
+                    href="dashboard.html">Dashboard</a><a href="accounts.html">Accounts</a><a
+                    href="transfer.html">Transfer</a><a href="transactions.html">History</a><a
+                    href="profile.html">Profile</a><button id="logout" class="linkbtn">Logout</button></span><button
+                id="theme" class="iconbtn" aria-label="Toggle theme">☾</button></nav>
+    </header>
+    <main>
+        <section class="section narrow"><span class="eyebrow">JOIN SMARTBANK</span>
+            <h1>Create your demo account</h1>
+            <p>Use fictional details only. Information is stored in this browser.</p>
+            <form id="registerForm" class="card formgrid"><label>Customer ID<input name="customerId" required
+                        placeholder="CUST003" pattern="[A-Za-z0-9]{4,20}"></label><label>First name<input
+                        name="firstName" required maxlength="50"></label><label>Last name<input name="lastName" required
+                        maxlength="50"></label><label>Date of birth<input name="dob" type="date"
+                        required></label><label>Gender<select name="gender" required>
+                        <option value="">Select</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                        <option>Prefer not to say</option>
+                    </select></label><label>Email<input name="email" type="email" required></label><label>Mobile
+                    number<input name="mobile" required inputmode="numeric" pattern="[0-9]{10}"
+                        title="10 digits"></label><label>Address<input name="address" required></label><label>City<input
+                        name="city" required></label><label>State<input name="state" required></label><label>PIN
+                    code<input name="pin" required inputmode="numeric" pattern="[0-9]{6}"
+                        title="6 digits"></label><label>Account type<select name="type">
+                        <option>Savings</option>
+                        <option>Current</option>
+                    </select></label><label>Initial deposit (₹)<input name="deposit" type="number" min="1000"
+                        step="0.01" required></label><label>Username<input name="username" required
+                        minlength="4"></label><label>Password<input name="password" type="password" required
+                        minlength="8" autocomplete="new-password"></label><label>Confirm password<input name="confirm"
+                        type="password" required minlength="8" autocomplete="new-password"></label><button
+                    class="btn full span2">Create account →</button></form>
+        </section>
+    </main>
+    <footer>© 2026 SmartBank • Educational simulation only • Never enter real banking credentials.</footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

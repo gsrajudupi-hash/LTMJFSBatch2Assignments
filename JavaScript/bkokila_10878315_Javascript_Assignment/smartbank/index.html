@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="SmartBank educational banking simulation">
+    <title>Home | SmartBank</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <header class="top"><a class="brand" href="index.html">✦ Smart<span>Bank</span></a><button id="menu" class="menu"
+            aria-label="Toggle navigation">☰</button>
+        <nav id="nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a
+                href="index.html#services">Services</a><a href="loan.html">Loans</a><a
+                href="index.html#contact">Contact</a><span id="guest"><a href="login.html">Login</a><a class="btn small"
+                    href="register.html">Register</a></span><span id="member" hidden><a
+                    href="dashboard.html">Dashboard</a><a href="accounts.html">Accounts</a><a
+                    href="transfer.html">Transfer</a><a href="transactions.html">History</a><a
+                    href="profile.html">Profile</a><button id="logout" class="linkbtn">Logout</button></span><button
+                id="theme" class="iconbtn" aria-label="Toggle theme">☾</button></nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div><span class="eyebrow">NEXT-GENERATION DIGITAL BANKING</span>
+                <h1>Bank smarter.<br><em>Live brighter.</em></h1>
+                <p>Experience a modern digital banking demo, powered by intuitive tools, intelligent insights and
+                    effortless money management.</p>
+                <div class="actions"><a class="btn" href="register.html">Get started →</a><a class="btn outline"
+                        href="login.html">Explore dashboard</a></div>
+                <div class="metrics"><span><strong>24/7</strong> Digital access</span><span><strong>100%</strong>
+                        Browser-based demo</span></div>
+            </div>
+            <div class="heroart" role="img" aria-label="Abstract digital banking illustration">
+                <div class="orb"></div>
+                <div class="floatcard"><small>AVAILABLE BALANCE</small>
+                    <h2>₹85,000.00</h2>
+                    <div class="cardline">✦ SmartBank <span>•••• 0001</span></div>
+                </div>
+                <div class="bubble">↗ Seamless banking</div>
+            </div>
+        </section>
+        <section class="section" id="services">
+            <div class="sectionhead"><span class="eyebrow">OUR SERVICES</span>
+                <h2>Everything you need, in one place</h2>
+                <p>Choose from flexible digital banking services.</p>
+            </div>
+            <div id="servicesGrid" class="grid cards"></div>
+        </section>
+        <section class="section split" id="about">
+            <div><span class="eyebrow">WHY SMARTBANK</span>
+                <h2>Designed for clarity, built for you.</h2>
+                <p>Explore deposits, transfers, account insights and a loan calculator in a beautiful responsive
+                    experience. All operations are simulated in your browser.</p><a class="btn"
+                    href="register.html">Create demo account</a>
+            </div>
+            <div class="feature">
+                <h3>✧ Simple. Transparent. Interactive.</h3>
+                <p>Track your activity, manage your profile and experiment safely with banking workflows.</p>
+            </div>
+        </section>
+        <section class="section" id="contact">
+            <div class="sectionhead">
+                <h2>Ready to explore?</h2>
+<a class="btn"
+                    href="register.html">Start demo →</a>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 SmartBank • Educational simulation only • Never enter real banking credentials.</footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

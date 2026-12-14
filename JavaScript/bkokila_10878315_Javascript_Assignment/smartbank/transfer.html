@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="SmartBank educational banking simulation">
+    <title>Transfer | SmartBank</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <header class="top"><a class="brand" href="index.html">✦ Smart<span>Bank</span></a><button id="menu" class="menu"
+            aria-label="Toggle navigation">☰</button>
+        <nav id="nav"><a href="index.html">Home</a><a href="index.html#about">About</a><a
+                href="index.html#services">Services</a><a href="loan.html">Loans</a><a
+                href="index.html#contact">Contact</a><span id="guest"><a href="login.html">Login</a><a class="btn small"
+                    href="register.html">Register</a></span><span id="member" hidden><a
+                    href="dashboard.html">Dashboard</a><a href="accounts.html">Accounts</a><a
+                    href="transfer.html">Transfer</a><a href="transactions.html">History</a><a
+                    href="profile.html">Profile</a><button id="logout" class="linkbtn">Logout</button></span><button
+                id="theme" class="iconbtn" aria-label="Toggle theme">☾</button></nav>
+    </header>
+    <main>
+        <section class="section narrow"><span class="eyebrow">MOVE MONEY</span>
+            <h1>Fund transfer</h1>
+            <p>Demo transfer limits: IMPS ₹2,00,000, NEFT ₹10,00,000, RTGS minimum ₹2,00,000.</p>
+            <form id="transferForm" class="card"><label>From account<input name="from"
+                        readonly></label><label>Beneficiary account<input name="to" required
+                        placeholder="SB100002"></label><label>Beneficiary name<input name="beneficiary"
+                        required></label><label>Amount (₹)<input name="amount" type="number" min="0.01" step="0.01"
+                        required></label><label>Transfer type<select name="kind">
+                        <option>IMPS</option>
+                        <option>NEFT</option>
+                        <option>RTGS</option>
+                    </select></label><label>Remarks<input name="remarks" maxlength="100"></label><button
+                    class="btn full">Review transfer →</button></form>
+            <dialog id="confirmDialog" class="card">
+                <h2>Confirm transfer</h2>
+                <p id="confirmText"></p>
+                <div class="actions"><button id="confirmTransfer" class="btn">Confirm</button><button
+                        id="cancelTransfer" class="btn outline">Cancel</button></div>
+            </dialog>
+        </section>
+    </main>
+    <footer>© 2026 SmartBank • Educational simulation only • Never enter real banking credentials.</footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
